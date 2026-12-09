@@ -69,10 +69,10 @@ p{margin:0}
 .hello{margin-top:auto}
 .hello small{font-size:14px;color:var(--muted);font-weight:500}
 .hello h1{font-family:var(--display);font-style:italic;font-weight:700;font-size:46px;line-height:1;margin:6px 0 0}
-.mix{display:flex;gap:22px;margin-top:26px}
+.mix{display:flex;gap:20px;margin-top:26px}
 .mix b{display:block;font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .mix span{font-size:13px;color:var(--muted)}
-.mix .a b{color:var(--accent)} .mix .n b{color:var(--gold)} .mix .h b{color:var(--hot)}
+.mix .a b{color:var(--accent)} .mix .n b{color:var(--gold)} .mix .h b{color:var(--hot)} .mix .w b{color:var(--good)}
 .start{margin-top:30px}
 .links{display:flex;justify-content:center;gap:22px;margin-top:16px}
 .week{display:flex;justify-content:center;gap:7px;margin-top:auto;padding-top:28px}
@@ -100,6 +100,7 @@ p{margin:0}
 .kind.hot{color:var(--hot)} .kind.new{color:var(--accent)}
 .prompt{margin-top:8px;font-family:var(--display);font-style:italic;font-weight:700;font-size:29px;line-height:1.15;text-wrap:balance}
 .prompt.small{font-size:21px;color:var(--muted);margin-top:22px}
+.task{margin-top:6px;font-size:15.5px;color:var(--soft)}
 .hintline{margin-top:14px;font-size:14.5px;color:var(--muted)}
 .from{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--raise)}
 .from small{font-size:12px;font-weight:600;color:var(--muted)}
@@ -371,13 +372,13 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   function openMistakes() { return TRAP_NAMES.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
 
   /* ---------- building a session ---------- */
-  var NEW_PER = 3, REVIEW_MAX = 12;
+  var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 5;
   function build(opts) {
     opts = opts || {};
     var t = today(), cards = [];
     if (opts.convo) {
       LINES.filter(function (l) { return l.c.id === opts.convo; }).forEach(function (l) { cards.push({ kind: seen(l.id) ? 'line' : 'new', l: l }); });
-      return cards;
+      return addSwaps(cards, SW.filter(function (w) { return w.base.split(':')[0] === opts.convo; }));
     }
     var due = LINES.filter(function (l) { return st.srs[l.id] && st.srs[l.id].due <= t; })
       .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, REVIEW_MAX);
@@ -391,14 +392,20 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
       var pickFrom = TRAPS[n].filter(function (x) { return seen(x.line.id); }), x = shuffle(pickFrom.length ? pickFrom : TRAPS[n])[0];
       cards.splice(Math.min(cards.length, Math.ceil(cards.length / 2)), 0, { kind: 'mistake', l: x.line, trap: x.bad, name: n });
     });
-    SW.filter(function (w) { var c = st.srs['swap:' + w.id]; return seen(w.base) && (!c || c.due <= t); }).slice(0, 2).forEach(function (w, i) {
-      cards.splice(Math.max(0, cards.length - i), 0, { kind: 'swap', l: BYID[w.base], w: w });
-    });
+    return addSwaps(cards, dueSwaps().slice(0, SWAP_PER));
+  }
+  function dueSwaps() {
+    var t = today();
+    return shuffle(SW.filter(function (w) { var c = st.srs['swap:' + w.id]; return seen(w.base) && (!c || c.due <= t); }))
+      .sort(function (a, b) { return (st.srs['swap:' + a.id] ? 1 : 0) - (st.srs['swap:' + b.id] ? 1 : 0); });
+  }
+  function addSwaps(cards, list) {
+    list.forEach(function (w, i) { cards.push({ kind: 'swap', l: BYID[w.base], w: w, n: i + 1, of: list.length }); });
     return cards;
   }
   function plan() {
     var t = today(), left = LINES.filter(function (l) { return !seen(l.id); }).length;
-    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length) };
+    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
   }
 
   /* ---------- voice (only where the viewer's app offers it) ---------- */
@@ -441,12 +448,12 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   function home() {
     sess = null;
-    var s = screen(), p = plan(), t = today(), total = p.due + p.fresh + p.mist;
+    var s = screen(), p = plan(), t = today(), total = p.due + p.fresh + p.mist + p.swaps;
     var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', 'Sat srii akaal')); s.appendChild(h);
     var mix = el('div', 'mix');
-    [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
+    [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes'], ['w', p.swaps, p.swaps === 1 ? 'swap' : 'swaps']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
     s.appendChild(mix);
-    var mins = Math.max(2, Math.round((p.due + p.fresh * 2 + p.mist + 2) * 30 / 60));
+    var mins = Math.max(2, Math.round((p.due + p.fresh * 2 + p.mist + p.swaps + 1) * 30 / 60));
     var go = total ? btn('big play start', 'Start · ' + mins + ' min', function () { start(build()); })
       : btn('big start', 'Practise anyway', function () { start(build({ ahead: true })); });
     s.appendChild(go);
@@ -486,13 +493,13 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   }
   function promptText(c) {
     if (c.kind === 'swap') return 'Now say: "' + c.w.prompt + '"';
-    return c.l.s.type === 'say' ? 'Say: "' + c.l.s.prompt + '"' : c.l.s.ask;
+    return 'Say: "' + lineObj(c.l).en + '"';
   }
   function card() {
     var c = sess.cards[sess.i]; if (!c) { done(); return; }
     var s = screen(); bar(s);
     if (c.kind === 'swap') {
-      s.appendChild(el('p', 'kind', 'Swap one thing'));
+      s.appendChild(el('p', 'kind', 'Swap round · ' + c.n + ' of ' + c.of));
       var f = el('div', 'from'); f.appendChild(el('small', '', 'You know')); f.appendChild(el('p', '', pa(lineObj(c.l)))); s.appendChild(f);
       s.appendChild(el('div', 'arrow')); s.appendChild(el('span', 'chip', c.w.change));
       s.appendChild(el('p', 'prompt', promptText(c)));
@@ -500,6 +507,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
       context(s, c.l);
       var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
       s.appendChild(el('p', k[0], k[1]));
+      if (c.l.s.ask) s.appendChild(el('p', 'task', c.l.s.ask));
       s.appendChild(el('p', 'prompt', promptText(c)));
     }
     if (c.kind === 'new') { reveal(c, s); return; }
@@ -570,7 +578,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
       var cur = st.srs[id] || { iv: 0, due: t, reps: 0, lapses: 0 }, n = nextIv(id, r, c.again);
       if (r === 'miss') {
         cur.iv = 0; cur.due = t + 1; cur.lapses++;
-        if (!sess.again[id]) { sess.again[id] = 1; sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: c.kind, l: c.l, w: c.w, again: true }); }
+        if (!sess.again[id]) { sess.again[id] = 1; sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: c.kind, l: c.l, w: c.w, n: c.n, of: c.of, again: true }); }
         if (c.kind !== 'swap') { var tr = traps(c.l.s)[0]; if (tr && !st.found[tr.name]) { st.found[tr.name] = 1; st.beat[tr.name] = 0; toast(toastText('Added to your mistakes: ', tr.name)); } }
       } else { cur.iv = n; cur.due = t + n; cur.reps++; }
       st.srs[id] = cur;
