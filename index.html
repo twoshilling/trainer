@@ -101,6 +101,9 @@ p{margin:0}
 .prompt{margin-top:8px;font-family:var(--display);font-style:italic;font-weight:700;font-size:29px;line-height:1.15;text-wrap:balance}
 .prompt.small{font-size:21px;color:var(--muted);margin-top:22px}
 .task{margin-top:6px;font-size:15.5px;color:var(--soft)}
+.lit{margin-top:14px;padding:11px 13px;border-radius:14px;background:var(--raise)}
+.lit small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lit p{font-size:16px;color:var(--soft);line-height:1.4}
 .hintline{margin-top:14px;font-size:14.5px;color:var(--muted)}
 .from{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--raise)}
 .from small{font-size:12px;font-weight:600;color:var(--muted)}
@@ -372,7 +375,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   function openMistakes() { return TRAP_NAMES.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
 
   /* ---------- building a session ---------- */
-  var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 5;
+  var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 6;
   function build(opts) {
     opts = opts || {};
     var t = today(), cards = [];
@@ -459,7 +462,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     s.appendChild(go);
     if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.'));
     var links = el('div', 'links');
-    links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
+    links.appendChild(btn('link', 'Swap drill', swapDrill)); links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
     s.appendChild(links);
     var wk = el('div', 'week'), dow = (new Date().getDay() + 6) % 7, monday = t - dow, n = 0;
     for (var i = 0; i < 7; i++) { var on = !!st.days[monday + i]; if (on) n++; wk.appendChild(el('i', (on ? 'on' : '') + (i === dow ? ' now' : ''))); }
@@ -467,6 +470,16 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     var seenN = LINES.filter(function (l) { return seen(l.id); }).length;
     s.appendChild(el('p', 'foot', n + (n === 1 ? ' day' : ' days') + ' this week · ' + seenN + ' of ' + LINES.length + ' lines'));
     keyHandler = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go.click(); } };
+  }
+
+  function swapDrill() {
+    var t = today(), ok = SW.filter(function (w) { return seen(w.base); });
+    if (!ok.length) { toast(toastText('Swaps unlock as you learn lines. Do a session first.')); return; }
+    var list = shuffle(ok).sort(function (a, b) {
+      function rank(w) { var c = st.srs['swap:' + w.id]; return !c ? 0 : c.due <= t ? 1 : 2; }
+      return rank(a) - rank(b);
+    }).slice(0, 10);
+    start(addSwaps([], list));
   }
 
   /* ---------- a session ---------- */
@@ -495,6 +508,11 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     if (c.kind === 'swap') return 'Now say: "' + c.w.prompt + '"';
     return 'Say: "' + lineObj(c.l).en + '"';
   }
+  function litBox(c) {
+    var t = typeof LIT !== 'undefined' && LIT[c.kind === 'swap' ? c.w.id : c.l.id];
+    if (!t) return null;
+    var b = el('div', 'lit'); b.appendChild(el('small', '', 'Word for word')); b.appendChild(el('p', '', t)); return b;
+  }
   function card() {
     var c = sess.cards[sess.i]; if (!c) { done(); return; }
     var s = screen(); bar(s);
@@ -503,12 +521,14 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
       var f = el('div', 'from'); f.appendChild(el('small', '', 'You know')); f.appendChild(el('p', '', pa(lineObj(c.l)))); s.appendChild(f);
       s.appendChild(el('div', 'arrow')); s.appendChild(el('span', 'chip', c.w.change));
       s.appendChild(el('p', 'prompt', promptText(c)));
+      var lb = litBox(c); if (lb) s.appendChild(lb);
     } else {
       context(s, c.l);
       var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
       s.appendChild(el('p', k[0], k[1]));
       if (c.l.s.ask) s.appendChild(el('p', 'task', c.l.s.ask));
       s.appendChild(el('p', 'prompt', promptText(c)));
+      var lb2 = litBox(c); if (lb2) s.appendChild(lb2);
     }
     if (c.kind === 'new') { reveal(c, s); return; }
     var grow = el('div', 'grow');
