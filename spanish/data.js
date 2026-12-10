@@ -31,14 +31,15 @@ var M = {
   SUBJW: 'Indicative after a wish or a push',
   SUBJD: 'Indicative after doubt or feeling',
   SUBJX: 'Subjunctive after a plain fact',
-  CONJ: 'Indicative after para que or antes de que',
+  CONJ: 'No subjunctive after para que, antes de que, hasta que',
+  REL: 'Indicative for something not found yet',
   CUANDO: 'Future after cuando',
   SI: 'Future or conditional after si'
 };
 
 var SRC = [
   {
-    id: 'bar', lv: 'A2', title: 'At the bar', who: 'Lucía', rel: 'behind the bar', place: 'A bar in Lavapiés, Madrid',
+    id: 'bar', lv: 'A2.1', title: 'At the bar', who: 'Lucía', rel: 'behind the bar', place: 'A bar in Lavapiés, Madrid',
     mission: 'Next time you are in a Spanish bar or restaurant, even in London, order in Spanish and ask for la cuenta, cuando puedas.',
     steps: [
       { d: 'You walk up to the bar.', q: 'Say hello and ask for a small beer.', h: 'Buenas works at any hour. A small draught beer is una caña.',
@@ -74,7 +75,7 @@ var SRC = [
     ]
   },
   {
-    id: 'meet', lv: 'A2', title: 'Meeting at a party', who: 'Javi', rel: 'Marta\'s flatmate', place: 'A rooftop party in Madrid',
+    id: 'meet', lv: 'A2.1', title: 'Meeting at a party', who: 'Javi', rel: 'Marta\'s flatmate', place: 'A rooftop party in Madrid',
     mission: 'Next time you meet someone who speaks Spanish, ask ¿a qué te dedicas? and tell them how long you have done your job with llevo.',
     steps: [
       { t: ['¡Hola! Soy Javi, el compañero de piso de Marta.', 'Hi! I\'m Javi, Marta\'s flatmate.'], q: 'Say nice to meet you, and that you are a friend of Marta\'s from work.', h: 'Encantado, then soy...',
@@ -110,7 +111,7 @@ var SRC = [
     ]
   },
   {
-    id: 'piso', lv: 'A2', title: 'Checking into the flat', who: 'Carmen', rel: 'the owner of your rented flat', place: 'At the door of the flat',
+    id: 'piso', lv: 'A2.2', title: 'Checking into the flat', who: 'Carmen', rel: 'the owner of your rented flat', place: 'At the door of the flat',
     mission: 'Next time something in a hotel or flat is not right, run it in your head first: perdone, no funciona..., ¿hay...?',
     steps: [
       { t: ['Buenas tardes. ¿Es usted Ruman?', 'Good afternoon. Are you Ruman?'], q: 'Say yes, that\'s you, and sorry you are late.', h: 'I\'m sorry: siento.',
@@ -147,7 +148,7 @@ var SRC = [
     ]
   },
   {
-    id: 'finde', lv: 'A2', title: 'Monday at the coffee machine', who: 'Marta', rel: 'a colleague in the Madrid office', place: 'By the office coffee machine',
+    id: 'finde', lv: 'A2.2', title: 'Monday at the coffee machine', who: 'Marta', rel: 'a colleague in the Madrid office', place: 'By the office coffee machine',
     mission: 'On Monday, say three things you did at the weekend out loud in Spanish: fui..., comí..., vi...',
     steps: [
       { t: ['¡Buenos días! ¿Qué tal el finde?', 'Morning! How was the weekend?'], q: 'Say great: you went to the coast with your girlfriend.', h: 'One trip, finished: fui.',
@@ -183,7 +184,7 @@ var SRC = [
     ]
   },
   {
-    id: 'farmacia', lv: 'B1', title: 'At the chemist', who: 'Rocío', rel: 'the pharmacist', place: 'A pharmacy in Seville',
+    id: 'farmacia', lv: 'A2.3', title: 'At the chemist', who: 'Rocío', rel: 'the pharmacist', place: 'A pharmacy in Seville',
     mission: 'Next time you feel under the weather, describe it to yourself in Spanish: me duele..., tengo...',
     steps: [
       { t: ['Buenos días. Dígame.', 'Good morning. How can I help?'], q: 'Say you have a cold and a sore throat.', h: 'Pain works like gustar, and the body part takes la.',
@@ -218,7 +219,7 @@ var SRC = [
     ]
   },
   {
-    id: 'infancia', lv: 'B1', title: 'Growing up', who: 'Pilar', rel: 'Marta\'s grandmother', place: 'Sunday lunch in her village',
+    id: 'infancia', lv: 'A2.3', title: 'Growing up', who: 'Pilar', rel: 'Marta\'s grandmother', place: 'Sunday lunch in her village',
     mission: 'Tell someone two things about where you grew up, in Spanish: era... and había...',
     steps: [
       { t: ['Y tú, hijo, ¿dónde te criaste?', 'And you, love, where did you grow up?'], q: 'Say you grew up in London, in the west.', h: 'Criarse: to be brought up.',
@@ -254,7 +255,7 @@ var SRC = [
     ]
   },
   {
-    id: 'quedar', lv: 'B1', title: 'Making plans', who: 'Dani', rel: 'a friend from Spanish class', place: 'On a voice note',
+    id: 'quedar', lv: 'B1.1', title: 'Making plans', who: 'Dani', rel: 'a friend from Spanish class', place: 'On a voice note',
     mission: 'Make one real plan in Spanish this week, even by message: ¿quedamos el...? with a cuando plus subjunctive in it.',
     steps: [
       { t: ['Oye, ¿qué haces este sábado?', 'Hey, what are you doing this Saturday?'], q: 'Say you don\'t have plans yet, and ask why.', h: 'Not yet: todavía no.',
@@ -288,7 +289,7 @@ var SRC = [
     ]
   },
   {
-    id: 'restaurante', lv: 'B1', title: 'Booking and a mix-up', who: 'Andrés', rel: 'the waiter', place: 'A restaurant in Valencia',
+    id: 'restaurante', lv: 'B1.1', title: 'Booking and a mix-up', who: 'Andrés', rel: 'the waiter', place: 'A restaurant in Valencia',
     mission: 'Book a table in Spanish, or rehearse it out loud: quería reservar una mesa para... para el...',
     steps: [
       { d: 'You ring the restaurant.', q: 'Say you\'d like to book a table for two for Friday.', h: 'Quería is the polite "I would like" in Spain. Who and when it is for: para.',
@@ -323,7 +324,7 @@ var SRC = [
     ]
   },
   {
-    id: 'trabajo', lv: 'B1', title: 'What you actually do', who: 'Elena', rel: 'an investor you meet', place: 'A property conference in Madrid',
+    id: 'trabajo', lv: 'B1.2', title: 'What you actually do', who: 'Elena', rel: 'an investor you meet', place: 'A property conference in Madrid',
     mission: 'Explain your job in three Spanish sentences, out loud: soy responsable de..., ahora estoy con..., lo más difícil es...',
     steps: [
       { t: ['Entonces, ¿tú qué haces exactamente?', 'So what do you do, exactly?'], q: 'Say you are responsible for technology for a property portfolio.', h: 'Portfolio: cartera.',
@@ -357,7 +358,7 @@ var SRC = [
     ]
   },
   {
-    id: 'viaje', lv: 'B1', title: 'The trip that went wrong', who: 'Javi', rel: 'Marta\'s flatmate', place: 'Over a beer',
+    id: 'viaje', lv: 'B1.2', title: 'The trip that went wrong', who: 'Javi', rel: 'Marta\'s flatmate', place: 'Over a beer',
     mission: 'Tell someone a travel story in Spanish: fue..., ya había..., and one si lo hubiera sabido.',
     steps: [
       { t: ['¿Y qué tal el viaje a Lisboa?', 'So how was the trip to Lisbon?'], q: 'Say it was a disaster from start to finish.', h: 'Judging a whole, finished trip: the simple past.',
@@ -392,7 +393,7 @@ var SRC = [
     ]
   },
   {
-    id: 'opinion', lv: 'B2', title: 'Rents, over dinner', who: 'Sergio', rel: 'Marta\'s brother', place: 'Dinner at Marta\'s',
+    id: 'opinion', lv: 'B1.3', title: 'Rents, over dinner', who: 'Sergio', rel: 'Marta\'s brother', place: 'Dinner at Marta\'s',
     mission: 'Give one real opinion in Spanish this week with no creo que... and the subjunctive.',
     steps: [
       { t: ['¿Es verdad que en Londres los alquileres están por las nubes?', 'Is it true rents in London are sky-high?'], q: 'Say yes, it\'s true that they are really expensive.', h: 'Es verdad que states a fact.',
@@ -429,7 +430,43 @@ var SRC = [
     ]
   },
   {
-    id: 'consejo', lv: 'B2', title: 'Should she quit?', who: 'Marta', rel: 'your friend', place: 'A terrace, after work',
+    id: 'busco', lv: 'B1.3', title: 'Viewing a flat', who: 'Alberto', rel: 'an estate agent', place: 'A flat viewing in Chamberí, Madrid',
+    mission: 'Describe your ideal home out loud in Spanish: busco un piso que tenga...',
+    steps: [
+      { t: ['Buenos días. ¿Qué tipo de piso busca?', 'Good morning. What kind of flat are you looking for?'], q: 'Say you are looking for a flat that has two bedrooms and lots of light.', h: 'A flat you have not found yet: subjunctive.',
+        a: ['Busco un piso que tenga dos habitaciones y mucha luz.', 'I\'m looking for a flat with two bedrooms and lots of light.'],
+        w: 'Busco un piso que tenga: you do not know yet whether it exists, so the subjunctive.',
+        x: ['REL', 'Busco un piso que tiene dos habitaciones y mucha luz.', 'When you describe something you are still looking for, the verb after que goes subjunctive: un piso que tenga.'] },
+      { t: ['¿Y para cuándo lo necesita?', 'And when do you need it for?'], q: 'Say for March, at the latest.', h: 'A deadline: para.',
+        a: ['Para marzo, como muy tarde.', 'For March, at the latest.'],
+        w: 'Para plus a deadline. Como muy tarde: at the latest.',
+        x: ['PORPARA', 'Por marzo, como muy tarde.', 'Por marzo means "around March". A deadline takes para: para marzo.'] },
+      { t: ['Este es muy luminoso, pero es un cuarto sin ascensor.', 'This one is very bright, but it\'s a fourth floor with no lift.'], q: 'Ask whether there is a similar one that is lower down.', h: 'One that may not exist: subjunctive again.',
+        a: ['¿Hay alguno parecido que esté más abajo?', 'Is there a similar one that\'s lower down?'],
+        w: 'Alguno que esté: you do not know if there is one, so the subjunctive. Un cuarto: a fourth-floor flat.',
+        x: ['REL', '¿Hay alguno parecido que está más abajo?', 'Asking whether something like that exists keeps the subjunctive: alguno que esté.'] },
+      { t: ['Tengo uno en un primero, pero es más caro.', 'I have one on the first floor, but it\'s more expensive.'], q: 'Ask how much it is a month, and whether bills are included.', h: 'Bills and building charges: los gastos.',
+        a: ['¿Cuánto cuesta al mes? ¿Los gastos están incluidos?', 'How much is it a month? Are bills included?'],
+        w: 'Al mes: per month. Los gastos: bills and building charges.' },
+      { t: ['Mil seiscientos, sin gastos.', 'Sixteen hundred, bills not included.'], q: 'Say it\'s more than you wanted to spend.', h: 'More than plus a whole phrase: más de lo que.',
+        a: ['Es más de lo que quería gastar.', 'It\'s more than I wanted to spend.'],
+        w: 'Más de lo que: more than what. Before a whole phrase, Spanish uses más de lo que.',
+        x: ['MASDE', 'Es más que quería gastar.', 'Before a whole phrase, "more than" is más de lo que: más de lo que quería.'] },
+      { t: ['Lo entiendo. Pero la zona está muy bien.', 'I understand. But the area is very good.'], q: 'Say the area is great, but the flat isn\'t as big as the other one.', h: 'As... as: tan... como. Size is what it is.',
+        a: ['La zona es genial, pero el piso no es tan grande como el otro.', 'The area is great, but the flat isn\'t as big as the other one.'],
+        w: 'Tan... como: as... as. Ser for size, because size is part of what the flat is.',
+        x: ['ESTAR', 'La zona es genial, pero el piso no está tan grande como el otro.', 'How big a flat is belongs to the flat, so ser: no es tan grande.'] },
+      { t: ['¿Quiere pensarlo?', 'Would you like to think about it?'], q: 'Say yes, you\'ll get back to him as soon as you\'ve talked it over with your girlfriend.', h: 'En cuanto works like cuando.',
+        a: ['Sí. Le diré algo en cuanto lo hable con mi novia.', 'Yes. I\'ll let you know as soon as I\'ve talked it over with my girlfriend.'],
+        w: 'En cuanto: as soon as. Like cuando, about the future it takes the subjunctive: hable.',
+        x: ['CUANDO', 'Sí. Le diré algo en cuanto lo hablaré con mi novia.', 'En cuanto, cuando, hasta que: about the future, the subjunctive. En cuanto lo hable.'] },
+      { t: ['Perfecto. Pero no tarde mucho, que vuelan.', 'Perfect. But don\'t take long, they go fast.'], q: 'Say don\'t worry, you\'ll call him before Friday.', h: 'To usted: no se preocupe.',
+        a: ['No se preocupe, le llamo antes del viernes.', 'Don\'t worry, I\'ll call you before Friday.'],
+        w: 'Le llamo: in Spain, le with llamar is common and correct. The present works for a promise.' }
+    ]
+  },
+  {
+    id: 'consejo', lv: 'B2.1', title: 'Should she quit?', who: 'Marta', rel: 'your friend', place: 'A terrace, after work',
     mission: 'Give someone advice in Spanish this week: te recomiendo que... or yo que tú...',
     steps: [
       { t: ['Necesito tu consejo. Estoy pensando en dejar mi trabajo.', 'I need your advice. I\'m thinking about leaving my job.'], q: 'Ask her how come, what happened.', h: '¿Y eso? asks "how come?"',
@@ -464,7 +501,7 @@ var SRC = [
     ]
   },
   {
-    id: 'boda', lv: 'B2', title: 'A toast at the wedding', who: 'Ana', rel: 'the bride, a friend', place: 'A wedding near Valencia',
+    id: 'boda', lv: 'B2.1', title: 'A toast at the wedding', who: 'Ana', rel: 'the bride, a friend', place: 'A wedding near Valencia',
     mission: 'Next birthday or celebration, write the message in Spanish: que..., espero que..., ojalá...',
     steps: [
       { t: ['¡Has venido! Qué ilusión que estés aquí.', 'You came! I\'m so happy you\'re here.'], q: 'Say you wouldn\'t have missed it for anything.', h: 'Perderse algo: to miss something.',
@@ -499,7 +536,7 @@ var SRC = [
     ]
   },
   {
-    id: 'loteria', lv: 'B2', title: 'If you won El Gordo', who: 'Dani', rel: 'a friend from Spanish class', place: 'A bar, just before Christmas',
+    id: 'loteria', lv: 'B2.2', title: 'If you won El Gordo', who: 'Dani', rel: 'a friend from Spanish class', place: 'A bar, just before Christmas',
     mission: 'Tell someone, in Spanish, what you would do with El Gordo: si me tocara..., haría...',
     steps: [
       { t: ['¿Has comprado lotería de Navidad?', 'Have you bought a Christmas lottery ticket?'], q: 'Say yes, you\'ve bought a share with your colleagues.', h: 'A share of a ticket: una participación.',
@@ -534,7 +571,7 @@ var SRC = [
     ]
   },
   {
-    id: 'recado', lv: 'B2', title: 'Passing on a message', who: 'Javi', rel: 'Marta\'s flatmate', place: 'On the phone',
+    id: 'recado', lv: 'B2.2', title: 'Passing on a message', who: 'Javi', rel: 'Marta\'s flatmate', place: 'On the phone',
     mission: 'Pass on one message in Spanish this week: me dijo que..., me pidió que...',
     steps: [
       { t: ['Oye, ¿has hablado con Marta? No me contesta.', 'Hey, have you spoken to Marta? She\'s not answering.'], q: 'Say yes, you spoke to her this morning.', h: 'This morning is still today.',
@@ -567,7 +604,7 @@ var SRC = [
     ]
   },
   {
-    id: 'debate', lv: 'B2', title: 'A polite disagreement', who: 'Elena', rel: 'a colleague', place: 'After a team meeting',
+    id: 'debate', lv: 'B2.3', title: 'A polite disagreement', who: 'Elena', rel: 'a colleague', place: 'After a team meeting',
     mission: 'Disagree politely in Spanish once this week: lo veo de otra manera... aunque...',
     steps: [
       { t: ['Yo creo que trabajar desde casa es menos productivo.', 'I think working from home is less productive.'], q: 'Say, politely, that you see it differently.', h: 'Softer than "I disagree".',
@@ -601,7 +638,57 @@ var SRC = [
         a: ['Venga, pero esta vez invito yo.', 'Go on, but this time it\'s on me.'],
         w: 'Invito yo: it is on me. Invitar is how Spaniards treat each other.' }
     ]
+  },
+  {
+    id: 'entrevista', lv: 'B2.3', title: 'The job interview', who: 'Nuria', rel: 'head of innovation at a Madrid firm', place: 'A job interview, on video',
+    mission: 'Answer "cuéntame un poco sobre ti" out loud in Spanish, in under a minute.',
+    steps: [
+      { t: ['Bueno, cuéntame un poco sobre ti.', 'So, tell me a bit about yourself.'], q: 'Say you have worked in property for years, and lately you have focused on technology.', h: 'Llevar plus time plus -ando.',
+        a: ['Llevo años trabajando en el sector inmobiliario, y últimamente me he centrado en la tecnología.', 'I\'ve been working in property for years, and lately I\'ve focused on technology.'],
+        w: 'Llevo años trabajando: I have been working for years, still true. Centrarse en: to focus on.',
+        x: ['DESDE', 'He trabajado en el sector inmobiliario por años.', 'For something still going on, Spanish says llevo años trabajando, in the present.'] },
+      { t: ['¿Y por qué te interesa este puesto?', 'And why does this role interest you?'], q: 'Say because it would let you combine the two things.', h: 'It would allow me: me permitiría.',
+        a: ['Porque me permitiría combinar las dos cosas.', 'Because it would let me combine the two.'],
+        w: 'Me permitiría: it would let me. Interesar works like gustar: me interesa el puesto.' },
+      { t: ['Háblame de un proyecto del que estés orgulloso.', 'Tell me about a project you\'re proud of.'], q: 'Say the project you are proudest of is one in which you cut costs by twenty percent.', h: 'Orgulloso de: the de moves in front of que.',
+        a: ['El proyecto del que estoy más orgulloso es uno en el que redujimos los costes un veinte por ciento.', 'The project I\'m proudest of is one where we cut costs by twenty percent.'],
+        w: 'Del que, en el que: the little word goes in front of que. Reducir un veinte por ciento: to cut by twenty percent.',
+        x: ['PREP', 'El proyecto que estoy más orgulloso de...', 'Spanish never ends on a little word. Estar orgulloso de becomes del que estoy orgulloso.'] },
+      { t: ['¿Y cuál fue el mayor reto?', 'And what was the biggest challenge?'], q: 'Say convincing the team, even though at first nobody believed in it.', h: 'A team is people: the personal a.',
+        a: ['Convencer al equipo, a pesar de que al principio nadie creía en ello.', 'Convincing the team, even though at first nobody believed in it.'],
+        w: 'Al equipo: a team is people, so the personal a. A pesar de que plus a fact: the normal form. Creer en: to believe in.',
+        x: ['PERS', 'Convencer el equipo, a pesar de que...', 'A team is people, so it takes the personal a: convencer al equipo.'] },
+      { t: ['¿Qué harías en tus primeros tres meses aquí?', 'What would you do in your first three months here?'], q: 'Say first you would listen, and you wouldn\'t change anything until you understood how things work.', h: 'Hasta que in a hypothetical: past subjunctive.',
+        a: ['Primero escucharía. No cambiaría nada hasta que entendiera cómo funcionan las cosas.', 'First I\'d listen. I wouldn\'t change anything until I understood how things work.'],
+        w: 'Hasta que, about something not yet true, takes the subjunctive. In a would-sentence, the past one: hasta que entendiera.',
+        x: ['CONJ', 'No cambiaría nada hasta que entendería cómo funcionan.', 'Hasta que, about something that has not happened yet, takes the subjunctive: hasta que entendiera.'] },
+      { t: ['Si hubieras estado aquí el año pasado, ¿qué habrías hecho distinto?', 'If you\'d been here last year, what would you have done differently?'], q: 'Say if you had been here, you would have involved the managing agents from the start.', h: 'Si hubiera, then habría.',
+        a: ['Si hubiera estado aquí, habría involucrado a los gestores desde el principio.', 'If I\'d been here, I\'d have involved the managing agents from the start.'],
+        w: 'Si hubiera, then habría: a past that did not happen. A los gestores: people, so the personal a.',
+        x: ['SI', 'Si habría estado aquí, habría involucrado a los gestores.', 'After si, never the conditional: si hubiera estado.'] },
+      { t: ['¿Tienes alguna pregunta para nosotros?', 'Do you have any questions for us?'], q: 'Ask what they would expect you to have achieved in a year.', h: 'Esperar que in the conditional: past subjunctive.',
+        a: ['¿Qué esperaríais que hubiera conseguido en un año?', 'What would you expect me to have achieved in a year?'],
+        w: 'Esperaríais que: would you expect that. After a would-verb, the past subjunctive: hubiera conseguido.',
+        x: ['SUBJW', '¿Qué esperaríais que he conseguido en un año?', 'Expecting someone to do something pushes them, so the subjunctive: que hubiera conseguido.'] },
+      { t: ['Muy buena pregunta. Te lo contamos en la siguiente fase.', 'Very good question. We\'ll tell you in the next round.'], q: 'Thank her, and say you hope you speak soon.', h: 'Espero que plus subjunctive.',
+        a: ['Muchas gracias. Espero que hablemos pronto.', 'Thank you very much. I hope we speak soon.'],
+        w: 'Espero que plus the subjunctive: hablemos. Simple and warm to finish.',
+        x: ['SUBJW', 'Muchas gracias. Espero que hablamos pronto.', 'Espero que always flips the verb to the subjunctive: espero que hablemos.'] }
+    ]
   }
+];
+
+/* the ladder: each step holds two conversations (their lv) */
+var LEVELS = [
+  { id: 'A2.1', name: 'At the bar, meeting people', can: 'order, introduce yourself, and say where you are from and how long you have been somewhere' },
+  { id: 'A2.2', name: 'Flats and weekends', can: 'sort out problems in a rented flat and tell someone about your weekend' },
+  { id: 'A2.3', name: 'The chemist, growing up', can: 'explain what is wrong at a chemist and describe your childhood' },
+  { id: 'B1.1', name: 'Plans and restaurants', can: 'make plans and handle a restaurant politely, mix-ups included' },
+  { id: 'B1.2', name: 'Work and stories', can: 'explain your job and tell a story where things went wrong' },
+  { id: 'B1.3', name: 'Opinions and flat hunting', can: 'give opinions with doubt and feeling, and describe exactly what you are looking for' },
+  { id: 'B2.1', name: 'Advice and celebrations', can: 'give advice and make a toast' },
+  { id: 'B2.2', name: 'What ifs and messages', can: 'talk through hypotheticals and pass on what people said' },
+  { id: 'B2.3', name: 'Debate and interviews', can: 'disagree politely and hold your own in a job interview' }
 ];
 
 /* swaps: take a line you know, change one thing */
@@ -678,7 +765,15 @@ var SWSRC = [
   ['recado:3', 'wait → call her', 'She asked me to tell you to call her.', 'Me pidió que la llamaras.', 'Pidió que plus past subjunctive.'],
   ['recado:5', 'bread → if you\'re coming', 'She asked if you\'re coming.', 'Me preguntó si vienes.', 'A question: preguntar si.'],
   ['debate:3', 'office → a break', 'I suggest we take a break.', 'Propongo que hagamos un descanso.', 'Hacer un descanso: to take a break.'],
-  ['debate:5', 'data → understand', 'I\'ll explain it so you understand.', 'Te lo explico para que lo entiendas.', 'Para que plus subjunctive.']
+  ['debate:5', 'data → understand', 'I\'ll explain it so you understand.', 'Te lo explico para que lo entiendas.', 'Para que plus subjunctive.'],
+  ['busco:0', 'flat → job', 'I\'m looking for a job that lets me travel.', 'Busco un trabajo que me permita viajar.', 'Still looking, so the subjunctive: permita.'],
+  ['busco:0', 'looking for → have', 'I have a flat that gets lots of light.', 'Tengo un piso que tiene mucha luz.', 'It exists, so the normal form: tiene.'],
+  ['busco:4', 'more → better', 'It\'s better than I expected.', 'Es mejor de lo que esperaba.', 'Mejor de lo que: better than, before a phrase.'],
+  ['busco:6', 'talk → know', 'I\'ll tell you as soon as I know.', 'Te lo diré en cuanto lo sepa.', 'En cuanto plus subjunctive.'],
+  ['entrevista:2', 'proud of → talk about', 'The topic I want to talk about is AI.', 'El tema del que quiero hablar es la IA.', 'Hablar de: the de moves to the front.'],
+  ['entrevista:4', 'understand → know the team', 'I wouldn\'t decide anything until I knew the team.', 'No decidiría nada hasta que conociera al equipo.', 'Hasta que conociera, and al equipo.'],
+  ['entrevista:5', 'involve → ask for budget', 'If I\'d known, I\'d have asked for more budget.', 'Si lo hubiera sabido, habría pedido más presupuesto.', 'Pedir: to ask for.'],
+  ['entrevista:7', 'speak → see each other', 'I hope we see each other soon.', 'Espero que nos veamos pronto.', 'Espero que plus subjunctive.']
 ];
 
 /* word for word: the literal shape of the idioms */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spanish Trainer</title>
-<meta name="claude:search" content="A dark, phone-first Spanish speaking trainer for getting from A2 to B2 Spanish as spoken in Spain. Each day one button starts a short session of review cards, new lines from everyday conversations, common mistakes to beat and swap drills. Includes a library of 16 role-play conversations and a grammar reference. Like flashcards with spaced repetition.">
+<meta name="claude:search" content="A dark, phone-first Spanish speaking trainer for getting from A2 to B2 Spanish as spoken in Spain. Each day one button starts a short session of review cards, new lines from everyday conversations, common mistakes to beat and swap drills. A level ladder from A2.1 to B2.3 with a placement check, a library of 18 role-play conversations and a grammar reference. Like flashcards with spaced repetition.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0e0c13">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,7 +75,37 @@ p{margin:0}
 .mix span{font-size:13px;color:var(--muted)}
 .mix .a b{color:var(--accent)} .mix .n b{color:var(--gold)} .mix .h b{color:var(--hot)} .mix .w b{color:var(--good)}
 .start{margin-top:30px}
-.links{display:flex;justify-content:center;gap:22px;margin-top:16px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+/* level card on home, ladder page, level-up box */
+.lvl{display:block;width:100%;text-align:left;margin-top:22px;padding:14px 15px 13px;border-radius:18px;background:var(--raise)}
+.lvl .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.lvl small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.lvl .big{display:block;width:auto;height:auto;background:none;color:var(--accent);font-size:32px;font-weight:700;line-height:1.05;border-radius:0;font-variant-numeric:tabular-nums}
+.lvl .nx{text-align:right;font-size:13px;color:var(--muted);line-height:1.35}
+.lvl .nx b{color:var(--ink);font-weight:600}
+.lvl .track{margin-top:10px;height:6px}
+.lvl .still{margin-top:8px;font-size:13px;color:var(--muted)}
+.lvl .still b{color:var(--hot);font-weight:600}
+.lvl .find{font-size:20px;font-weight:700;color:var(--ink);margin-top:2px}
+.lvl .fsub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.ladder{margin-top:16px}
+.rung{display:flex;align-items:center;gap:13px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.rung .badge{width:46px;height:34px;border-radius:11px;background:var(--raise);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--faint);flex:none}
+.rung.pass .badge{background:var(--accent);color:var(--accent-ink)}
+.rung.cur .badge{background:none;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.rung>div{flex:1;min-width:0}
+.rung b{display:block;font-size:15.5px;font-weight:600}
+.rung span{display:block;font-size:13px;color:var(--muted)}
+.rung.lock b{color:var(--muted)}
+.rung em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted);flex:none}
+.rung.cur em{color:var(--accent)}
+.rung .track{margin-top:7px}
+.rung .can{margin-top:6px;color:var(--soft)}
+.howlv{margin-top:18px;font-size:14px;color:var(--muted)}
+.lvup{margin-top:18px;padding:14px 15px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--accent);background:rgba(185,161,255,.08)}
+.lvup small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lvup p{font-size:16px;margin-top:4px;color:var(--soft)}
+.lvup b{color:var(--ink);font-size:22px;display:block;font-weight:700}
 .week{display:flex;justify-content:center;gap:7px;margin-top:auto;padding-top:28px}
 .week i{width:8px;height:8px;border-radius:50%;background:var(--raise2)}
 .week i.on{background:var(--accent)}
@@ -335,7 +365,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
 
   /* ---------- saved progress (this device only) ---------- */
   var KEY = 'espanol-v1';
-  var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {} };
+  var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {}, passed: {}, placed: 0 };
   try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw) for (var k in raw) st[k] = raw[k]; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
@@ -355,6 +385,25 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   function dueCount(day) { var n = 0; for (var k in st.srs) if (k.indexOf('swap:') !== 0 && st.srs[k].due <= day) n++; return n; }
   function openMistakes() { return TRAP_NAMES.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
 
+  /* ---------- levels: a step passes once every line in it is solid and its mistakes are beaten ---------- */
+  var SOLID_GAP = 5; /* remembered after a gap of five days or more */
+  var LV = (typeof LEVELS !== 'undefined' ? LEVELS : []).map(function (v, i) {
+    var lines = LINES.filter(function (l) { return l.c.lv === v.id; });
+    var names = {}; lines.forEach(function (l) { traps(l.s).forEach(function (t) { names[t.name] = 1; }); });
+    return { id: v.id, name: v.name, can: v.can, i: i, lines: lines, traps: Object.keys(names), convos: CONVOS.filter(function (c) { return c.lv === v.id; }) };
+  });
+  LINES.forEach(function (l) { l.step = LV.findIndex(function (v) { return v.id === l.c.lv; }); });
+  function solid(id) { return !!(st.srs[id] && st.srs[id].solid); }
+  function stepSolid(v) { return v.lines.filter(function (l) { return solid(l.id); }).length; }
+  function stepOpen(v) { return v.traps.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
+  function stepReady(v) { return stepSolid(v) === v.lines.length && !stepOpen(v).length; }
+  function curStep() { for (var i = 0; i < LV.length; i++) if (!st.passed[LV[i].id]) return i; return LV.length; }
+  function checkLevels() {
+    var ups = [];
+    LV.forEach(function (v) { if (!st.passed[v.id] && stepReady(v)) { st.passed[v.id] = today(); ups.push(v); } });
+    return ups;
+  }
+
   /* ---------- building a session ---------- */
   var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 6;
   function build(opts) {
@@ -369,7 +418,8 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     if (opts.ahead && !due.length) due = LINES.filter(function (l) { return st.srs[l.id]; })
       .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, 8);
     var fresh = [];
-    for (var i = 0; i < LINES.length && fresh.length < NEW_PER; i++) if (!seen(LINES[i].id)) fresh.push(LINES[i]);
+    var cs = curStep();
+    for (var i = 0; i < LINES.length && fresh.length < NEW_PER; i++) if (!seen(LINES[i].id) && LINES[i].step <= cs) fresh.push(LINES[i]);
     var rev = shuffle(due).map(function (l) { return { kind: 'line', l: l }; });
     cards = rev.slice(0, 3).concat(fresh.map(function (l) { return { kind: 'new', l: l }; }), rev.slice(3));
     openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).slice(0, 2).forEach(function (n) {
@@ -388,7 +438,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     return cards;
   }
   function plan() {
-    var t = today(), left = LINES.filter(function (l) { return !seen(l.id); }).length;
+    var t = today(), cs = curStep(), left = LINES.filter(function (l) { return !seen(l.id) && l.step <= cs; }).length;
     return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
   }
 
@@ -455,18 +505,19 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
   function home() {
     sess = null;
-    var s = screen(), p = plan(), t = today(), total = p.due + p.fresh + p.mist + p.swaps;
+    var s = screen(), p = plan(), t = today(), cs = curStep(), total = p.due + p.fresh + p.mist + p.swaps;
     var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', greeting())); s.appendChild(h);
     var mix = el('div', 'mix');
     [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes'], ['w', p.swaps, p.swaps === 1 ? 'swap' : 'swaps']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
+    s.appendChild(levelCard());
     s.appendChild(mix);
     var mins = Math.max(2, Math.round((p.due + p.fresh * 2 + p.mist + p.swaps + 1) * 30 / 60));
     var go = total ? btn('big play start', 'Start · ' + mins + ' min', function () { start(build()); })
       : btn('big start', 'Practise anyway', function () { start(build({ ahead: true })); });
     s.appendChild(go);
-    if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.'));
+    if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.' + (cs < LV.length && LV[cs].lines.every(function (l) { return seen(l.id); }) ? ' New lines unlock when ' + LV[cs].id + ' is solid.' : '')));
     var links = el('div', 'links');
-    links.appendChild(btn('link', 'Swap drill', swapDrill)); links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
+    links.appendChild(btn('link', 'Levels', levels)); links.appendChild(btn('link', 'Swap drill', swapDrill)); links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
     s.appendChild(links);
     var wk = el('div', 'week'), dow = (new Date().getDay() + 6) % 7, monday = t - dow, n = 0;
     for (var i = 0; i < 7; i++) { var on = !!st.days[monday + i]; if (on) n++; wk.appendChild(el('i', (on ? 'on' : '') + (i === dow ? ' now' : ''))); }
@@ -490,14 +541,14 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   var sess = null;
   function start(cards, from) {
     if (!cards.length) { home(); return; }
-    sess = { cards: cards, i: 0, res: { got: 0, close: 0, miss: 0 }, again: {}, t0: Date.now(), from: from || null, newSeen: {} };
+    sess = { cards: cards, i: 0, res: { got: 0, close: 0, miss: 0 }, again: {}, t0: Date.now(), from: from || null, newSeen: {}, ups: [] };
     card();
   }
   function leave() { if (sess && sess.from) convo(sess.from); else home(); }
   function bar(s) {
     var b = el('div', 'sbar'), x = btn('round x', '', leave); x.setAttribute('aria-label', 'End session');
-    var tr = el('div', 'track'), sp = el('span'); sp.style.width = (sess.i / sess.cards.length * 100) + '%'; tr.appendChild(sp);
-    b.appendChild(x); b.appendChild(tr); b.appendChild(el('small', '', (sess.i + 1) + '/' + sess.cards.length)); s.appendChild(b);
+    var pl = sess.place, tr = el('div', 'track'), sp = el('span'); sp.style.width = (pl ? pl.step / LV.length : sess.i / sess.cards.length) * 100 + '%'; tr.appendChild(sp);
+    b.appendChild(x); b.appendChild(tr); b.appendChild(el('small', '', pl ? 'step ' + (pl.step + 1) + '/' + LV.length : (sess.i + 1) + '/' + sess.cards.length)); s.appendChild(b);
   }
   function context(s, l) {
     var c = el('div', 'ctx'); c.appendChild(el('span', 'av', l.c.who.charAt(0)));
@@ -528,7 +579,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
       var lb = litBox(c); if (lb) s.appendChild(lb);
     } else {
       context(s, c.l);
-      var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
+      var k = c.kind === 'place' ? ['kind new', 'Placement · ' + LV[c.l.step].id] : c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
       s.appendChild(el('p', k[0], k[1]));
       if (c.l.s.ask) s.appendChild(el('p', 'task', c.l.s.ask));
       s.appendChild(el('p', 'prompt', promptText(c)));
@@ -536,7 +587,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     }
     if (c.kind === 'new') { reveal(c, s); return; }
     var grow = el('div', 'grow');
-    if (c.kind !== 'swap' && c.l.s.hint) {
+    if (c.kind !== 'swap' && c.kind !== 'place' && c.l.s.hint) {
       var hb = btn('link', 'Hint', function () { var hp = el('p', 'hintline', c.l.s.hint); hb.replaceWith(hp); });
       hb.style.alignSelf = 'flex-start'; hb.style.marginTop = '14px'; s.appendChild(hb);
     }
@@ -560,7 +611,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     if (c.kind === 'mistake') {
       var nb = el('div', 'not'); nb.appendChild(el('small', '', 'Not')); nb.appendChild(el('p', '', c.trap.pa)); s.appendChild(nb);
       s.appendChild(el('p', 'why', c.trap.note));
-    } else if (c.kind !== 'swap') {
+    } else if (c.kind !== 'swap' && c.kind !== 'place') {
       var trap = traps(c.l.s)[0];
       if (trap) { var tw = el('p', 'why'); tw.appendChild(el('b', '', 'Watch for: ')); tw.appendChild(document.createTextNode(trap.name.charAt(0).toLowerCase() + trap.name.slice(1) + '.')); s.appendChild(tw); }
     }
@@ -576,7 +627,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     s.appendChild(el('p', 'rateq', 'How did yours compare?'));
     var three = el('div', 'three'), bs = [];
     [['m', 'Missed', 'miss'], ['c', 'Close', 'close'], ['g', 'Got it', 'got']].forEach(function (x) {
-      var label = c.kind === 'mistake' ? (x[2] === 'got' ? Math.min(3, (st.beat[c.name] || 0) + (st.beatDay[c.name] === today() ? 0 : 1)) + ' of 3' : x[2] === 'miss' ? 'starts over' : 'no change')
+      var label = c.kind === 'place' ? { miss: 'could not', close: 'nearly', got: 'knew it' }[x[2]] : c.kind === 'mistake' ? (x[2] === 'got' ? Math.min(3, (st.beat[c.name] || 0) + (st.beatDay[c.name] === today() ? 0 : 1)) + ' of 3' : x[2] === 'miss' ? 'starts over' : 'no change')
         : when(nextIv(id, x[2], c.again));
       var b = btn(x[0]); b.appendChild(document.createTextNode(x[1])); b.appendChild(el('small', '', label));
       b.addEventListener('click', function () { rate(c, x[2]); }); three.appendChild(b); bs.push(b);
@@ -587,26 +638,28 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   function srsId(c) { return c.kind === 'swap' ? 'swap:' + c.w.id : c.l.id; }
   function markDay() { st.days[today()] = 1; }
   function rateNew(c) {
-    st.srs[c.l.id] = { iv: 0, due: today() + 1, reps: 0, lapses: 0 };
+    st.srs[c.l.id] = { iv: 0, due: today() + 1, reps: 0, lapses: 0, last: today() };
     sess.newSeen[c.l.c.id] = 1;
     sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: 'line', l: c.l, fresh: true });
     markDay(); save(); sess.i++; card();
   }
   function rate(c, r) {
+    if (c.kind === 'place') { placeRate(c, r); return; }
     var t = today(), id = srsId(c);
     sess.res[r]++;
     if (c.kind === 'mistake') {
       if (r === 'got' && st.beatDay[c.name] !== t) { st.beat[c.name] = (st.beat[c.name] || 0) + 1; st.beatDay[c.name] = t; if (st.beat[c.name] >= 3) toast(toastText('Beaten for good: ', c.name)); }
       if (r === 'miss') { st.beat[c.name] = 0; st.beatDay[c.name] = t; }
     } else {
-      var cur = st.srs[id] || { iv: 0, due: t, reps: 0, lapses: 0 }, n = nextIv(id, r, c.again);
+      var cur = st.srs[id] || { iv: 0, due: t, reps: 0, lapses: 0 }, n = nextIv(id, r, c.again), gap = cur.last != null ? t - cur.last : cur.iv;
       if (r === 'miss') {
-        cur.iv = 0; cur.due = t + 1; cur.lapses++;
+        cur.iv = 0; cur.due = t + 1; cur.lapses++; delete cur.solid;
         if (!sess.again[id]) { sess.again[id] = 1; sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: c.kind, l: c.l, w: c.w, n: c.n, of: c.of, again: true }); }
         if (c.kind !== 'swap') { var tr = traps(c.l.s)[0]; if (tr && !st.found[tr.name]) { st.found[tr.name] = 1; st.beat[tr.name] = 0; toast(toastText('Added to your mistakes: ', tr.name)); } }
-      } else { cur.iv = n; cur.due = t + n; cur.reps++; }
-      st.srs[id] = cur;
+      } else { cur.iv = n; cur.due = t + n; cur.reps++; if (r === 'got' && gap >= SOLID_GAP) cur.solid = 1; }
+      cur.last = t; st.srs[id] = cur;
     }
+    var ups = checkLevels(); if (ups.length) { sess.ups = sess.ups.concat(ups); toast(toastText('Level up: ', ups[ups.length - 1].id)); }
     markDay(); save(); sess.i++; card();
   }
   function done() {
@@ -618,6 +671,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     var sc = el('div', 'score');
     [['g', r.got, 'got it'], ['', r.close, 'close'], ['h', r.miss, 'missed']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); sc.appendChild(d); });
     s.appendChild(sc);
+    sess.ups.forEach(function (v) { s.appendChild(lvupBox(v)); });
     var tom = dueCount(t + 1), left = LINES.filter(function (l) { return !seen(l.id); }).length, om = openMistakes();
     var nt = el('p', 'note'); nt.appendChild(el('b', '', 'Tomorrow: '));
     nt.appendChild(document.createTextNode(tom + ' to review' + (left ? ', ' + Math.min(NEW_PER, left) + ' new' : '') + (om.length ? ', and "' + om[0] + '"' + (om.length > 1 ? ' plus ' + (om.length - 1) + ' more.' : '.') : '.')));
@@ -636,6 +690,98 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     var lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.id = 'mission-' + cv.id; cb.checked = !!st.mission[cv.id];
     cb.addEventListener('change', function () { st.mission[cv.id] = cb.checked ? 1 : 0; save(); });
     lab.appendChild(cb); lab.appendChild(el('span', '', cv.mission)); b.appendChild(lab); return b;
+  }
+
+  /* ---------- levels ---------- */
+  function levelCard() {
+    var cs = curStep(), b = btn('lvl', '', levels);
+    if (!st.placed && !Object.keys(st.srs).length) {
+      b.appendChild(el('small', '', 'Your level'));
+      b.appendChild(el('p', 'find', 'Find your level'));
+      b.appendChild(el('p', 'fsub', 'A 3-minute placement check. Tap to start.'));
+      b.removeEventListener('click', levels); b.addEventListener('click', placement);
+      return b;
+    }
+    var top = el('div', 'top'), l = el('div'); l.appendChild(el('small', '', 'Your level'));
+    l.appendChild(el('span', 'big', cs < LV.length ? LV[cs].id : 'B2.3 ✓')); top.appendChild(l);
+    var nx = el('div', 'nx');
+    if (cs < LV.length) {
+      var v = LV[cs], n = stepSolid(v);
+      nx.appendChild(document.createTextNode(cs + 1 < LV.length ? 'next: ' + LV[cs + 1].id : 'last step')); nx.appendChild(el('br'));
+      nx.appendChild(el('b', '', n + ' of ' + v.lines.length + ' lines solid'));
+      top.appendChild(nx); b.appendChild(top);
+      var tr = el('div', 'track'), sp = el('span'); sp.style.width = Math.round(n / v.lines.length * 100) + '%'; tr.appendChild(sp); b.appendChild(tr);
+      var op = stepOpen(v);
+      if (op.length) { var still = el('p', 'still'); still.appendChild(document.createTextNode('Still to beat: ')); still.appendChild(el('b', '', op[0])); if (op.length > 1) still.appendChild(document.createTextNode(' +' + (op.length - 1))); b.appendChild(still); }
+    } else { nx.appendChild(el('b', '', 'Every step passed')); top.appendChild(nx); b.appendChild(top); }
+    return b;
+  }
+  function levels() {
+    sess = null;
+    var s = screen(), cs = curStep(); header(s, 'Levels', home);
+    var ld = el('div', 'ladder');
+    var a1 = el('div', 'rung pass'); a1.appendChild(el('span', 'badge', 'A1'));
+    var d0 = el('div'); d0.appendChild(el('b', '', 'Before the trainer')); a1.appendChild(d0); a1.appendChild(el('em', '', 'done')); ld.appendChild(a1);
+    LV.forEach(function (v, i) {
+      var pass = !!st.passed[v.id], cur = i === cs;
+      var r = el('div', 'rung' + (pass ? ' pass' : cur ? ' cur' : ' lock'));
+      r.appendChild(el('span', 'badge', v.id));
+      var d = el('div'); d.appendChild(el('b', '', v.name));
+      d.appendChild(el('span', '', v.convos.map(function (c) { return c.title; }).join(' · ')));
+      if (cur) {
+        var n = stepSolid(v), tr = el('div', 'track'), sp = el('span'); sp.style.width = Math.round(n / v.lines.length * 100) + '%'; tr.appendChild(sp); d.appendChild(tr);
+        d.appendChild(el('span', '', n + ' of ' + v.lines.length + ' lines solid' + (stepOpen(v).length ? ' · ' + stepOpen(v).length + ' mistake' + (stepOpen(v).length > 1 ? 's' : '') + ' to beat' : '')));
+        d.appendChild(el('span', 'can', 'Pass it and you can ' + v.can + '.'));
+      }
+      r.appendChild(d); r.appendChild(el('em', '', pass ? 'passed' : cur ? 'you' : ''));
+      ld.appendChild(r);
+    });
+    s.appendChild(ld);
+    s.appendChild(el('p', 'howlv', 'A step passes when every line in it is solid, meaning you got it right after a gap of five days or more, and any mistakes you made in it are beaten three times. New lines come from your current step.'));
+    var pb = btn('link', st.placed ? 'Redo the placement check' : 'Take the placement check', placement); pb.style.alignSelf = 'flex-start'; pb.style.marginTop = '14px';
+    s.appendChild(pb);
+  }
+  function lvupBox(v) {
+    var b = el('div', 'lvup'); b.appendChild(el('small', '', 'Level up'));
+    var p = el('p'); p.appendChild(el('b', '', v.id + ' passed'));
+    p.appendChild(document.createTextNode('You can now ' + v.can + '.')); b.appendChild(p); return b;
+  }
+
+  /* ---------- placement: two cards a step, stop at the first slip ---------- */
+  function placeCards(i) {
+    var v = LV[i], withTrap = v.lines.filter(function (l) { return traps(l.s).length; });
+    var pickA = shuffle(v.convos[0] ? withTrap.filter(function (l) { return l.c === v.convos[0]; }) : withTrap)[0];
+    var pickB = shuffle(v.convos[1] ? withTrap.filter(function (l) { return l.c === v.convos[1]; }) : withTrap)[0];
+    return [pickA, pickB].filter(Boolean).map(function (l) { return { kind: 'place', l: l }; });
+  }
+  function placement() {
+    start(placeCards(0));
+    sess.place = { step: 0, res: [] };
+  }
+  function placeRate(c, r) {
+    var pl = sess.place; pl.res.push(r); sess.i++;
+    if (pl.res.length < 2) { card(); return; }
+    var miss = pl.res.filter(function (x) { return x === 'miss'; }).length, close = pl.res.filter(function (x) { return x === 'close'; }).length;
+    var ok = !miss && close < 2;
+    if (ok) pl.passedTo = pl.step;
+    if (ok && pl.step + 1 < LV.length) { pl.step++; pl.res = []; sess.cards = sess.cards.concat(placeCards(pl.step)); card(); return; }
+    placeDone(pl.passedTo == null ? -1 : pl.passedTo);
+  }
+  function placeDone(upTo) {
+    var t = today(), k = 0;
+    for (var i = 0; i <= upTo; i++) {
+      var v = LV[i]; st.passed[v.id] = st.passed[v.id] || t;
+      v.lines.forEach(function (l) { if (!solid(l.id)) st.srs[l.id] = { iv: 13, due: t + 2 + (k++ % 14), reps: 1, lapses: 0, solid: 1, last: t }; });
+    }
+    st.placed = 1; markDay(); save();
+    var cs = curStep(), s = screen(); s.classList.add('done'); s.appendChild(el('div', 'tick'));
+    s.appendChild(el('h2', '', cs < LV.length ? 'You start at ' + LV[cs].id : 'You passed every step'));
+    s.appendChild(el('p', 'lead', upTo < 0 ? 'A good place to begin. The early steps should move quickly.'
+      : LV[0].id + (upTo > 0 ? ' to ' + LV[upTo].id : '') + ' count as passed. Their lines will come back now and then to check they have stuck.'));
+    if (cs < LV.length) { var n = el('p', 'note'); n.appendChild(el('b', '', LV[cs].id + ': ')); n.appendChild(document.createTextNode(LV[cs].name + '. Pass it and you can ' + LV[cs].can + '.')); s.appendChild(n); }
+    s.appendChild(el('div', 'grow'));
+    var go = btn('big', 'Start', home); s.appendChild(go);
+    keyHandler = function (e) { if (e.key === 'Enter') go.click(); };
   }
 
   /* ---------- library ---------- */
