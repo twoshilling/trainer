@@ -454,10 +454,15 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     return {
       speak: function (text, o) {
         return new Promise(function (res) {
-          try { ss.cancel(); } catch (e) {}
+          if (!voice) pickVoice();
+          if (ss.speaking || ss.pending) { try { ss.cancel(); } catch (e) {} }
           var u = new SpeechSynthesisUtterance(text); u.lang = 'es-ES'; if (voice) u.voice = voice;
-          u.rate = (o && o.rate < 1) ? 0.7 : 0.95;
-          u.onend = function () { res(); }; u.onerror = function () { res(); };
+          u.rate = (o && o.rate < 1) ? 0.7 : 0.95; u.volume = 1;
+          var fin = function () { clearTimeout(guard); res(); };
+          var guard = setTimeout(fin, 2500 + text.length * 120);
+          u.onend = fin; u.onerror = fin;
+          window.__utter = u; /* Safari drops utterances that are not held on to */
+          try { ss.resume(); } catch (e) {}
           ss.speak(u);
         });
       },
@@ -485,7 +490,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
       hearing = b; b.classList.add('on');
       var text = (line.id && st.mine[line.id]) || line.gu;
       tts.speak(text, { language: 'es-ES', rate: rate }).then(function () { b.classList.remove('on'); if (hearing === b) hearing = null; },
-        function (err) { b.classList.remove('on'); if (hearing === b) hearing = null; if (err && err.code === 'not_granted' && claudeVoice) { tts = 'speechSynthesis' in window ? webVoice() : null; if (!tts) document.body.classList.remove('tts'); } });
+        function (err) { b.classList.remove('on'); if (hearing === b) hearing = null; if (claudeVoice) { claudeVoice = false; tts = 'speechSynthesis' in window ? webVoice() : null; if (tts) tts.speak(text, { rate: rate }); else document.body.classList.remove('tts'); } });
     });
     return b;
   }
