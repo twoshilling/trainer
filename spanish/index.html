@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanish Trainer</title>
+<meta name="claude:search" content="A dark, phone-first Spanish speaking trainer for getting from A2 to B2 Spanish as spoken in Spain. Each day one button starts a short session of review cards, new lines from everyday conversations, common mistakes to beat and swap drills. Includes a library of 16 role-play conversations and a grammar reference. Like flashcards with spaced repetition.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0c13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Español">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/source-sans-3-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/source-sans-3-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/bodoni-moda-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/bodoni-moda-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/bodoni-moda-latin-700-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spline Sans Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Spline Sans Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spline-sans-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* layout: one centred column, one screen at a time: start, a card, the end of a session, the library, the reference.
+     Dark only, by choice. The one loud colour is the pink for mistakes. */
+  color-scheme:dark;
+  --bg:#0e0c13; --raise:#17141f; --raise2:#211d2c; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+  --ink:#f3f0f8; --soft:#cfc8dc; --muted:#958ea3; --faint:#5c566a;
+  --accent:#b9a1ff; --accent-ink:#0e0c13;
+  --gold:#f2b84b; --hot:#ff7aa2; --hot-bg:rgba(255,122,162,.12); --good:#7fe0ad; --good-bg:rgba(127,224,173,.11);
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+.screen{flex:1;display:flex;flex-direction:column;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.grow{flex:1 1 auto;min-height:20px}
+
+/* buttons */
+.big{width:100%;height:60px;border-radius:20px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px}
+.big.play::after{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.soft{width:100%;height:56px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line2);font-weight:700;font-size:16px}
+.link{color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.round{width:34px;height:34px;border-radius:50%;background:var(--raise);position:relative;flex:none}
+.round.x::before,.round.x::after{content:"";position:absolute;left:11px;top:16px;width:12px;height:2px;border-radius:1px;background:var(--muted);transform:rotate(45deg)}
+.round.x::after{transform:rotate(-45deg)}
+.round.back::before{content:"";position:absolute;left:14px;top:13px;width:8px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+
+/* start */
+.hello{margin-top:auto}
+.hello small{font-size:14px;color:var(--muted);font-weight:500}
+.hello h1{font-family:var(--display);font-style:italic;font-weight:700;font-size:46px;line-height:1;margin:6px 0 0}
+.mix{display:flex;gap:20px;margin-top:26px}
+.mix b{display:block;font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.mix span{font-size:13px;color:var(--muted)}
+.mix .a b{color:var(--accent)} .mix .n b{color:var(--gold)} .mix .h b{color:var(--hot)} .mix .w b{color:var(--good)}
+.start{margin-top:30px}
+.links{display:flex;justify-content:center;gap:22px;margin-top:16px}
+.week{display:flex;justify-content:center;gap:7px;margin-top:auto;padding-top:28px}
+.week i{width:8px;height:8px;border-radius:50%;background:var(--raise2)}
+.week i.on{background:var(--accent)}
+.week i.now{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--faint)}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+
+/* session bar */
+.sbar{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:5px;border-radius:3px;background:var(--raise2);overflow:hidden}
+.track span{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .3s}
+.sbar small{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+
+/* card */
+.ctx{margin-top:26px;display:flex;align-items:center;gap:11px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#f2b84b,#e07a4b);display:grid;place-items:center;font-weight:700;font-size:13.5px;color:#1b120a;flex:none}
+.ctx p{font-size:13.5px;color:var(--muted);line-height:1.3}
+.ctx b{color:var(--ink);font-weight:600}
+.them{margin-top:14px;display:flex;align-items:flex-start;gap:10px}
+.them p{font-size:16px;color:var(--soft)}
+.them p em{font-style:normal;color:var(--faint)}
+.them.dir p{font-style:italic;color:var(--muted)}
+.kind{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.kind.hot{color:var(--hot)} .kind.new{color:var(--accent)}
+.prompt{margin-top:8px;font-family:var(--display);font-style:italic;font-weight:700;font-size:29px;line-height:1.15;text-wrap:balance}
+.prompt.small{font-size:21px;color:var(--muted);margin-top:22px}
+.task{margin-top:6px;font-size:15.5px;color:var(--soft)}
+.lit{margin-top:14px;padding:11px 13px;border-radius:14px;background:var(--raise)}
+.lit small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lit p{font-size:16px;color:var(--soft);line-height:1.4}
+.hintline{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.from{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--raise)}
+.from small{font-size:12px;font-weight:600;color:var(--muted)}
+.from p{font-size:17px;font-weight:600;margin-top:2px}
+.arrow{width:2px;height:20px;background:var(--line2);margin:8px 0 8px 22px}
+.chip{align-self:flex-start;padding:6px 13px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(242,184,75,.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(242,184,75,.4)}
+.sayit{text-align:center;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.ans{margin-top:14px;padding:16px 16px 14px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 1px rgba(185,161,255,.22)}
+.ans .pa{font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.ans .say{font-size:14px;color:var(--muted);margin-top:5px}
+.ans .en{font-size:14.5px;color:var(--soft);margin-top:6px}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--accent)}
+.hearrow{display:flex;gap:8px;margin-top:12px}
+.hearrow:not(:has(.hear:not([hidden]))){display:none}
+.hear{display:none;align-items:center;gap:7px;height:34px;padding:0 14px 0 9px;border-radius:999px;background:var(--raise2);font-size:13px;font-weight:600}
+.hear::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.hear.slow::before{background:var(--faint)}
+.hear.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hear.mini{height:26px;width:26px;padding:0;justify-content:center;flex:none;margin-top:-1px}
+.hear.mini::before{width:14px;height:14px}
+body.tts .hear{display:inline-flex}
+.why{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.why b{color:var(--ink);font-weight:600}
+.not{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--hot-bg)}
+.not small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hot)}
+.not p{font-size:15.5px;color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(255,122,162,.7);margin-top:2px}
+.rateq{font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px}
+.three{display:flex;gap:8px}
+.three button{flex:1;height:62px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;background:var(--raise)}
+.three small{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.three .m{color:var(--hot)} .three .c{color:var(--gold)} .three .g{background:var(--ink);color:var(--bg)} .three .g small{color:#5c566a}
+
+/* done */
+.tick{width:66px;height:66px;border-radius:50%;background:var(--good-bg);display:grid;place-items:center;margin-top:auto}
+.tick::before{content:"";width:22px;height:12px;border-left:3px solid var(--good);border-bottom:3px solid var(--good);transform:rotate(-45deg) translate(2px,-3px)}
+.done h2{font-family:var(--display);font-style:italic;font-weight:700;font-size:38px;line-height:1.05;margin:18px 0 6px}
+.done .lead{font-size:15.5px;color:var(--soft)}
+.score{display:flex;gap:8px;margin-top:22px}
+.score div{flex:1;padding:13px;border-radius:16px;background:var(--raise)}
+.score b{display:block;font-size:26px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.score span{font-size:12.5px;color:var(--muted)}
+.score .g b{color:var(--good)} .score .h b{color:var(--hot)}
+.note{margin-top:10px;padding:13px 14px;border-radius:16px;background:var(--raise);font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink);font-weight:600}
+.mission{margin-top:14px;padding:13px 14px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(185,161,255,.3)}
+.mission small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.mission label{display:flex;gap:10px;align-items:flex-start;margin-top:5px;font-size:15px}
+input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.pair{display:flex;gap:8px;margin-top:22px}
+.pair .soft{flex:1;height:60px} .pair .big{flex:1.3}
+
+/* library */
+.lh{display:flex;align-items:center;gap:12px}
+.lh h2{font-family:var(--display);font-style:italic;font-weight:700;font-size:30px;line-height:1.1;margin:0;flex:1;text-wrap:balance}
+.lh span{font-size:13px;color:var(--muted)}
+.list{margin-top:14px}
+.it{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line)}
+.num{width:34px;height:34px;border-radius:11px;background:var(--raise);display:grid;place-items:center;font-size:13.5px;font-weight:700;color:var(--muted);flex:none}
+.num.part{box-shadow:inset 0 0 0 1.5px var(--accent);background:none;color:var(--accent)}
+.num.done{background:var(--accent);color:var(--accent-ink)}
+.it div{flex:1;min-width:0}
+.it b{display:block;font-size:15.5px;font-weight:600}
+.it span{font-size:13px;color:var(--muted)}
+.chev{width:8px;height:8px;border-right:2px solid var(--faint);border-top:2px solid var(--faint);transform:rotate(45deg);flex:none;margin-right:4px}
+.sub{font-size:14px;color:var(--muted);margin-top:6px}
+.convo{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:90%;padding:10px 13px 11px;border-radius:16px}
+.bub.t{align-self:flex-start;background:var(--raise);border-top-left-radius:5px}
+.bub.y{align-self:flex-end;background:#271f3d;border-top-right-radius:5px}
+.bub.d{align-self:center;background:none;padding:0;font-style:italic;color:var(--muted);font-size:14px;text-align:center}
+.bub .pa{font-size:17px;font-weight:600;line-height:1.3}
+.bub .say{font-size:13px;color:var(--muted);margin-top:2px}
+.bub .en{font-size:14px;color:var(--soft);margin-top:3px}
+.bub .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.bub .hear{height:28px;font-size:12px}
+.ed{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.edit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.edit input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-size:16px}
+.edit button{padding:7px 12px;border-radius:10px;background:var(--raise2);font-size:13.5px;font-weight:600}
+.edit button.pri{background:var(--ink);color:var(--bg)}
+
+/* reference */
+.ref section{margin-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.ref h3{font-family:var(--display);font-style:italic;font-weight:700;font-size:23px;margin:0 0 8px}
+.ref section>p{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.ref ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.ref li::marker{font-weight:700;color:var(--accent)}
+.ref i{font-style:normal;font-weight:600;color:var(--accent)}
+.ref dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:15px;align-items:baseline}
+.ref dt{font-weight:700}
+.ref dd{margin:0;color:var(--soft)}
+.ref dd small{display:block;font-size:13px;color:var(--muted)}
+.ref .hear{margin-top:4px;height:26px;font-size:12px}
+body.tts .ref dd .hear{display:flex;width:max-content}
+.tbl{overflow-x:auto}
+.ref table{border-collapse:collapse;width:100%;font-size:15px}
+.ref th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:0 10px 6px 0}
+.ref td{padding:7px 10px 7px 0;border-top:1px solid var(--line)}
+.ref td:nth-child(1){font-weight:700}
+.ref td:nth-child(2){color:var(--muted)}
+.todo{display:flex;flex-direction:column;gap:10px}
+.todo label{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.todo small{display:block;font-size:12px;color:var(--muted)}
+.stuck{display:flex;gap:8px}
+.stuck input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--raise);font-size:16px}
+.stuck button{padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.stucklist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.stucklist li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
+.stucklist button{color:var(--muted);font-size:13px;text-decoration:underline}
+.copy{margin-top:12px;padding:9px 14px;border-radius:12px;background:var(--raise);font-weight:600;font-size:14px}
+.copy:disabled{opacity:.45}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;width:max-content;max-width:min(420px,calc(100% - 40px));padding:11px 16px;border-radius:14px;background:var(--raise2);box-shadow:0 10px 30px -8px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;font-weight:600;transition:.25s;pointer-events:none;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--hot)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<template id="ref-tpl">
+  <section>
+    <h3>Seven checks before you speak</h3>
+    <ol>
+      <li><b>Ser or estar?</b> What something is: origin, job, character, what it is made of. <i>Soy de Londres</i>. How or where it is right now: <i>está cansada</i>, <i>está buenísimo</i>, <i>está bien</i>.</li>
+      <li><b>Does it happen to you?</b> Liking, loving, fancying, hurting: the thing does it to you. <i>Me gusta</i>, <i>me encantan</i>, <i>me apetece</i>, <i>me duele la cabeza</i>.</li>
+      <li><b>Event or scene?</b> Something that happened and finished: <i>fui</i>, <i>salió</i>, <i>fue un desastre</i>. The scene, a habit, a state: <i>era</i>, <i>había</i>, <i>jugaba</i>, <i>estábamos</i>.</li>
+      <li><b>Wish, push, doubt or feeling?</b> Then the verb after <i>que</i> is subjunctive: <i>quiero que vengas</i>, <i>no creo que baje</i>, <i>es una pena que no construya</i>. A plain fact is not: <i>es verdad que son caros</i>.</li>
+      <li><b>Si or cuando?</b> Si never takes the future or the conditional: <i>si llueve</i>, <i>si tuviera</i>, <i>si lo hubiera sabido</i>. Cuando about the future takes the subjunctive: <i>cuando la vea</i>.</li>
+      <li><b>Por or para?</b> Para: the goal, the purpose, who it is for, the deadline. <i>Para dos</i>, <i>para la tos</i>. Por: the reason, the route, the exchange. <i>Por trabajo</i>, <i>por la playa</i>.</li>
+      <li><b>Where does the little word go?</b> In front of a normal verb: <i>la alquilaría</i>. On the end of an infinitive or a command: <i>verla</i>, <i>dame</i>. Person before thing: <i>te lo</i>, and <i>le lo</i> becomes <i>se lo</i>.</li>
+    </ol>
+  </section>
+  <section>
+    <h3>Chunks to own</h3>
+    <dl id="chunks"></dl>
+  </section>
+  <section>
+    <h3>Spain or Latin America</h3>
+    <p>Both are correct Spanish. The left column is what you will hear in Madrid.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Spain</th><th>Latin America</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>vosotros</td><td>ustedes</td><td>you lot (friends)</td></tr>
+        <tr><td>vale</td><td>bueno, ok, dale</td><td>okay</td></tr>
+        <tr><td>coger</td><td>tomar, agarrar</td><td>to take, to catch</td></tr>
+        <tr><td>el móvil</td><td>el celular</td><td>mobile phone</td></tr>
+        <tr><td>el ordenador</td><td>la computadora</td><td>computer</td></tr>
+        <tr><td>el coche</td><td>el carro, el auto</td><td>car</td></tr>
+        <tr><td>conducir</td><td>manejar</td><td>to drive</td></tr>
+        <tr><td>el piso</td><td>el departamento</td><td>flat</td></tr>
+        <tr><td>el zumo</td><td>el jugo</td><td>juice</td></tr>
+        <tr><td>la patata</td><td>la papa</td><td>potato</td></tr>
+        <tr><td>las gafas</td><td>los lentes, los anteojos</td><td>glasses</td></tr>
+        <tr><td>quedar</td><td>verse, juntarse</td><td>to meet up</td></tr>
+        <tr><td>guay</td><td>chévere, padre, bacán</td><td>cool</td></tr>
+        <tr><td>¡qué pasada!</td><td>¡qué increíble!</td><td>amazing!</td></tr>
+        <tr><td>hoy he comido</td><td>hoy comí</td><td>I ate today</td></tr>
+        <tr><td>z, ce, ci like "th"</td><td>z, ce, ci like "s"</td><td>gracias, cerveza</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h3>How it sounds</h3>
+    <dl>
+      <dt>á é í ó ú</dt><dd>The accent marks the stressed part: médico, está. No accent: stress the second-last part, unless the word ends in a consonant other than n or s.</dd>
+      <dt>ñ</dt><dd>Like the ny in canyon: año, España.</dd>
+      <dt>j, ge, gi</dt><dd>A rough h from the back of the throat: jamón, gente.</dd>
+      <dt>z, ce, ci</dt><dd>In Spain, the "th" of think: gracias, cerveza, Barcelona.</dd>
+      <dt>r, rr</dt><dd>One quick tap for r: pero. A roll for rr and a starting r: perro, Roma.</dd>
+      <dt>h</dt><dd>Always silent: hola, hay, hacer.</dd>
+      <dt>b, v</dt><dd>The same sound. Between vowels the lips barely touch: Sevilla, sabe.</dd>
+      <dt>ll, y</dt><dd>Both like the y in yes: calle, playa.</dd>
+      <dt>-o / -a</dt><dd>Your lines use a man's endings: encantado, cansado. A woman says encantada, cansada.</dd>
+    </dl>
+  </section>
+  <section>
+    <h3>Use it this week</h3>
+    <p>One real line per conversation. This is what moves it from the screen into your mouth.</p>
+    <div class="todo" id="todo"></div>
+  </section>
+  <section>
+    <h3>I got stuck</h3>
+    <p>Wanted to say something in real life and could not? Add it in English, then bring the list to Claude to turn into new lines.</p>
+    <form class="stuck" id="stuckform"><input id="stuckin" type="text" placeholder="e.g. I'll ring you back later" aria-label="A sentence you got stuck on"><button type="submit">Add</button></form>
+    <ul class="stucklist" id="stucklist"></ul>
+    <button type="button" class="copy" id="stuckcopy">Copy the list</button>
+  </section>
+</template>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var app = $('#app');
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(cls, text, go) { var b = el('button', cls, text); b.type = 'button'; if (go) b.addEventListener('click', go); return b; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function low(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+
+  /* ---------- the lines ---------- */
+  function mainLine(s) { return s.type === 'pick' ? s.opts.filter(function (o) { return o.k === 'good'; })[0] : s.answer; }
+  function mainNote(s) { return s.type === 'pick' ? mainLine(s).note : s.good; }
+  function traps(s) {
+    var out = [];
+    (s.opts || []).forEach(function (o) { if (o.k === 'bad') out.push({ name: o.name, note: o.note, pa: o.pa }); });
+    Object.keys(s.trapTile || {}).forEach(function (t) { out.push({ name: s.trapTile[t].name, note: s.trapTile[t].note, pa: t.replace(/[.,]$/, '') }); });
+    Object.keys(s.trapSeq || {}).forEach(function (q) { out.push({ name: s.trapSeq[q].name, note: s.trapSeq[q].note, pa: q.split('|').join(' ') }); });
+    return out;
+  }
+  var LINES = [], BYID = {}, TRAPS = {};
+  CONVOS.forEach(function (c, ci) {
+    c.steps.forEach(function (s, si) {
+      if (s.key == null) s.key = si;
+      var l = { id: c.id + ':' + s.key, c: c, ci: ci, s: s, si: si };
+      LINES.push(l); BYID[l.id] = l;
+      traps(s).forEach(function (t) { (TRAPS[t.name] = TRAPS[t.name] || []).push({ line: l, bad: t }); });
+    });
+  });
+  var TRAP_NAMES = Object.keys(TRAPS);
+  var SW = (typeof SWAPS !== 'undefined' ? SWAPS : []).filter(function (w) { return BYID[w.base]; });
+
+  /* ---------- saved progress (this device only) ---------- */
+  var KEY = 'espanol-v1';
+  var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {} };
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw) for (var k in raw) st[k] = raw[k]; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  function seen(id) { return !!st.srs[id]; }
+  function pa(line) { return (line.id && st.mine[line.id]) || line.pa; }
+  function lineObj(l) { var m = mainLine(l.s); m.id = l.id + ':a'; return m; }
+  function themObj(l) { if (l.s.them) l.s.them.id = l.id + ':t'; return l.s.them; }
+  /* ---------- the schedule ---------- */
+  function nextIv(id, r, again) {
+    var c = st.srs[id], iv = c ? c.iv : 0;
+    if (r === 'miss') return 0;
+    if (again) return 1;
+    if (r === 'close') return iv ? Math.max(1, Math.round(iv * 1.2)) : 1;
+    return iv ? Math.max(iv + 1, Math.round(iv * 2.5)) : 2;
+  }
+  function when(n) { return n === 0 ? 'again soon' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+  function dueCount(day) { var n = 0; for (var k in st.srs) if (k.indexOf('swap:') !== 0 && st.srs[k].due <= day) n++; return n; }
+  function openMistakes() { return TRAP_NAMES.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
+
+  /* ---------- building a session ---------- */
+  var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 6;
+  function build(opts) {
+    opts = opts || {};
+    var t = today(), cards = [];
+    if (opts.convo) {
+      LINES.filter(function (l) { return l.c.id === opts.convo; }).forEach(function (l) { cards.push({ kind: seen(l.id) ? 'line' : 'new', l: l }); });
+      return addSwaps(cards, SW.filter(function (w) { return w.base.split(':')[0] === opts.convo; }));
+    }
+    var due = LINES.filter(function (l) { return st.srs[l.id] && st.srs[l.id].due <= t; })
+      .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, REVIEW_MAX);
+    if (opts.ahead && !due.length) due = LINES.filter(function (l) { return st.srs[l.id]; })
+      .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, 8);
+    var fresh = [];
+    for (var i = 0; i < LINES.length && fresh.length < NEW_PER; i++) if (!seen(LINES[i].id)) fresh.push(LINES[i]);
+    var rev = shuffle(due).map(function (l) { return { kind: 'line', l: l }; });
+    cards = rev.slice(0, 3).concat(fresh.map(function (l) { return { kind: 'new', l: l }; }), rev.slice(3));
+    openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).slice(0, 2).forEach(function (n) {
+      var pickFrom = TRAPS[n].filter(function (x) { return seen(x.line.id); }), x = shuffle(pickFrom.length ? pickFrom : TRAPS[n])[0];
+      cards.splice(Math.min(cards.length, Math.ceil(cards.length / 2)), 0, { kind: 'mistake', l: x.line, trap: x.bad, name: n });
+    });
+    return addSwaps(cards, dueSwaps().slice(0, SWAP_PER));
+  }
+  function dueSwaps() {
+    var t = today();
+    return shuffle(SW.filter(function (w) { var c = st.srs['swap:' + w.id]; return seen(w.base) && (!c || c.due <= t); }))
+      .sort(function (a, b) { return (st.srs['swap:' + a.id] ? 1 : 0) - (st.srs['swap:' + b.id] ? 1 : 0); });
+  }
+  function addSwaps(cards, list) {
+    list.forEach(function (w, i) { cards.push({ kind: 'swap', l: BYID[w.base], w: w, n: i + 1, of: list.length }); });
+    return cards;
+  }
+  function plan() {
+    var t = today(), left = LINES.filter(function (l) { return !seen(l.id); }).length;
+    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
+  }
+
+  /* ---------- voice: Claude's voice inside Claude, the phone's own Spanish voice everywhere else ---------- */
+  var tts = null, hearing = null, claudeVoice = false;
+  function webVoice() {
+    var ss = window.speechSynthesis, voice = null;
+    function pickVoice() {
+      var vs = ss.getVoices() || [];
+      voice = vs.filter(function (v) { return /^es[-_]ES/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es\b/i.test(v.lang); })[0] || null;
+    }
+    pickVoice(); try { ss.addEventListener('voiceschanged', pickVoice); } catch (e) {}
+    return {
+      speak: function (text, o) {
+        return new Promise(function (res) {
+          try { ss.cancel(); } catch (e) {}
+          var u = new SpeechSynthesisUtterance(text); u.lang = 'es-ES'; if (voice) u.voice = voice;
+          u.rate = (o && o.rate < 1) ? 0.7 : 0.95;
+          u.onend = function () { res(); }; u.onerror = function () { res(); };
+          ss.speak(u);
+        });
+      },
+      stop: function () { try { ss.cancel(); } catch (e) {} }
+    };
+  }
+  if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') { tts = webVoice(); document.body.classList.add('tts'); }
+  function initTts(n) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      window.claude.use('tts').then(function (x) {
+        if (!x) return; tts = x; claudeVoice = true; document.body.classList.add('tts');
+        try { x.onState(function (s) { if (s.state === 'idle' && hearing) { hearing.classList.remove('on'); hearing = null; } }); } catch (e) {}
+      }, function () {});
+    } else if (n < 40) setTimeout(function () { initTts(n + 1); }, 250);
+  }
+  initTts(0);
+  function hear(line, label, rate, cls) {
+    var b = btn('hear' + (rate < 1 ? ' slow' : '') + (cls ? ' ' + cls : ''), label);
+    b.setAttribute('aria-label', rate < 1 ? 'Hear it slowly' : 'Hear it');
+    if (!line || !line.gu) { b.hidden = true; return b; }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation(); if (!tts) return;
+      if (hearing === b) { try { tts.stop(); } catch (x) {} return; }
+      if (hearing) hearing.classList.remove('on');
+      hearing = b; b.classList.add('on');
+      var text = (line.id && st.mine[line.id]) || line.gu;
+      tts.speak(text, { language: 'es-ES', rate: rate }).then(function () { b.classList.remove('on'); if (hearing === b) hearing = null; },
+        function (err) { b.classList.remove('on'); if (hearing === b) hearing = null; if (err && err.code === 'not_granted' && claudeVoice) { tts = 'speechSynthesis' in window ? webVoice() : null; if (!tts) document.body.classList.remove('tts'); } });
+    });
+    return b;
+  }
+
+  /* ---------- toast ---------- */
+  var toastT = null;
+  function toast(node) { var t = $('#toast'); t.textContent = ''; t.appendChild(node); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2800); }
+  function toastText(pre, bold) { var s = el('span'); s.appendChild(document.createTextNode(pre)); if (bold) s.appendChild(el('b', '', bold)); return s; }
+
+  /* ---------- screens ---------- */
+  var keyHandler = null;
+  function screen() { app.textContent = ''; keyHandler = null; window.scrollTo(0, 0); var s = el('div', 'screen'); app.appendChild(s); return s; }
+  document.addEventListener('keydown', function (e) { if (keyHandler && !/INPUT|TEXTAREA/.test(e.target.tagName)) keyHandler(e); });
+  function focus(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+
+  var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function greeting() { var h = new Date().getHours(); return h < 5 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
+  function home() {
+    sess = null;
+    var s = screen(), p = plan(), t = today(), total = p.due + p.fresh + p.mist + p.swaps;
+    var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', greeting())); s.appendChild(h);
+    var mix = el('div', 'mix');
+    [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes'], ['w', p.swaps, p.swaps === 1 ? 'swap' : 'swaps']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
+    s.appendChild(mix);
+    var mins = Math.max(2, Math.round((p.due + p.fresh * 2 + p.mist + p.swaps + 1) * 30 / 60));
+    var go = total ? btn('big play start', 'Start · ' + mins + ' min', function () { start(build()); })
+      : btn('big start', 'Practise anyway', function () { start(build({ ahead: true })); });
+    s.appendChild(go);
+    if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.'));
+    var links = el('div', 'links');
+    links.appendChild(btn('link', 'Swap drill', swapDrill)); links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
+    s.appendChild(links);
+    var wk = el('div', 'week'), dow = (new Date().getDay() + 6) % 7, monday = t - dow, n = 0;
+    for (var i = 0; i < 7; i++) { var on = !!st.days[monday + i]; if (on) n++; wk.appendChild(el('i', (on ? 'on' : '') + (i === dow ? ' now' : ''))); }
+    s.appendChild(wk);
+    var seenN = LINES.filter(function (l) { return seen(l.id); }).length;
+    s.appendChild(el('p', 'foot', n + (n === 1 ? ' day' : ' days') + ' this week · ' + seenN + ' of ' + LINES.length + ' lines'));
+    keyHandler = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go.click(); } };
+  }
+
+  function swapDrill() {
+    var t = today(), ok = SW.filter(function (w) { return seen(w.base); });
+    if (!ok.length) { toast(toastText('Swaps unlock as you learn lines. Do a session first.')); return; }
+    var list = shuffle(ok).sort(function (a, b) {
+      function rank(w) { var c = st.srs['swap:' + w.id]; return !c ? 0 : c.due <= t ? 1 : 2; }
+      return rank(a) - rank(b);
+    }).slice(0, 10);
+    start(addSwaps([], list));
+  }
+
+  /* ---------- a session ---------- */
+  var sess = null;
+  function start(cards, from) {
+    if (!cards.length) { home(); return; }
+    sess = { cards: cards, i: 0, res: { got: 0, close: 0, miss: 0 }, again: {}, t0: Date.now(), from: from || null, newSeen: {} };
+    card();
+  }
+  function leave() { if (sess && sess.from) convo(sess.from); else home(); }
+  function bar(s) {
+    var b = el('div', 'sbar'), x = btn('round x', '', leave); x.setAttribute('aria-label', 'End session');
+    var tr = el('div', 'track'), sp = el('span'); sp.style.width = (sess.i / sess.cards.length * 100) + '%'; tr.appendChild(sp);
+    b.appendChild(x); b.appendChild(tr); b.appendChild(el('small', '', (sess.i + 1) + '/' + sess.cards.length)); s.appendChild(b);
+  }
+  function context(s, l) {
+    var c = el('div', 'ctx'); c.appendChild(el('span', 'av', l.c.who.charAt(0)));
+    var p = el('p'); p.appendChild(el('b', '', l.c.who)); p.appendChild(document.createTextNode(', ' + low(l.c.place)));
+    p.appendChild(el('br')); p.appendChild(document.createTextNode((l.ci + 1) + ' · ' + l.c.title)); c.appendChild(p); s.appendChild(c);
+    if (l.s.them) {
+      var th = themObj(l), w = el('div', 'them'), q = el('p'); q.appendChild(document.createTextNode('"' + pa(th) + '" ')); q.appendChild(el('em', '', th.en));
+      w.appendChild(hear(th, '', 1, 'mini')); w.appendChild(q); s.appendChild(w);
+    } else { var dd = el('div', 'them dir'); dd.appendChild(el('p', '', l.s.dir)); s.appendChild(dd); }
+  }
+  function promptText(c) {
+    if (c.kind === 'swap') return 'Now say: "' + c.w.prompt + '"';
+    return 'Say: "' + lineObj(c.l).en + '"';
+  }
+  function litBox(c) {
+    var t = typeof LIT !== 'undefined' && LIT[c.kind === 'swap' ? c.w.id : c.l.id];
+    if (!t) return null;
+    var b = el('div', 'lit'); b.appendChild(el('small', '', 'Word for word')); b.appendChild(el('p', '', t)); return b;
+  }
+  function card() {
+    var c = sess.cards[sess.i]; if (!c) { done(); return; }
+    var s = screen(); bar(s);
+    if (c.kind === 'swap') {
+      s.appendChild(el('p', 'kind', 'Swap round · ' + c.n + ' of ' + c.of));
+      var f = el('div', 'from'); f.appendChild(el('small', '', 'You know')); f.appendChild(el('p', '', pa(lineObj(c.l)))); s.appendChild(f);
+      s.appendChild(el('div', 'arrow')); s.appendChild(el('span', 'chip', c.w.change));
+      s.appendChild(el('p', 'prompt', promptText(c)));
+      var lb = litBox(c); if (lb) s.appendChild(lb);
+    } else {
+      context(s, c.l);
+      var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
+      s.appendChild(el('p', k[0], k[1]));
+      if (c.l.s.ask) s.appendChild(el('p', 'task', c.l.s.ask));
+      s.appendChild(el('p', 'prompt', promptText(c)));
+      var lb2 = litBox(c); if (lb2) s.appendChild(lb2);
+    }
+    if (c.kind === 'new') { reveal(c, s); return; }
+    var grow = el('div', 'grow');
+    if (c.kind !== 'swap' && c.l.s.hint) {
+      var hb = btn('link', 'Hint', function () { var hp = el('p', 'hintline', c.l.s.hint); hb.replaceWith(hp); });
+      hb.style.alignSelf = 'flex-start'; hb.style.marginTop = '14px'; s.appendChild(hb);
+    }
+    s.appendChild(grow);
+    s.appendChild(el('p', 'sayit', 'Say it out loud, then check'));
+    var show = btn('soft', 'Show answer', function () { reveal(c); });
+    s.appendChild(show);
+    keyHandler = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); show.click(); } };
+  }
+  function reveal(c, keep) {
+    var s = keep;
+    if (!s) { s = screen(); bar(s); s.appendChild(el('p', 'prompt small', promptText(c))); }
+    var line = c.kind === 'swap' ? c.w.answer : lineObj(c.l);
+    var a = el('div', 'ans'); a.appendChild(el('p', 'pa', pa(line)));
+    if (line.id && st.mine[line.id]) a.appendChild(el('span', 'tag', 'Your version'));
+    else if (line.say) a.appendChild(el('p', 'say', line.say));
+    a.appendChild(el('p', 'en', line.en));
+    var hr = el('div', 'hearrow'); hr.appendChild(hear(line, 'Hear it', 1)); hr.appendChild(hear(line, 'Slow', 0.75)); a.appendChild(hr);
+    s.appendChild(a);
+    var w = el('p', 'why'); w.appendChild(el('b', '', 'Why: ')); w.appendChild(document.createTextNode(c.kind === 'swap' ? c.w.note : mainNote(c.l.s))); s.appendChild(w);
+    if (c.kind === 'mistake') {
+      var nb = el('div', 'not'); nb.appendChild(el('small', '', 'Not')); nb.appendChild(el('p', '', c.trap.pa)); s.appendChild(nb);
+      s.appendChild(el('p', 'why', c.trap.note));
+    } else if (c.kind !== 'swap') {
+      var trap = traps(c.l.s)[0];
+      if (trap) { var tw = el('p', 'why'); tw.appendChild(el('b', '', 'Watch for: ')); tw.appendChild(document.createTextNode(trap.name.charAt(0).toLowerCase() + trap.name.slice(1) + '.')); s.appendChild(tw); }
+    }
+    s.appendChild(el('div', 'grow'));
+    if (c.kind === 'new') {
+      s.appendChild(el('p', 'sayit', 'Say it out loud twice. It comes back in a few cards.'));
+      var nx = btn('big', 'Next', function () { rateNew(c); });
+      s.appendChild(nx);
+      keyHandler = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nx.click(); } };
+      return;
+    }
+    var id = srsId(c);
+    s.appendChild(el('p', 'rateq', 'How did yours compare?'));
+    var three = el('div', 'three'), bs = [];
+    [['m', 'Missed', 'miss'], ['c', 'Close', 'close'], ['g', 'Got it', 'got']].forEach(function (x) {
+      var label = c.kind === 'mistake' ? (x[2] === 'got' ? Math.min(3, (st.beat[c.name] || 0) + (st.beatDay[c.name] === today() ? 0 : 1)) + ' of 3' : x[2] === 'miss' ? 'starts over' : 'no change')
+        : when(nextIv(id, x[2], c.again));
+      var b = btn(x[0]); b.appendChild(document.createTextNode(x[1])); b.appendChild(el('small', '', label));
+      b.addEventListener('click', function () { rate(c, x[2]); }); three.appendChild(b); bs.push(b);
+    });
+    s.appendChild(three);
+    keyHandler = function (e) { var i = { '1': 0, '2': 1, '3': 2 }[e.key]; if (i != null) bs[i].click(); };
+  }
+  function srsId(c) { return c.kind === 'swap' ? 'swap:' + c.w.id : c.l.id; }
+  function markDay() { st.days[today()] = 1; }
+  function rateNew(c) {
+    st.srs[c.l.id] = { iv: 0, due: today() + 1, reps: 0, lapses: 0 };
+    sess.newSeen[c.l.c.id] = 1;
+    sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: 'line', l: c.l, fresh: true });
+    markDay(); save(); sess.i++; card();
+  }
+  function rate(c, r) {
+    var t = today(), id = srsId(c);
+    sess.res[r]++;
+    if (c.kind === 'mistake') {
+      if (r === 'got' && st.beatDay[c.name] !== t) { st.beat[c.name] = (st.beat[c.name] || 0) + 1; st.beatDay[c.name] = t; if (st.beat[c.name] >= 3) toast(toastText('Beaten for good: ', c.name)); }
+      if (r === 'miss') { st.beat[c.name] = 0; st.beatDay[c.name] = t; }
+    } else {
+      var cur = st.srs[id] || { iv: 0, due: t, reps: 0, lapses: 0 }, n = nextIv(id, r, c.again);
+      if (r === 'miss') {
+        cur.iv = 0; cur.due = t + 1; cur.lapses++;
+        if (!sess.again[id]) { sess.again[id] = 1; sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: c.kind, l: c.l, w: c.w, n: c.n, of: c.of, again: true }); }
+        if (c.kind !== 'swap') { var tr = traps(c.l.s)[0]; if (tr && !st.found[tr.name]) { st.found[tr.name] = 1; st.beat[tr.name] = 0; toast(toastText('Added to your mistakes: ', tr.name)); } }
+      } else { cur.iv = n; cur.due = t + n; cur.reps++; }
+      st.srs[id] = cur;
+    }
+    markDay(); save(); sess.i++; card();
+  }
+  function done() {
+    var s = screen(), t = today(), r = sess.res, mins = Math.max(1, Math.round((Date.now() - sess.t0) / 60000));
+    s.classList.add('done'); s.appendChild(el('div', 'tick'));
+    s.appendChild(el('h2', '', sess.from ? 'Conversation done' : 'Done for today'));
+    var n = r.got + r.close + r.miss;
+    s.appendChild(el('p', 'lead', n + (n === 1 ? ' card' : ' cards') + ' marked in ' + mins + (mins === 1 ? ' minute.' : ' minutes.')));
+    var sc = el('div', 'score');
+    [['g', r.got, 'got it'], ['', r.close, 'close'], ['h', r.miss, 'missed']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); sc.appendChild(d); });
+    s.appendChild(sc);
+    var tom = dueCount(t + 1), left = LINES.filter(function (l) { return !seen(l.id); }).length, om = openMistakes();
+    var nt = el('p', 'note'); nt.appendChild(el('b', '', 'Tomorrow: '));
+    nt.appendChild(document.createTextNode(tom + ' to review' + (left ? ', ' + Math.min(NEW_PER, left) + ' new' : '') + (om.length ? ', and "' + om[0] + '"' + (om.length > 1 ? ' plus ' + (om.length - 1) + ' more.' : '.') : '.')));
+    s.appendChild(nt);
+    var full = CONVOS.filter(function (cv) { return sess.newSeen[cv.id] && !st.mission[cv.id] && cv.steps.every(function (x) { return seen(cv.id + ':' + x.key); }); })[0];
+    if (full) s.appendChild(missionBox(full));
+    s.appendChild(el('div', 'grow'));
+    var pr = el('div', 'pair'), from = sess.from;
+    pr.appendChild(btn('soft', from ? 'Back' : 'Home', function () { if (from) convo(from); else home(); }));
+    var more = btn('big', 'Keep going', function () { var nx = build({ ahead: true }); if (nx.length) start(nx); else home(); });
+    pr.appendChild(more); s.appendChild(pr);
+    keyHandler = function (e) { if (e.key === 'Enter') more.click(); };
+  }
+  function missionBox(cv) {
+    var b = el('div', 'mission'); b.appendChild(el('small', '', 'Use it this week'));
+    var lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.id = 'mission-' + cv.id; cb.checked = !!st.mission[cv.id];
+    cb.addEventListener('change', function () { st.mission[cv.id] = cb.checked ? 1 : 0; save(); });
+    lab.appendChild(cb); lab.appendChild(el('span', '', cv.mission)); b.appendChild(lab); return b;
+  }
+
+  /* ---------- library ---------- */
+  function header(s, title, back) {
+    var h = el('div', 'lh'), b = btn('round back', '', back); b.setAttribute('aria-label', 'Back');
+    h.appendChild(b); h.appendChild(el('h2', '', title)); s.appendChild(h); return h;
+  }
+  function library() {
+    sess = null;
+    var s = screen(); header(s, 'Conversations', home).appendChild(el('span', '', CONVOS.length));
+    var list = el('div', 'list');
+    CONVOS.forEach(function (c, i) {
+      var n = c.steps.filter(function (x) { return seen(c.id + ':' + x.key); }).length, all = n === c.steps.length;
+      var it = btn('it', '', function () { convo(c.id); });
+      it.appendChild(el('span', 'num' + (all ? ' done' : n ? ' part' : ''), i + 1));
+      var d = el('div'); d.appendChild(el('b', '', c.title)); d.appendChild(el('span', '', c.lv + ' · ' + c.who + (all ? ' · learned' : n ? ' · ' + n + ' of ' + c.steps.length : ''))); it.appendChild(d);
+      it.appendChild(el('i', 'chev')); list.appendChild(it);
+    });
+    s.appendChild(list);
+  }
+  function convo(id) {
+    sess = null;
+    var ci = CONVOS.findIndex(function (c) { return c.id === id; }), c = CONVOS[ci], s = screen();
+    header(s, (ci + 1) + ' · ' + c.title, library);
+    s.appendChild(el('p', 'sub', c.lv + ' · ' + c.who + ', ' + c.rel + ' · ' + low(c.place)));
+    var go = btn('big play', 'Practise this conversation', function () { start(build({ convo: c.id }), c.id); });
+    go.style.marginTop = '18px'; s.appendChild(go);
+    var cv = el('div', 'convo');
+    LINES.filter(function (l) { return l.c.id === id; }).forEach(function (l) {
+      if (l.s.them) cv.appendChild(bubble('t', themObj(l))); else cv.appendChild(el('div', 'bub d', l.s.dir));
+      cv.appendChild(bubble('y', lineObj(l)));
+    });
+    s.appendChild(cv);
+    s.appendChild(missionBox(c));
+  }
+  function bubble(cls, line) {
+    var d = el('div', 'bub ' + cls);
+    function draw() {
+      d.textContent = '';
+      d.appendChild(el('p', 'pa', pa(line)));
+      if (st.mine[line.id]) d.appendChild(el('span', 'tag', 'Your version')); else if (line.say) d.appendChild(el('p', 'say', line.say));
+      d.appendChild(el('p', 'en', line.en));
+      var row = el('div', 'row'); row.appendChild(hear(line, 'Hear it', 1)); row.appendChild(hear(line, 'Slow', 0.75));
+      row.appendChild(btn('ed', st.mine[line.id] ? 'Change your version' : 'I\'d say it differently', edit)); d.appendChild(row);
+    }
+    function edit() {
+      var f = el('form', 'edit'), inp = el('input'); inp.type = 'text'; inp.id = 'edit-' + line.id.replace(/:/g, '-'); inp.value = pa(line);
+      inp.setAttribute('aria-label', 'How you would say this line');
+      var sv = el('button', 'pri', 'Save'); sv.type = 'submit';
+      f.appendChild(inp); f.appendChild(sv); f.appendChild(btn('', 'Use the original', function () { delete st.mine[line.id]; save(); draw(); }));
+      f.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (v && v !== line.pa) st.mine[line.id] = v; else delete st.mine[line.id]; save(); draw(); });
+      var r = d.querySelector('.row'); if (r) r.replaceWith(f); try { inp.focus(); } catch (e) {}
+    }
+    draw(); return d;
+  }
+
+  /* ---------- reference ---------- */
+  function reference() {
+    sess = null;
+    var s = screen(); header(s, 'Reference', home);
+    var r = el('div', 'ref'); r.appendChild($('#ref-tpl').content.cloneNode(true)); s.appendChild(r);
+    var dl = r.querySelector('#chunks');
+    CHUNKS.forEach(function (c) { dl.appendChild(el('dt', '', c[0])); var dd = el('dd', '', c[2]); if (c[1]) dd.appendChild(el('small', '', c[1])); dd.appendChild(hear({ gu: c[3] }, 'Hear it', 1)); dl.appendChild(dd); });
+    var todo = r.querySelector('#todo');
+    CONVOS.forEach(function (c, i) {
+      var lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.id = 'todo-' + c.id; cb.checked = !!st.mission[c.id];
+      cb.addEventListener('change', function () { st.mission[c.id] = cb.checked ? 1 : 0; save(); });
+      var sp = el('span'); sp.appendChild(el('small', '', (i + 1) + ' · ' + c.title)); sp.appendChild(document.createTextNode(c.mission));
+      lab.appendChild(cb); lab.appendChild(sp); todo.appendChild(lab);
+    });
+    var copyB = r.querySelector('#stuckcopy');
+    function drawStuck() {
+      var ul = r.querySelector('#stucklist'); ul.textContent = '';
+      st.stuck.forEach(function (t, i) { var li = el('li'); li.appendChild(el('span', '', t)); li.appendChild(btn('', 'Remove', function () { st.stuck.splice(i, 1); save(); drawStuck(); })); ul.appendChild(li); });
+      copyB.disabled = !st.stuck.length;
+    }
+    r.querySelector('#stuckform').addEventListener('submit', function (e) { e.preventDefault(); var inp = r.querySelector('#stuckin'), v = inp.value.trim(); if (!v) return; st.stuck.push(v); save(); inp.value = ''; drawStuck(); });
+    copyB.addEventListener('click', function () {
+      var text = 'Lines I got stuck on in Spanish:\n' + st.stuck.map(function (t) { return '- ' + t; }).join('\n');
+      function fin(ok) { copyB.textContent = ok ? 'Copied' : 'Could not copy. Select the list by hand.'; setTimeout(function () { copyB.textContent = 'Copy the list'; }, 2200); }
+      try { navigator.clipboard.writeText(text).then(function () { fin(true); }, function () { fin(false); }); } catch (e) { fin(false); }
+    });
+    drawStuck();
+  }
+
+  home();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
