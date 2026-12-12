@@ -102,6 +102,11 @@ p{margin:0}
 .rung .track{margin-top:7px}
 .rung .can{margin-top:6px;color:var(--soft)}
 .howlv{margin-top:18px;font-size:14px;color:var(--muted)}
+.move{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.move h3{font-size:16px;font-weight:700}
+.move p{font-size:14px;color:var(--muted)}
+.move textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--raise);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;resize:vertical}
+.move .msg{color:var(--hot)}
 .lvup{margin-top:18px;padding:14px 15px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--accent);background:rgba(185,161,255,.08)}
 .lvup small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .lvup p{font-size:16px;margin-top:4px;color:var(--soft)}
@@ -367,7 +372,44 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   var KEY = 'espanol-v1';
   var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {}, passed: {}, placed: 0 };
   try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw) for (var k in raw) st[k] = raw[k]; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  /* progress lives in this browser; inside Claude it is also kept in your Claude account, so it survives and follows you between devices */
+  var cloud = null, cloudT = null, cloudBusy = false, cloudAgain = false, onHome = false;
+  function save() {
+    st.at = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    if (cloud) { clearTimeout(cloudT); cloudT = setTimeout(pushCloud, 1200); }
+  }
+  function pushCloud() {
+    if (!cloud) return;
+    if (cloudBusy) { cloudAgain = true; return; }
+    cloudBusy = true;
+    cloud.set({ s: JSON.stringify(st), at: st.at || 0 }).then(done, done);
+    function done() { cloudBusy = false; if (cloudAgain) { cloudAgain = false; pushCloud(); } }
+  }
+  function adopt(raw) {
+    var fresh = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {}, passed: {}, placed: 0 };
+    for (var k in fresh) st[k] = fresh[k];
+    for (var j in raw) st[j] = raw[j];
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function initCloud() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      var db = r[0], user = r[1]; if (!db || !user) return;
+      return Promise.resolve(user.id()).then(function (uid) {
+        if (!uid) return;
+        var ref = db.collection('data/users/' + uid).doc('progress');
+        return ref.get().then(function (snap) {
+          var remote = null;
+          if (snap.exists) { try { remote = JSON.parse(snap.data().s); } catch (e) {} }
+          cloud = ref;
+          if (remote && (remote.at || 0) > (st.at || 0)) { adopt(remote); if (onHome) home(); }
+          else if (Object.keys(st.srs).length || st.placed) pushCloud();
+        });
+      });
+    }).catch(function () {});
+  }
+  setTimeout(initCloud, 0);
 
   function seen(id) { return !!st.srs[id]; }
   function pa(line) { return (line.id && st.mine[line.id]) || line.pa; }
@@ -502,14 +544,14 @@ body.tts .ref dd .hear{display:flex;width:max-content}
 
   /* ---------- screens ---------- */
   var keyHandler = null;
-  function screen() { app.textContent = ''; keyHandler = null; window.scrollTo(0, 0); var s = el('div', 'screen'); app.appendChild(s); return s; }
+  function screen() { onHome = false; app.textContent = ''; keyHandler = null; window.scrollTo(0, 0); var s = el('div', 'screen'); app.appendChild(s); return s; }
   document.addEventListener('keydown', function (e) { if (keyHandler && !/INPUT|TEXTAREA/.test(e.target.tagName)) keyHandler(e); });
   function focus(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
 
   var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
   function home() {
-    sess = null;
+    sess = null; onHome = true;
     var s = screen(), p = plan(), t = today(), cs = curStep(), total = p.due + p.fresh + p.mist + p.swaps;
     var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', greeting())); s.appendChild(h);
     var mix = el('div', 'mix');
@@ -745,6 +787,26 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     s.appendChild(el('p', 'howlv', 'A step passes when every line in it is solid, meaning you got it right after a gap of five days or more, and any mistakes you made in it are beaten three times. New lines come from your current step.'));
     var pb = btn('link', st.placed ? 'Redo the placement check' : 'Take the placement check', placement); pb.style.alignSelf = 'flex-start'; pb.style.marginTop = '14px';
     s.appendChild(pb);
+    var mv = el('div', 'move');
+    mv.appendChild(el('h3', '', 'Move your progress'));
+    mv.appendChild(el('p', '', 'The iPhone app, a Safari tab and the Claude version each keep their own progress. Copy the code here, then paste it into the copy you want to keep using.'));
+    var cb = btn('copy', 'Copy progress code', function () {
+      var code = JSON.stringify(st);
+      var ok = function () { cb.textContent = 'Copied'; setTimeout(function () { cb.textContent = 'Copy progress code'; }, 1800); };
+      try { navigator.clipboard.writeText(code).then(ok, function () { ta.value = code; ta.select(); cb.textContent = 'Copy it from the box below'; }); }
+      catch (e) { ta.value = code; ta.select(); }
+    });
+    mv.appendChild(cb);
+    var ta = el('textarea'); ta.placeholder = 'Paste a progress code here'; ta.setAttribute('aria-label', 'Progress code'); ta.rows = 3; mv.appendChild(ta);
+    var msg = el('p', 'msg');
+    mv.appendChild(btn('copy', 'Load this progress', function () {
+      var raw = null; try { raw = JSON.parse(ta.value.trim()); } catch (e) {}
+      if (!raw || typeof raw !== 'object' || !raw.srs) { msg.textContent = 'That code did not work. Copy it again and paste the whole thing.'; return; }
+      adopt(raw); save(); levels();
+      toast(toastText('Progress loaded: ', curStep() < LV.length ? LV[curStep()].id : 'all steps'));
+    }));
+    mv.appendChild(msg);
+    s.appendChild(mv);
   }
   function lvupBox(v) {
     var b = el('div', 'lvup'); b.appendChild(el('small', '', 'Level up'));
