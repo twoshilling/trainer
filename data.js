@@ -192,10 +192,10 @@ var CONVOS = [
         type: 'pick', ask: 'Promise you will come next week.', hint: 'I will come: aauuñgaa.',
         opts: [
           { pa: 'Agle hafte aauuñgaa, pakkaa.', say: 'UG-lay HUF-tay aa-OOÑ-gaa, PUK-kaa', en: 'I\'ll come next week, promise.', gu: 'ਅਗਲੇ ਹਫ਼ਤੇ ਆਊਂਗਾ, ਪੱਕਾ।', k: 'good', note: 'Aauuñgaa: I will come. Pakkaa: for definite.' },
-          { pa: 'Agle hafte aavaañge, pakkaa.', say: 'UG-lay HUF-tay aa-VAAÑ-gay, PUK-kaa', en: 'We\'ll come next week, promise.', k: 'bad', name: M_END, note: '-aañge is we. On your own it is aauuñgaa.' },
+          { pa: 'Agle hafte aañge, pakkaa.', say: 'UG-lay HUF-tay AAÑ-gay, PUK-kaa', en: 'We\'ll come next week, promise.', k: 'bad', name: M_END, note: '-aañge is we. On your own it is aauuñgaa.' },
           { pa: 'Mainuñ nai pataa.', say: 'MEH-nooñ neh puh-TAA', en: 'I don\'t know.', k: 'ok', note: 'Perfect Punjabi, wrong answer. He will keep asking until he gets a day.' }
         ],
-        tip: 'Textbooks write aavaañgaa. In Doabi speech you will mostly hear aauuñgaa.'
+        tip: 'Aauuñgaa is the everyday Doabi form. There is no v in it.'
       },
       {
         them: { pa: 'Roṭii khaa lii?', say: 'RO-tee khaa lee?', en: 'Have you eaten?', gu: 'ਰੋਟੀ ਖਾ ਲਈ?' },
@@ -246,7 +246,7 @@ var CONVOS = [
         opts: [
           { pa: 'Ṭhiik aa, maiñ baaraañ baje aa jaauuñgaa.', say: 'TEEK aa, meh BAA-raañ BUJ-ay aa JAA-ooñ-gaa', en: 'Okay, I\'ll come at twelve.', gu: 'ਠੀਕ ਆ, ਮੈਂ ਬਾਰਾਂ ਬਜੇ ਆ ਜਾਊਂਗਾ।', k: 'good', note: 'Aa jaauuñgaa: I will turn up. -uuñgaa is the "I will" ending.' },
           { pa: 'Ṭhiik aa, maiñ baaraañ baje aa gayaa.', say: 'TEEK aa, meh BAA-raañ BUJ-ay aa gyaa', en: 'Okay, I came at twelve.', k: 'bad', name: M_TENSE, note: 'Aa gayaa has already happened. For Saturday it is aa jaauuñgaa.' },
-          { pa: 'Ṭhiik aa, maiñ baaraañ baje aa jaavaañge.', say: 'TEEK aa, meh BAA-raañ BUJ-ay aa JAA-vaañ-gay', en: 'Okay, we\'ll come at twelve.', k: 'bad', name: M_END, note: '-aañge is we. You are one man: aa jaauuñgaa.' }
+          { pa: 'Ṭhiik aa, maiñ baaraañ baje aa jaañge.', say: 'TEEK aa, meh BAA-raañ BUJ-ay aa JAAÑ-gay', en: 'Okay, we\'ll come at twelve.', k: 'bad', name: M_END, note: '-aañge is we. You are one man: aa jaauuñgaa.' }
         ]
       },
       {
@@ -1025,8 +1025,8 @@ var CONVOS = [
         them: { pa: 'Fer agge rok de.', say: 'FER UG-gay ROK day', en: 'Then stop further up.', gu: 'ਫੇਰ ਅੱਗੇ ਰੋਕ ਦੇ।' },
         pre: { q: 'Tap the word for "ahead".', word: 'agge', yes: 'Agge: ahead, further on. Pichchhe: behind.' },
         type: 'say', prompt: 'Okay. Shall I come with you?',
-        answer: { pa: 'Ṭhiik aa. Maiñ naaḷ aavaañ?', say: 'TEEK aa. meh NAAL AA-vaañ?', en: 'Okay. Shall I come with you?', gu: 'ਠੀਕ ਆ। ਮੈਂ ਨਾਲ ਆਵਾਂ?' },
-        good: 'Aavaañ: shall I come. The asking ending again, like karaañ and rakkhaañ.'
+        answer: { pa: 'Ṭhiik aa. Maiñ naaḷ aauuñ?', say: 'TEEK aa. meh NAAL aa-OOÑ?', en: 'Okay. Shall I come with you?', gu: 'ਠੀਕ ਆ। ਮੈਂ ਨਾਲ ਆਊਂ?' },
+        good: 'Aauuñ: shall I come. After a verb ending in -aa, the asking ending is -uuñ.'
       },
       {
         them: { pa: 'Nai, tuuñ gaḍḍii bich baiṭh. Maiñ panj miṇṭaañ bich aaii.', say: 'neh, TOOÑ GUD-dee bich BETH. meh PUNJ MINT-aañ bich AA-ee', en: 'No, you sit in the car. I\'ll be five minutes.', gu: 'ਨਹੀਂ, ਤੂੰ ਗੱਡੀ ਬਿੱਚ ਬੈਠ। ਮੈਂ ਪੰਜ ਮਿੰਟਾਂ ਬਿੱਚ ਆਈ।' },
@@ -1172,8 +1172,8 @@ var CONVOS = [
         pre: { q: 'Tap either word of the phrase that means "every time".', word: 'Har baar', yes: 'Har baar: every time. Aidaañ ii: exactly like this.' },
         type: 'build', ask: 'Tell her this time you really will come.', hint: 'You alone.',
         answer: { pa: 'Is baar sachchii aauuñgaa.', say: 'is baar SUCH-ee aa-OOÑ-gaa', en: 'This time I really will come.', gu: 'ਇਸ ਬਾਰ ਸੱਚੀ ਆਊਂਗਾ।' },
-        tiles: ['Is baar', 'sachchii', 'aauuñgaa.'], extra: ['aavaañge.'],
-        trapTile: { 'aavaañge.': { name: M_END, note: 'Aavaañge is we. You alone: aauuñgaa.' } },
+        tiles: ['Is baar', 'sachchii', 'aauuñgaa.'], extra: ['aañge.'],
+        trapTile: { 'aañge.': { name: M_END, note: 'Aañge is we. You alone: aauuñgaa.' } },
         good: 'Is baar: this time. Sachchii: really, honestly.'
       },
       {
@@ -1227,8 +1227,8 @@ var EXTRA = {
   ],
   chaa: [
     [0, { key: 'x1',
-      them: { pa: 'Chiinii kinnii paavaañ?', say: 'CHEE-nee KIN-nee PAA-vaañ?', en: 'How much sugar shall I put in?', gu: 'ਚੀਨੀ ਕਿੰਨੀ ਪਾਵਾਂ?' },
-      pre: { q: 'Tap the word for sugar.', word: 'Chiinii', yes: 'Chiinii: sugar. Paavaañ: shall I put.' },
+      them: { pa: 'Chiinii kinnii paauuñ?', say: 'CHEE-nee KIN-nee PAA-ooñ?', en: 'How much sugar shall I put in?', gu: 'ਚੀਨੀ ਕਿੰਨੀ ਪਾਊਂ?' },
+      pre: { q: 'Tap the word for sugar.', word: 'Chiinii', yes: 'Chiinii: sugar. Paauuñ: shall I put.' },
       type: 'pick', ask: 'Answer her: a little, or none.', hint: 'If you ask her not to, it is naa.',
       opts: [
         { pa: 'Thoṛii jii, Biibii. Ikk chamach.', say: 'THO-ree jee, BEE-bee. ik CHUM-uch', en: 'Just a little, Biibii. One spoon.', gu: 'ਥੋੜ੍ਹੀ ਜਿਹੀ, ਬੀਬੀ। ਇੱਕ ਚਮਚ।', k: 'good', note: 'Chamach: spoon. Ikk chamach, do chamach.' },
@@ -1277,12 +1277,12 @@ var EXTRA = {
   ],
   plans: [
     [2, { key: 'x1',
-      them: { pa: 'Othe kujh khaavaañge.', say: 'OTH-ay kooj KHAA-vaañ-gay', en: 'We\'ll eat something there.', gu: 'ਉੱਥੇ ਕੁਝ ਖਾਵਾਂਗੇ।' },
-      pre: { q: 'Tap the word that means "we will eat".', word: 'khaavaañge', yes: 'Khaavaañge. -aañge is the "we will" ending.' },
+      them: { pa: 'Othe kujh khaañge.', say: 'OTH-ay kooj KHAAÑ-gay', en: 'We\'ll eat something there.', gu: 'ਉੱਥੇ ਕੁਝ ਖਾਂਗੇ।' },
+      pre: { q: 'Tap the word that means "we will eat".', word: 'khaañge', yes: 'Khaañge. -aañge is the "we will" ending.' },
       type: 'pick', ask: 'Say yes, the two of you will have chole bhature.', hint: 'Two of you: the "we will" ending.',
       opts: [
-        { pa: 'Haañ, aapaañ chole bhaṭuure khaavaañge.', say: 'haañ, AA-paañ CHO-lay buh-TOO-ray KHAA-vaañ-gay', en: 'Yeah, we\'ll have chole bhature.', gu: 'ਹਾਂ, ਆਪਾਂ ਛੋਲੇ ਭਟੂਰੇ ਖਾਵਾਂਗੇ।', k: 'good', note: 'Aapaañ ... khaavaañge: you and me, we will eat.' },
-        { pa: 'Haañ, aapaañ chole bhaṭuure khaauuñgaa.', say: 'haañ, AA-paañ CHO-lay buh-TOO-ray khaa-OOÑ-gaa', en: 'Broken: "we" with the ending for "I".', k: 'bad', name: M_END, note: 'Khaauuñgaa is you alone. The two of you: khaavaañge.' },
+        { pa: 'Haañ, aapaañ chole bhaṭuure khaañge.', say: 'haañ, AA-paañ CHO-lay buh-TOO-ray KHAAÑ-gay', en: 'Yeah, we\'ll have chole bhature.', gu: 'ਹਾਂ, ਆਪਾਂ ਛੋਲੇ ਭਟੂਰੇ ਖਾਂਗੇ।', k: 'good', note: 'Aapaañ ... khaañge: you and me, we will eat.' },
+        { pa: 'Haañ, aapaañ chole bhaṭuure khaauuñgaa.', say: 'haañ, AA-paañ CHO-lay buh-TOO-ray khaa-OOÑ-gaa', en: 'Broken: "we" with the ending for "I".', k: 'bad', name: M_END, note: 'Khaauuñgaa is you alone. The two of you: khaañge.' },
         { pa: 'Haañ, ṭhiik aa.', say: 'haañ, TEEK aa', en: 'Yeah, okay.', k: 'ok', note: 'Fine. Say what you want to eat.' }
       ] }],
     [2, { key: 'x2',
@@ -1599,7 +1599,7 @@ var SWAPS = [
   { id: 's5', base: 'chaa:2', change: 'more → water', prompt: 'I don\'t want water.', answer: { pa: 'Mainuñ paaṇii nai chaahidaa.', say: 'MEH-nooñ PAA-nee neh CHAA-hee-daa', en: 'I don\'t want water.', gu: 'ਮੈਨੂੰ ਪਾਣੀ ਨਹੀਂ ਚਾਹੀਦਾ।' }, note: 'Paaṇii is a he, so chaahidaa.' },
   { id: 's6', base: 'door:4', change: 'I → we', prompt: 'Yes, we\'re sitting.', answer: { pa: 'Haañ jii, asiiñ baiṭhde aañ.', say: 'haañ jee, uh-SEEÑ BETH-day aañ', en: 'Yes, we\'re sitting.', gu: 'ਹਾਂ ਜੀ, ਅਸੀਂ ਬੈਠਦੇ ਆਂ।' }, note: '-de goes with asiiñ. -daa was you alone.' },
   { id: 's7', base: 'phone:1', change: 'I → she', prompt: 'She just works.', answer: { pa: 'Oh bas kamm kardii aa.', say: 'O bus KUM KUR-dee aa', en: 'She just works.', gu: 'ਉਹ ਬੱਸ ਕੰਮ ਕਰਦੀ ਆ।' }, note: 'Kardii for her, and aañ becomes aa.' },
-  { id: 's8', base: 'phone:3', change: 'I → we', prompt: 'We\'ll come next week.', answer: { pa: 'Agle hafte aavaañge.', say: 'UG-lay HUF-tay aa-VAAÑ-gay', en: 'We\'ll come next week.', gu: 'ਅਗਲੇ ਹਫ਼ਤੇ ਆਵਾਂਗੇ।' }, note: '-aañge is the "we will" ending.' },
+  { id: 's8', base: 'phone:3', change: 'I → we', prompt: 'We\'ll come next week.', answer: { pa: 'Agle hafte aañge.', say: 'UG-lay HUF-tay AAÑ-gay', en: 'We\'ll come next week.', gu: 'ਅਗਲੇ ਹਫ਼ਤੇ ਆਂਗੇ।' }, note: '-aañge is the "we will" ending.' },
   { id: 's9', base: 'phone:3', change: 'week → month', prompt: 'I\'ll come next month.', answer: { pa: 'Agle mahiine aauuñgaa.', say: 'UG-lay muh-HEE-nay aa-OOÑ-gaa', en: 'I\'ll come next month.', gu: 'ਅਗਲੇ ਮਹੀਨੇ ਆਊਂਗਾ।' }, note: 'Mahiinaa bends to mahiine after agle, like haftaa to hafte.' },
   { id: 's10', base: 'phone:4', change: 'food → tea', prompt: 'I haven\'t had tea yet.', answer: { pa: 'Hale chaa nai piitii.', say: 'HUH-lay CHAA neh PEE-tee', en: 'I haven\'t had tea yet.', gu: 'ਹਾਲੇ ਚਾਹ ਨਹੀਂ ਪੀਤੀ।' }, note: 'Piitii: drunk. It ends in -ii because chaa is a she.' },
   { id: 's11', base: 'story:1', change: 'jalebi → one samosa', prompt: 'I ate a samosa.', answer: { pa: 'Maiñ ikk samosaa khaadhaa.', say: 'meh ik suh-MO-saa KHAA-daa', en: 'I ate a samosa.', gu: 'ਮੈਂ ਇੱਕ ਸਮੋਸਾ ਖਾਧਾ।' }, note: 'One he-thing, so khaadhaa. The verb follows the food.' },
@@ -1619,7 +1619,7 @@ var SWAPS = [
   ,{ id: 's25', base: 'door:0', change: 'Maasii → Maamaa', prompt: 'Hello, Mama.', answer: { pa: 'Sat srii akaal, Maamaa jii.', say: 'sut SREE uh-KAAL, MAA-maa jee', en: 'Hello, Mama.', gu: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਮਾਮਾ ਜੀ।' }, note: 'The same greeting for every elder. Only the title changes.' },
   { id: 's26', base: 'door:3', change: 'Mum → Dad', prompt: 'Dad\'s fine. He was thinking of you.', answer: { pa: 'Daddy ṭhiik aa. Tuaanuuñ yaad kardaa sii.', say: 'DAD-dy TEEK aa. twaa-NOOÑ yaad KUR-daa see', en: 'Dad\'s fine. He was thinking of you.', gu: 'ਡੈਡੀ ਠੀਕ ਆ। ਤੁਹਾਨੂੰ ਯਾਦ ਕਰਦਾ ਸੀ।' }, note: 'Kardaa for him, kardii for her.' },
   { id: 's27', base: 'door:x2', change: 'car → train', prompt: 'Yes, I came by train.', answer: { pa: 'Haañ jii, train te aayaa.', say: 'haañ jee, train tay AA-yaa', en: 'Yes, I came by train.', gu: 'ਹਾਂ ਜੀ, ਟ੍ਰੇਨ ਤੇ ਆਇਆ।' }, note: 'Te works for any transport: gaḍḍii te, train te, bus te.' },
-  { id: 's28', base: 'door:x3', change: 'help → make tea', prompt: 'Shall I make the tea, Auntie?', answer: { pa: 'Maiñ chaa banaavaañ, Maasii jii?', say: 'meh CHAA buh-NAA-vaañ, MAA-see jee?', en: 'Shall I make the tea, Auntie?', gu: 'ਮੈਂ ਚਾਹ ਬਣਾਵਾਂ, ਮਾਸੀ ਜੀ?' }, note: 'The -aañ ending asks permission: karaañ, banaavaañ, rakkhaañ.' },
+  { id: 's28', base: 'door:x3', change: 'help → make tea', prompt: 'Shall I make the tea, Auntie?', answer: { pa: 'Maiñ chaa banaauuñ, Maasii jii?', say: 'meh CHAA buh-NAA-ooñ, MAA-see jee?', en: 'Shall I make the tea, Auntie?', gu: 'ਮੈਂ ਚਾਹ ਬਣਾਊਂ, ਮਾਸੀ ਜੀ?' }, note: 'Banaauuñ: shall I make. After a verb ending in -aa, the asking ending is -uuñ: aauuñ, paauuñ, banaauuñ.' },
   { id: 's29', base: 'chaa:3', change: 'I → we', prompt: 'We\'re full.', answer: { pa: 'Asiiñ rajj gaye.', say: 'uh-SEEÑ RUJ GAY', en: 'We\'re full.', gu: 'ਅਸੀਂ ਰੱਜ ਗਏ।' }, note: 'Gaye for more than one. Gayaa was you alone.' },
   { id: 's30', base: 'chaa:4', change: 'tea → the food', prompt: 'The food came out really good, Biibii.', answer: { pa: 'Khaaṇaa baṛaa badhiiaa baṇiaa aa, Biibii.', say: 'KHAA-naa BUH-raa BUD-ee-aa BUN-yaa aa, BEE-bee', en: 'The food came out really good, Biibii.', gu: 'ਖਾਣਾ ਬੜਾ ਬਧੀਆ ਬਣਿਆ ਆ, ਬੀਬੀ।' }, note: 'Khaaṇaa is a he, so baṛaa and baṇiaa. Chaa was a she.' },
   { id: 's31', base: 'chaa:0', change: 'a little → a lot', prompt: 'Yes please, lots.', answer: { pa: 'Haañ jii, bauht saarii de deo.', say: 'haañ jee, BOHT SAA-ree day DAY-o', en: 'Yes please, lots.', gu: 'ਹਾਂ ਜੀ, ਬਹੁਤ ਸਾਰੀ ਦੇ ਦਿਓ।' }, note: 'Bauht saarii: a lot of, for a she-thing like chaa.' },
@@ -1675,7 +1675,7 @@ var SWAPS = [
   ,{ id: 's81', base: 'langar:1', change: 'dal → sabzi', prompt: 'Yes please, a little sabzi.', answer: { pa: 'Haañ jii, thoṛii jii sabzii.', say: 'haañ jee, THO-ree jee SUB-zee', en: 'Yes please, a little sabzi.', gu: 'ਹਾਂ ਜੀ, ਥੋੜ੍ਹੀ ਜਿਹੀ ਸਬਜ਼ੀ।' }, note: 'Sabzii is a she, like daal, so thoṛii jii.' },
   { id: 's82', base: 'langar:4', change: 'water → dal', prompt: 'Yes, a little dal please.', answer: { pa: 'Haañ jii, thoṛii jii daal de deo.', say: 'haañ jee, THO-ree jee DAAL day DAY-o', en: 'Yes, a little dal please.', gu: 'ਹਾਂ ਜੀ, ਥੋੜ੍ਹੀ ਜਿਹੀ ਦਾਲ ਦੇ ਦਿਓ।' }, note: 'Daal is a she, so thoṛii jii. Paaṇii is a he and took thoṛaa jaa.' },
   { id: 's83', base: 'langar:7', change: 'I → we', prompt: 'Okay, we\'re doing it now.', answer: { pa: 'Ṭhiik aa jii, huṇe karde aañ.', say: 'TEEK aa jee, HOON-ay KUR-day aañ', en: 'Okay, we\'re doing it now.', gu: 'ਠੀਕ ਆ ਜੀ, ਹੁਣੇ ਕਰਦੇ ਆਂ।' }, note: 'Karde for we. Kardaa was you alone.' },
-  { id: 's84', base: 'langar:6', change: 'do → bring', prompt: 'What shall I bring?', answer: { pa: 'Kii lai aavaañ?', say: 'kee leh AA-vaañ?', en: 'What shall I bring?', gu: 'ਕੀ ਲੈ ਆਵਾਂ?' }, note: 'Lai aavaañ: shall I bring. The asking ending on aa.' },
+  { id: 's84', base: 'langar:6', change: 'do → bring', prompt: 'What shall I bring?', answer: { pa: 'Kii lai aauuñ?', say: 'kee leh aa-OOÑ?', en: 'What shall I bring?', gu: 'ਕੀ ਲੈ ਆਊਂ?' }, note: 'Lai aauuñ: shall I bring. The same -uuñ as aauuñ.' },
   { id: 's85', base: 'news:3', change: 'wedding → party', prompt: 'When\'s the party?', answer: { pa: 'Party kadoñ aa?', say: 'party kuh-DOÑ aa?', en: 'When\'s the party?', gu: 'ਪਾਰਟੀ ਕਦੋਂ ਆ?' }, note: 'Any noun drops into the same slot.' },
   { id: 's86', base: 'news:4', change: 'is → was', prompt: 'Was Preeti happy?', answer: { pa: 'Preeti khush sii?', say: 'Preeti KHOOSH see?', en: 'Was Preeti happy?', gu: 'ਪ੍ਰੀਤੀ ਖ਼ੁਸ਼ ਸੀ?' }, note: 'Sii: was. Aa: is.' },
   { id: 's87', base: 'news:5', change: 'Mum → Dad', prompt: 'Of course I\'ll come, with Dad.', answer: { pa: 'Zaruur aauuñgaa, Daddy naaḷ.', say: 'zuh-ROOR aa-OOÑ-gaa, DAD-dy naal', en: 'Of course I\'ll come, with Dad.', gu: 'ਜ਼ਰੂਰ ਆਊਂਗਾ, ਡੈਡੀ ਨਾਲ।' }, note: 'Naaḷ after the person, whoever it is.' },
@@ -1683,7 +1683,7 @@ var SWAPS = [
   { id: 's89', base: 'video:2', change: 'I → we', prompt: 'We eat plenty.', answer: { pa: 'Asiiñ bauht khaande aañ.', say: 'uh-SEEÑ BOHT KHAAN-day aañ', en: 'We eat plenty.', gu: 'ਅਸੀਂ ਬਹੁਤ ਖਾਂਦੇ ਆਂ।' }, note: 'Khaande for we. Khaanaa was you alone.' },
   { id: 's90', base: 'video:3', change: 'cold → hot', prompt: 'It\'s hot, and it\'s sunny every day.', answer: { pa: 'Garmii aa, te roz tùpp hundii aa.', say: 'GUR-mee aa, tay ROZ TUP HUN-dee aa', en: 'It\'s hot, and it\'s sunny every day.', gu: 'ਗਰਮੀ ਆ, ਤੇ ਰੋਜ਼ ਧੁੱਪ ਹੁੰਦੀ ਆ।' }, note: 'Garmii: heat. Tùpp is a she, so hundii.' },
   { id: 's91', base: 'video:7', change: 'give → tell', prompt: 'Yes, I\'ll tell them.', answer: { pa: 'Jii, das duuñgaa.', say: 'jee, dus DOOÑ-gaa', en: 'Yes, I\'ll tell them.', gu: 'ਜੀ, ਦੱਸ ਦੂੰਗਾ।' }, note: 'Das duuñgaa: I\'ll tell them, as a promise.' },
-  { id: 's92', base: 'video:5', change: 'I → we', prompt: 'This time we really will come.', answer: { pa: 'Is baar sachchii aavaañge.', say: 'is baar SUCH-ee aa-VAAÑ-gay', en: 'This time we really will come.', gu: 'ਇਸ ਬਾਰ ਸੱਚੀ ਆਵਾਂਗੇ।' }, note: '-aañge: we will.' },
+  { id: 's92', base: 'video:5', change: 'I → we', prompt: 'This time we really will come.', answer: { pa: 'Is baar sachchii aañge.', say: 'is baar SUCH-ee AAÑ-gay', en: 'This time we really will come.', gu: 'ਇਸ ਬਾਰ ਸੱਚੀ ਆਂਗੇ।' }, note: '-aañge: we will.' },
   { id: 's93', base: 'lift:2', change: 'left → straight on', prompt: 'Straight on or right?', answer: { pa: 'Siddhaa ki sajje?', say: 'SID-daa kay SUJ-jay?', en: 'Straight on or right?', gu: 'ਸਿੱਧਾ ਕਿ ਸੱਜੇ?' }, note: 'Ki: or, for any choice.' },
   { id: 's94', base: 'lift:6', change: 'come → wait', prompt: 'Shall I wait?', answer: { pa: 'Maiñ wait karaañ?', say: 'meh wait KUR-aañ?', en: 'Shall I wait?', gu: 'ਮੈਂ ਵੇਟ ਕਰਾਂ?' }, note: 'Karaañ: shall I do. English words go in front of it.' },
   { id: 's95', base: 'lift:7', change: 'here → in the car', prompt: 'I\'ll wait in the car.', answer: { pa: 'Maiñ gaḍḍii bich wait kardaa aañ.', say: 'meh GUD-dee bich wait KUR-daa aañ', en: 'I\'ll wait in the car.', gu: 'ਮੈਂ ਗੱਡੀ ਬਿੱਚ ਵੇਟ ਕਰਦਾ ਆਂ।' }, note: 'Bich after gaḍḍii.' },
