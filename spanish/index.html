@@ -52,7 +52,8 @@ p{margin:0}
 
 .app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
   padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
-.screen{flex:1;display:flex;flex-direction:column;animation:in .22s ease-out}
+.screen{position:relative;flex:1;display:flex;flex-direction:column;animation:in .22s ease-out}
+.ver{position:absolute;top:0;right:0;font-size:12px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .grow{flex:1 1 auto;min-height:20px}
 
@@ -561,11 +562,14 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   document.addEventListener('keydown', function (e) { if (keyHandler && !/INPUT|TEXTAREA/.test(e.target.tagName)) keyHandler(e); });
   function focus(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
 
+  /* bump on every release, so you can see which version your phone is running */
+  var VERSION = 'v7 · 14 Dec';
   var DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'; }
   function home() {
     sess = null; onHome = true;
     var s = screen(), p = plan(), t = today(), cs = curStep(), total = p.due + p.fresh + p.mist + p.swaps;
+    s.appendChild(el('span', 'ver', VERSION));
     var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', greeting())); s.appendChild(h);
     var mix = el('div', 'mix');
     [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes'], ['w', p.swaps, p.swaps === 1 ? 'swap' : 'swaps']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
