@@ -460,7 +460,8 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     if (opts.ahead && !due.length) due = LINES.filter(function (l) { return st.srs[l.id]; })
       .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, 8);
     var fresh = [];
-    freshOrder().forEach(function (l) { if (fresh.length < NEW_PER) fresh.push(l); });
+    var nNew = newToday(due.length, Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), Math.min(SWAP_PER, dueSwaps().length));
+    freshOrder().forEach(function (l) { if (fresh.length < nNew) fresh.push(l); });
     var rev = shuffle(due).map(function (l) { return { kind: 'line', l: l }; });
     cards = rev.slice(0, 3).concat(fresh.map(function (l) { return { kind: 'new', l: l }; }), rev.slice(3));
     openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).slice(0, 2).forEach(function (n) {
@@ -470,6 +471,13 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     return addSwaps(cards, dueSwaps().slice(0, SWAP_PER));
   }
   /* new lines: three a day, as in the Punjabi trainer, starting from your current step and never held back */
+  /* while your review pile is small, top the session up with extra new lines (up to 6) so it is a full-length session, like the Punjabi trainer's */
+  var MIN_CARDS = 16, NEW_MAX = 6;
+  function newToday(dueN, mistN, swapN) {
+    var n = NEW_PER;
+    while (n < NEW_MAX && dueN + mistN + swapN + n * 2 < MIN_CARDS) n++;
+    return n;
+  }
   function freshOrder() {
     var cs = curStep(), un = LINES.filter(function (l) { return !seen(l.id); });
     return un.filter(function (l) { return l.step >= cs; }).concat(un.filter(function (l) { return l.step < cs; }));
@@ -485,7 +493,8 @@ body.tts .ref dd .hear{display:flex;width:max-content}
   }
   function plan() {
     var t = today(), left = freshOrder().length;
-    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
+    var dN = Math.min(REVIEW_MAX, dueCount(t)), mN = Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), sN = Math.min(SWAP_PER, dueSwaps().length);
+    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(newToday(dN, mN, sN), left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
   }
 
   /* ---------- voice: Claude's voice inside Claude, the phone's own Spanish voice everywhere else ---------- */
