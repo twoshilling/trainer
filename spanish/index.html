@@ -460,8 +460,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     if (opts.ahead && !due.length) due = LINES.filter(function (l) { return st.srs[l.id]; })
       .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, 8);
     var fresh = [];
-    var cs = curStep();
-    for (var i = 0; i < LINES.length && fresh.length < NEW_PER; i++) if (!seen(LINES[i].id) && LINES[i].step <= cs) fresh.push(LINES[i]);
+    freshOrder().forEach(function (l) { if (fresh.length < NEW_PER) fresh.push(l); });
     var rev = shuffle(due).map(function (l) { return { kind: 'line', l: l }; });
     cards = rev.slice(0, 3).concat(fresh.map(function (l) { return { kind: 'new', l: l }; }), rev.slice(3));
     openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).slice(0, 2).forEach(function (n) {
@@ -469,6 +468,11 @@ body.tts .ref dd .hear{display:flex;width:max-content}
       cards.splice(Math.min(cards.length, Math.ceil(cards.length / 2)), 0, { kind: 'mistake', l: x.line, trap: x.bad, name: n });
     });
     return addSwaps(cards, dueSwaps().slice(0, SWAP_PER));
+  }
+  /* new lines: three a day, as in the Punjabi trainer, starting from your current step and never held back */
+  function freshOrder() {
+    var cs = curStep(), un = LINES.filter(function (l) { return !seen(l.id); });
+    return un.filter(function (l) { return l.step >= cs; }).concat(un.filter(function (l) { return l.step < cs; }));
   }
   function dueSwaps() {
     var t = today();
@@ -480,7 +484,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     return cards;
   }
   function plan() {
-    var t = today(), cs = curStep(), left = LINES.filter(function (l) { return !seen(l.id) && l.step <= cs; }).length;
+    var t = today(), left = freshOrder().length;
     return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
   }
 
@@ -562,7 +566,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
     var go = total ? btn('big play start', 'Start · ' + mins + ' min', function () { start(build()); })
       : btn('big start', 'Practise anyway', function () { start(build({ ahead: true })); });
     s.appendChild(go);
-    if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.' + (cs < LV.length && LV[cs].lines.every(function (l) { return seen(l.id); }) ? ' New lines unlock when ' + LV[cs].id + ' is solid.' : '')));
+    if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.'));
     var links = el('div', 'links');
     links.appendChild(btn('link', 'Levels', levels)); links.appendChild(btn('link', 'Swap drill', swapDrill)); links.appendChild(btn('link', 'Conversations', library)); links.appendChild(btn('link', 'Reference', reference));
     s.appendChild(links);
@@ -784,7 +788,7 @@ body.tts .ref dd .hear{display:flex;width:max-content}
       ld.appendChild(r);
     });
     s.appendChild(ld);
-    s.appendChild(el('p', 'howlv', 'A step passes when every line in it is solid, meaning you got it right after a gap of five days or more, and any mistakes you made in it are beaten three times. New lines come from your current step.'));
+    s.appendChild(el('p', 'howlv', 'A step passes when every line in it is solid, meaning you got it right after a gap of five days or more, and any mistakes you made in it are beaten three times. New lines start from your current step and keep coming, three a day.'));
     var pb = btn('link', st.placed ? 'Redo the placement check' : 'Take the placement check', placement); pb.style.alignSelf = 'flex-start'; pb.style.marginTop = '14px';
     s.appendChild(pb);
     var mv = el('div', 'move');
