@@ -216,6 +216,12 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
 .copy{margin-top:12px;padding:9px 14px;border-radius:12px;background:var(--raise);font-weight:600;font-size:14px}
 .copy:disabled{opacity:.45}
 
+/* link with the widget */
+.linkform{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.linkform input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line2);background:var(--raise);font-size:16px}
+.linkmsg{margin-top:14px;font-size:15px;color:var(--soft)}
+.linkmsg.bad{color:var(--hot)}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;width:max-content;max-width:min(420px,calc(100% - 40px));padding:11px 16px;border-radius:14px;background:var(--raise2);box-shadow:0 10px 30px -8px rgba(0,0,0,.7),inset 0 0 0 1px var(--line2);font-size:14px;font-weight:600;transition:.25s;pointer-events:none;z-index:10}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -297,43 +303,31 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   </section>
 </template>
 
-<script src="data.js"></script>
+<script src="engine.js"></script>
 <script>
 (function () {
   'use strict';
-  var VERSION = 'v12 · 13 Dec';
+  var VERSION = 'v14 · 17 Dec';
   var $ = function (s) { return document.querySelector(s); };
   var app = $('#app');
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(cls, text, go) { var b = el('button', cls, text); b.type = 'button'; if (go) b.addEventListener('click', go); return b; }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
 
-  /* ---------- the lines ---------- */
-  function mainLine(s) { return s.type === 'pick' ? s.opts.filter(function (o) { return o.k === 'good'; })[0] : s.answer; }
-  function mainNote(s) { return s.type === 'pick' ? mainLine(s).note : s.good; }
-  function traps(s) {
-    var out = [];
-    (s.opts || []).forEach(function (o) { if (o.k === 'bad') out.push({ name: o.name, note: o.note, pa: o.pa }); });
-    Object.keys(s.trapTile || {}).forEach(function (t) { out.push({ name: s.trapTile[t].name, note: s.trapTile[t].note, pa: t.replace(/[.,]$/, '') }); });
-    Object.keys(s.trapSeq || {}).forEach(function (q) { out.push({ name: s.trapSeq[q].name, note: s.trapSeq[q].note, pa: q.split('|').join(' ') }); });
-    return out;
-  }
-  var LINES = [], BYID = {}, TRAPS = {};
-  CONVOS.forEach(function (c, ci) {
-    c.steps.forEach(function (s, si) {
-      if (s.key == null) s.key = si;
-      var l = { id: c.id + ':' + s.key, c: c, ci: ci, s: s, si: si };
-      LINES.push(l); BYID[l.id] = l;
-      traps(s).forEach(function (t) { (TRAPS[t.name] = TRAPS[t.name] || []).push({ line: l, bad: t }); });
-    });
+  fetch('lessons.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(run, function () {
+    var s = el('div', 'screen'), g = el('div', 'hello'); g.appendChild(el('small', '', 'The lessons did not load.'));
+    s.appendChild(g); var b = btn('big start', 'Try again', function () { location.reload(); }); s.appendChild(b); s.appendChild(el('div', 'grow')); app.textContent = ''; app.appendChild(s);
   });
-  var TRAP_NAMES = Object.keys(TRAPS);
-  var SW = (typeof SWAPS !== 'undefined' ? SWAPS : []).filter(function (w) { return BYID[w.base]; });
 
-  /* ---------- saved progress (this device only) ---------- */
-  var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mine: {}, stuck: [], days: {}, mission: {} };
+  function run(L) {
+  var CONVOS = L.convos, CHUNKS = L.chunks;
+
+  /* ---------- saved progress. Marks, days and the open lesson are shared with the widget once it is linked; the rest stays on this device ---------- */
+  var st = { srs: {}, found: {}, beat: {}, beatDay: {}, mt: {}, mine: {}, stuck: [], days: {}, mission: {}, firstDay: 0, sess: null, link: '' };
   try { var raw = JSON.parse(localStorage.getItem('doabi-v2') || 'null'); if (raw) for (var k in raw) st[k] = raw[k]; } catch (e) {}
+  /* the lesson rules: engine.js, the same in the widget */
+  var T = Trainer(L, st, today, function () { return Date.now(); });
+  var LINES = T.LINES, BYID = T.BYID, TRAPS = T.TRAPS, SW = T.SWAPS, seen = T.seen, mainLine = T.mainLine, mainNote = T.mainNote, traps = T.traps;
   if (!st.migrated) {
     try {
       var old = JSON.parse(localStorage.getItem('doabi-trainer') || '{}'), t0 = today(), n0 = 0;
@@ -348,7 +342,6 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
   function save() { try { localStorage.setItem('doabi-v2', JSON.stringify(st)); } catch (e) {} }
   save();
 
-  function seen(id) { return !!st.srs[id]; }
   function pa(line) { return (line.id && st.mine[line.id]) || line.pa; }
   function lineObj(l) { var m = mainLine(l.s); m.id = l.id + ':a'; return m; }
   function themObj(l) { if (l.s.them) l.s.them.id = l.id + ':t'; return l.s.them; }
@@ -363,54 +356,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     if (moved) save();
   })();
 
-  /* ---------- the schedule ---------- */
-  function nextIv(id, r, again) {
-    var c = st.srs[id], iv = c ? c.iv : 0;
-    if (r === 'miss') return 0;
-    if (again) return 1;
-    if (r === 'close') return iv ? Math.max(1, Math.round(iv * 1.2)) : 1;
-    return iv ? Math.max(iv + 1, Math.round(iv * 2.5)) : 2;
-  }
   function when(n) { return n === 0 ? 'again soon' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
-  function dueCount(day) { var n = 0; for (var k in st.srs) if (k.indexOf('swap:') !== 0 && st.srs[k].due <= day) n++; return n; }
-  function openMistakes() { return TRAP_NAMES.filter(function (n) { return st.found[n] && (st.beat[n] || 0) < 3; }); }
-
-  /* ---------- building a session ---------- */
-  var NEW_PER = 3, REVIEW_MAX = 12, SWAP_PER = 6;
-  function build(opts) {
-    opts = opts || {};
-    var t = today(), cards = [];
-    if (opts.convo) {
-      LINES.filter(function (l) { return l.c.id === opts.convo; }).forEach(function (l) { cards.push({ kind: seen(l.id) ? 'line' : 'new', l: l }); });
-      return addSwaps(cards, SW.filter(function (w) { return w.base.split(':')[0] === opts.convo; }));
-    }
-    var due = LINES.filter(function (l) { return st.srs[l.id] && st.srs[l.id].due <= t; })
-      .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, REVIEW_MAX);
-    if (opts.ahead && !due.length) due = LINES.filter(function (l) { return st.srs[l.id]; })
-      .sort(function (a, b) { return st.srs[a.id].due - st.srs[b.id].due; }).slice(0, 8);
-    var fresh = [];
-    for (var i = 0; i < LINES.length && fresh.length < NEW_PER; i++) if (!seen(LINES[i].id)) fresh.push(LINES[i]);
-    var rev = shuffle(due).map(function (l) { return { kind: 'line', l: l }; });
-    cards = rev.slice(0, 3).concat(fresh.map(function (l) { return { kind: 'new', l: l }; }), rev.slice(3));
-    openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).slice(0, 2).forEach(function (n) {
-      var pickFrom = TRAPS[n].filter(function (x) { return seen(x.line.id); }), x = shuffle(pickFrom.length ? pickFrom : TRAPS[n])[0];
-      cards.splice(Math.min(cards.length, Math.ceil(cards.length / 2)), 0, { kind: 'mistake', l: x.line, trap: x.bad, name: n });
-    });
-    return addSwaps(cards, dueSwaps().slice(0, SWAP_PER));
-  }
-  function dueSwaps() {
-    var t = today();
-    return shuffle(SW.filter(function (w) { var c = st.srs['swap:' + w.id]; return seen(w.base) && (!c || c.due <= t); }))
-      .sort(function (a, b) { return (st.srs['swap:' + a.id] ? 1 : 0) - (st.srs['swap:' + b.id] ? 1 : 0); });
-  }
-  function addSwaps(cards, list) {
-    list.forEach(function (w, i) { cards.push({ kind: 'swap', l: BYID[w.base], w: w, n: i + 1, of: list.length }); });
-    return cards;
-  }
-  function plan() {
-    var t = today(), left = LINES.filter(function (l) { return !seen(l.id); }).length;
-    return { due: Math.min(REVIEW_MAX, dueCount(t)), fresh: Math.min(NEW_PER, left), mist: Math.min(2, openMistakes().filter(function (n) { return st.beatDay[n] !== t; }).length), swaps: Math.min(SWAP_PER, dueSwaps().length) };
-  }
 
   /* ---------- voice (only where the viewer's app offers it) ---------- */
   var tts = null, hearing = null;
@@ -445,22 +391,26 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
 
   /* ---------- screens ---------- */
   var keyHandler = null;
-  function screen() { app.textContent = ''; keyHandler = null; window.scrollTo(0, 0); var s = el('div', 'screen'); app.appendChild(s); return s; }
+  function screen() { app.textContent = ''; keyHandler = null; atHome = false; window.scrollTo(0, 0); var s = el('div', 'screen'); app.appendChild(s); return s; }
   document.addEventListener('keydown', function (e) { if (keyHandler && !/INPUT|TEXTAREA/.test(e.target.tagName)) keyHandler(e); });
   function focus(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
 
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var atHome = false;
   function home() {
     sess = null;
-    var s = screen(), p = plan(), t = today(), total = p.due + p.fresh + p.mist + p.swaps;
+    var s = screen(), x = T.open(), p = T.plan(), t = today(), total = p.due + p.fresh + p.mist + p.swaps;
+    atHome = true;
     s.appendChild(el('span', 'ver', VERSION));
     var h = el('div', 'hello'); h.appendChild(el('small', '', DAYS[new Date().getDay()])); h.appendChild(el('h1', '', 'Sat srii akaal')); s.appendChild(h);
     var mix = el('div', 'mix');
     [['a', p.due, 'to review'], ['n', p.fresh, 'new'], ['h', p.mist, p.mist === 1 ? 'mistake' : 'mistakes'], ['w', p.swaps, p.swaps === 1 ? 'swap' : 'swaps']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); mix.appendChild(d); });
     s.appendChild(mix);
     var mins = Math.max(2, Math.round((p.due + p.fresh * 2 + p.mist + p.swaps + 1) * 30 / 60));
-    var go = total ? btn('big play start', 'Start · ' + mins + ' min', function () { start(build()); })
-      : btn('big start', 'Practise anyway', function () { start(build({ ahead: true })); });
+    var go = btn('big start' + (total ? ' play' : ''), x && x.i ? 'Continue · ' + (x.c.length - x.i) + ' left' : total ? 'Start · ' + mins + ' min' : 'Practise anyway', function () {
+      go.disabled = true;
+      fresh().then(function () { var o = T.open(); if (o) start(T.tidy(o), null, true); else begin(!total); });
+    });
     s.appendChild(go);
     if (!total) s.appendChild(el('p', 'foot', 'All caught up for today.'));
     var links = el('div', 'links');
@@ -471,36 +421,38 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     s.appendChild(wk);
     var seenN = LINES.filter(function (l) { return seen(l.id); }).length;
     s.appendChild(el('p', 'foot', n + (n === 1 ? ' day' : ' days') + ' this week · ' + seenN + ' of ' + LINES.length + ' lines'));
+    var f = el('p', 'foot'); f.appendChild(btn('link', !st.link ? 'Link your widget' : syncState === 'ok' ? 'In step with your widget' : syncState === 'bad' ? 'Offline. Will catch up later' : 'Checking your widget', linkScreen)); s.appendChild(f);
     keyHandler = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go.click(); } };
+  }
+  /* a new lesson of the day: from now on it is the same one on the widget */
+  function begin(ahead) {
+    var x = T.build(ahead); if (!x.c.length) { home(); return; }
+    x.t = Date.now(); st.sess = x; save(); push({ x: 1 }); start(x, null, true);
   }
 
   function swapDrill() {
-    var t = today(), ok = SW.filter(function (w) { return seen(w.base); });
-    if (!ok.length) { toast(toastText('Swaps unlock as you learn lines. Do a session first.')); return; }
-    var list = shuffle(ok).sort(function (a, b) {
-      function rank(w) { var c = st.srs['swap:' + w.id]; return !c ? 0 : c.due <= t ? 1 : 2; }
-      return rank(a) - rank(b);
-    }).slice(0, 10);
-    start(addSwaps([], list));
+    var x = T.buildSwaps();
+    if (!x.c.length) { toast(toastText('Swaps unlock as you learn lines. Do a session first.')); return; }
+    start(x);
   }
 
   /* ---------- a session ---------- */
   var sess = null;
-  function start(cards, from) {
-    if (!cards.length) { home(); return; }
-    sess = { cards: cards, i: 0, res: { got: 0, close: 0, miss: 0 }, again: {}, t0: Date.now(), from: from || null, newSeen: {} };
+  function start(x, from, shared) {
+    if (!x.c.length) { home(); return; }
+    sess = { x: x, t0: x.i ? 0 : Date.now(), from: from || null, shared: !!shared };
     card();
   }
   function leave() { if (sess && sess.from) convo(sess.from); else home(); }
   function bar(s) {
     var b = el('div', 'sbar'), x = btn('round x', '', leave); x.setAttribute('aria-label', 'End session');
-    var tr = el('div', 'track'), sp = el('span'); sp.style.width = (sess.i / sess.cards.length * 100) + '%'; tr.appendChild(sp);
-    b.appendChild(x); b.appendChild(tr); b.appendChild(el('small', '', (sess.i + 1) + '/' + sess.cards.length)); s.appendChild(b);
+    var tr = el('div', 'track'), sp = el('span'); sp.style.width = (sess.x.i / sess.x.c.length * 100) + '%'; tr.appendChild(sp);
+    b.appendChild(x); b.appendChild(tr); b.appendChild(el('small', '', (sess.x.i + 1) + '/' + sess.x.c.length)); s.appendChild(b);
   }
   function context(s, l) {
     var c = el('div', 'ctx'); c.appendChild(el('span', 'av', l.c.who.charAt(0)));
-    var p = el('p'); p.appendChild(el('b', '', l.c.who)); p.appendChild(document.createTextNode(', ' + l.c.place.toLowerCase()));
-    p.appendChild(el('br')); p.appendChild(document.createTextNode((l.ci + 1) + ' · ' + l.c.title)); c.appendChild(p); s.appendChild(c);
+    var p = el('p'); p.appendChild(el('b', '', l.c.who)); p.appendChild(document.createTextNode(l.daily ? '' : ', ' + l.c.place.toLowerCase()));
+    p.appendChild(el('br')); p.appendChild(document.createTextNode((l.daily ? '' : (l.ci + 1) + ' · ') + l.c.title)); c.appendChild(p); s.appendChild(c);
     if (l.s.them) {
       var th = themObj(l), w = el('div', 'them'), q = el('p'); q.appendChild(document.createTextNode('"' + pa(th) + '" ')); q.appendChild(el('em', '', th.en));
       w.appendChild(hear(th, '', 1, 'mini')); w.appendChild(q); s.appendChild(w);
@@ -511,12 +463,12 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     return 'Say: "' + lineObj(c.l).en + '"';
   }
   function litBox(c) {
-    var t = typeof LIT !== 'undefined' && LIT[c.kind === 'swap' ? c.w.id : c.l.id];
+    var t = T.lit(c);
     if (!t) return null;
     var b = el('div', 'lit'); b.appendChild(el('small', '', 'Word for word')); b.appendChild(el('p', '', t)); return b;
   }
   function card() {
-    var c = sess.cards[sess.i]; if (!c) { done(); return; }
+    var c = sess.x.c[sess.x.i] && T.full(sess.x.c[sess.x.i]); if (!c) { done(); return; }
     var s = screen(); bar(s);
     if (c.kind === 'swap') {
       s.appendChild(el('p', 'kind', 'Swap round · ' + c.n + ' of ' + c.of));
@@ -526,7 +478,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
       var lb = litBox(c); if (lb) s.appendChild(lb);
     } else {
       context(s, c.l);
-      var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.fresh ? 'Now from memory' : 'Your reply'];
+      var k = c.kind === 'new' ? ['kind new', 'New line'] : c.kind === 'mistake' ? ['kind hot', 'Mistake to beat · ' + c.name] : ['kind', c.kind === 'daily' && !c.again ? 'First question' : c.fresh ? 'Now from memory' : 'Your reply'];
       s.appendChild(el('p', k[0], k[1]));
       if (c.l.s.ask) s.appendChild(el('p', 'task', c.l.s.ask));
       s.appendChild(el('p', 'prompt', promptText(c)));
@@ -565,67 +517,51 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     s.appendChild(el('div', 'grow'));
     if (c.kind === 'new') {
       s.appendChild(el('p', 'sayit', 'Say it out loud twice. It comes back in a few cards.'));
-      var nx = btn('big', 'Next', function () { rateNew(c); });
+      var nx = btn('big', 'Next', function () { rate('seen'); });
       s.appendChild(nx);
       keyHandler = function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nx.click(); } };
       return;
     }
-    var id = srsId(c);
+    var id = T.idOf(c.card);
     s.appendChild(el('p', 'rateq', 'How did yours compare?'));
     var three = el('div', 'three'), bs = [];
     [['m', 'Missed', 'miss'], ['c', 'Close', 'close'], ['g', 'Got it', 'got']].forEach(function (x) {
       var label = c.kind === 'mistake' ? (x[2] === 'got' ? Math.min(3, (st.beat[c.name] || 0) + (st.beatDay[c.name] === today() ? 0 : 1)) + ' of 3' : x[2] === 'miss' ? 'starts over' : 'no change')
-        : when(nextIv(id, x[2], c.again));
+        : when(T.nextIv(id, x[2], c.again));
       var b = btn(x[0]); b.appendChild(document.createTextNode(x[1])); b.appendChild(el('small', '', label));
-      b.addEventListener('click', function () { rate(c, x[2]); }); three.appendChild(b); bs.push(b);
+      b.addEventListener('click', function () { rate(x[2]); }); three.appendChild(b); bs.push(b);
     });
     s.appendChild(three);
     keyHandler = function (e) { var i = { '1': 0, '2': 1, '3': 2 }[e.key]; if (i != null) bs[i].click(); };
   }
-  function srsId(c) { return c.kind === 'swap' ? 'swap:' + c.w.id : c.l.id; }
-  function markDay() { st.days[today()] = 1; }
-  function rateNew(c) {
-    st.srs[c.l.id] = { iv: 0, due: today() + 1, reps: 0, lapses: 0 };
-    sess.newSeen[c.l.c.id] = 1;
-    sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: 'line', l: c.l, fresh: true });
-    markDay(); save(); sess.i++; card();
-  }
-  function rate(c, r) {
-    var t = today(), id = srsId(c);
-    sess.res[r]++;
-    if (c.kind === 'mistake') {
-      if (r === 'got' && st.beatDay[c.name] !== t) { st.beat[c.name] = (st.beat[c.name] || 0) + 1; st.beatDay[c.name] = t; if (st.beat[c.name] >= 3) toast(toastText('Beaten for good: ', c.name)); }
-      if (r === 'miss') { st.beat[c.name] = 0; st.beatDay[c.name] = t; }
-    } else {
-      var cur = st.srs[id] || { iv: 0, due: t, reps: 0, lapses: 0 }, n = nextIv(id, r, c.again);
-      if (r === 'miss') {
-        cur.iv = 0; cur.due = t + 1; cur.lapses++;
-        if (!sess.again[id]) { sess.again[id] = 1; sess.cards.splice(Math.min(sess.i + 4, sess.cards.length), 0, { kind: c.kind, l: c.l, w: c.w, n: c.n, of: c.of, again: true }); }
-        if (c.kind !== 'swap') { var tr = traps(c.l.s)[0]; if (tr && !st.found[tr.name]) { st.found[tr.name] = 1; st.beat[tr.name] = 0; toast(toastText('Added to your mistakes: ', tr.name)); } }
-      } else { cur.iv = n; cur.due = t + n; cur.reps++; }
-      st.srs[id] = cur;
-    }
-    markDay(); save(); sess.i++; card();
+
+  function rate(r) {
+    var o = T.rate(sess.x, r);
+    if (!sess.shared) delete o.ch.x;
+    if (o.beaten) toast(toastText('Beaten for good: ', o.beaten));
+    if (o.found) toast(toastText('Added to your mistakes: ', o.found));
+    save(); push(o.ch); card();
   }
   function done() {
-    var s = screen(), t = today(), r = sess.res, mins = Math.max(1, Math.round((Date.now() - sess.t0) / 60000));
+    var s = screen(), t = today(), r = { got: sess.x.r[0], close: sess.x.r[1], miss: sess.x.r[2] }, mins = Math.max(1, Math.round((Date.now() - sess.t0) / 60000));
     s.classList.add('done'); s.appendChild(el('div', 'tick'));
     s.appendChild(el('h2', '', sess.from ? 'Conversation done' : 'Done for today'));
     var n = r.got + r.close + r.miss;
-    s.appendChild(el('p', 'lead', n + (n === 1 ? ' card' : ' cards') + ' marked in ' + mins + (mins === 1 ? ' minute.' : ' minutes.')));
+    s.appendChild(el('p', 'lead', n + (n === 1 ? ' card' : ' cards') + ' marked' + (sess.t0 ? ' in ' + mins + (mins === 1 ? ' minute.' : ' minutes.') : '.')));
     var sc = el('div', 'score');
     [['g', r.got, 'got it'], ['', r.close, 'close'], ['h', r.miss, 'missed']].forEach(function (x) { var d = el('div', x[0]); d.appendChild(el('b', '', x[1])); d.appendChild(el('span', '', x[2])); sc.appendChild(d); });
     s.appendChild(sc);
-    var tom = dueCount(t + 1), left = LINES.filter(function (l) { return !seen(l.id); }).length, om = openMistakes();
+    var tom = T.dueCount(t + 1), left = LINES.filter(function (l) { return !seen(l.id); }).length, om = T.openMistakes();
     var nt = el('p', 'note'); nt.appendChild(el('b', '', 'Tomorrow: '));
-    nt.appendChild(document.createTextNode(tom + ' to review' + (left ? ', ' + Math.min(NEW_PER, left) + ' new' : '') + (om.length ? ', and "' + om[0] + '"' + (om.length > 1 ? ' plus ' + (om.length - 1) + ' more.' : '.') : '.')));
+    nt.appendChild(document.createTextNode(tom + ' to review' + (left ? ', ' + Math.min(3, left) + ' new' : '') + (om.length ? ', and "' + om[0] + '"' + (om.length > 1 ? ' plus ' + (om.length - 1) + ' more.' : '.') : '.')));
     s.appendChild(nt);
-    var full = CONVOS.filter(function (cv) { return sess.newSeen[cv.id] && !st.mission[cv.id] && cv.steps.every(function (x) { return seen(cv.id + ':' + x.key); }); })[0];
+    var newSeen = {}; sess.x.c.forEach(function (c) { if (c.f) newSeen[c.id.split(':')[0]] = 1; });
+    var full = CONVOS.filter(function (cv) { return newSeen[cv.id] && !st.mission[cv.id] && cv.steps.every(function (x) { return seen(cv.id + ':' + x.key); }); })[0];
     if (full) s.appendChild(missionBox(full));
     s.appendChild(el('div', 'grow'));
     var pr = el('div', 'pair'), from = sess.from;
     pr.appendChild(btn('soft', from ? 'Back' : 'Home', function () { if (from) convo(from); else home(); }));
-    var more = btn('big', 'Keep going', function () { var nx = build({ ahead: true }); if (nx.length) start(nx); else home(); });
+    var more = btn('big', 'Keep going', function () { var o = T.open(); if (o) start(T.tidy(o), null, true); else begin(true); });
     pr.appendChild(more); s.appendChild(pr);
     keyHandler = function (e) { if (e.key === 'Enter') more.click(); };
   }
@@ -659,7 +595,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     var ci = CONVOS.findIndex(function (c) { return c.id === id; }), c = CONVOS[ci], s = screen();
     header(s, (ci + 1) + ' · ' + c.title, library);
     s.appendChild(el('p', 'sub', c.who + ', ' + c.rel + ' · ' + c.place.toLowerCase()));
-    var go = btn('big play', 'Practise this conversation', function () { start(build({ convo: c.id }), c.id); });
+    var go = btn('big play', 'Practise this conversation', function () { start(T.buildConvo(c.id), c.id); });
     go.style.marginTop = '18px'; s.appendChild(go);
     var cv = el('div', 'convo');
     LINES.filter(function (l) { return l.c.id === id; }).forEach(function (l) {
@@ -719,7 +655,64 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     drawStuck();
   }
 
-  home();
+  /* ---------- in step with the widget: an address that holds marks, days and the open lesson ---------- */
+  var syncState = '', pulling = null, ADDRESS = /^https:\/\/[a-z0-9.-]+\.(firebasedatabase\.app|firebaseio\.com)\/p\/[A-Za-z0-9]{20,}$/;
+  function cleanLink(v) { return v.trim().replace(/\/+$/, '').replace(/\.json$/, ''); }
+  function call(link, method, body, ms) {
+    var c = new AbortController(), timer = setTimeout(function () { c.abort(); }, ms || 8000);
+    return fetch(link + '.json' + (method === 'PATCH' ? '?print=silent' : ''), { method: method, body: body, signal: c.signal, cache: 'no-store', keepalive: method === 'PATCH' && body.length < 60000 })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return method === 'PATCH' ? null : r.json(); })
+      .finally(function () { clearTimeout(timer); });
+  }
+  /* sends what changed. If that fails, the next pull finds it and sends it then */
+  function push(ch) {
+    if (!st.link || !Object.keys(ch).length) return Promise.resolve();
+    return call(st.link, 'PATCH', JSON.stringify(T.body(ch))).then(function () { syncState = 'ok'; }, function () { syncState = 'bad'; });
+  }
+  function pull() {
+    if (!st.link) return Promise.resolve();
+    if (pulling) return pulling;
+    pulling = call(st.link, 'GET').then(function (R) {
+      var before = st.sess && st.sess.t, ch = T.merge(R); save(); syncState = 'ok';
+      if (sess && sess.shared && st.sess && st.sess !== sess.x && st.sess.t !== before) { sess.x = T.tidy(st.sess); sess.t0 = 0; card(); }
+      return push(ch);
+    }).catch(function () { syncState = 'bad'; }).then(function () { pulling = null; if (atHome && !starting) home(); });
+    return pulling;
+  }
+  /* before a lesson starts: wait for the widget's marks, but not for long */
+  var starting = false;
+  function fresh() {
+    if (!st.link) return Promise.resolve();
+    starting = true;
+    return Promise.race([pull(), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(function () { starting = false; });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { if (atHome) home(); pull(); } });
+  window.addEventListener('online', function () { pull(); });
+
+  function linkScreen() {
+    sess = null;
+    var s = screen(); header(s, 'Link your widget', home);
+    s.appendChild(el('p', 'sub', st.link ? 'This app and your widget share one lesson. What you mark on one shows on the other.' : 'Paste the link code from your Claude chat. Your marks, days and open lesson are then shared with the widget. Your own versions and stuck list stay on this phone.'));
+    var msg = el('p', 'linkmsg'); msg.hidden = true;
+    if (st.link) {
+      var off = btn('soft', 'Unlink', function () { st.link = ''; syncState = ''; save(); linkScreen(); }); off.style.marginTop = '20px'; s.appendChild(off); return;
+    }
+    var f = el('form', 'linkform'), inp = el('input'); inp.type = 'text'; inp.id = 'linkin'; inp.placeholder = 'https://'; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', 'Link code');
+    var b = el('button', 'big', 'Link'); b.type = 'submit'; f.appendChild(inp); f.appendChild(b); s.appendChild(f); s.appendChild(msg);
+    function tell(t, bad) { msg.hidden = false; msg.className = 'linkmsg' + (bad ? ' bad' : ''); msg.textContent = t; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var v = cleanLink(inp.value);
+      if (!ADDRESS.test(v)) { tell('That does not look like the whole link code. Copy it again, from https to the end.', true); return; }
+      b.disabled = true; tell('Linking');
+      call(v, 'GET').then(function (R) {
+        var ch = T.merge(R);
+        return call(v, 'PATCH', JSON.stringify(Object.keys(ch).length ? T.body(ch) : { f: st.firstDay || 0 }), 15000).then(function () { st.link = v; syncState = 'ok'; save(); home(); toast(toastText('Linked with your widget')); });
+      }).catch(function (err) { b.disabled = false; tell(/^40[13]$/.test(err.message) ? 'The database refused this code. Check that its rule is published.' : 'Could not reach the database. Check your connection and try again.', true); });
+    });
+  }
+
+  home(); pull();
+  }
 })();
 </script>
 <script>
