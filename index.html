@@ -116,6 +116,8 @@ p{margin:0}
 .ans .pa{font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
 .ans .say{font-size:14px;color:var(--muted);margin-top:5px}
 .ans .en{font-size:14.5px;color:var(--soft);margin-top:6px}
+.ans .or{font-size:14px;color:var(--muted);margin-top:8px}
+.ans .or span{display:inline-block;margin-left:5px;padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--soft);font-weight:600}
 .tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--accent)}
 .hearrow{display:flex;gap:8px;margin-top:12px}
 .hearrow:not(:has(.hear:not([hidden]))){display:none}
@@ -307,7 +309,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
 <script>
 (function () {
   'use strict';
-  var VERSION = 'v14 · 17 Dec';
+  var VERSION = 'v15 · 25 Dec';
   var $ = function (s) { return document.querySelector(s); };
   var app = $('#app');
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -504,6 +506,7 @@ input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--ac
     if (line.id && st.mine[line.id]) a.appendChild(el('span', 'tag', 'Your family\'s version'));
     else a.appendChild(el('p', 'say', line.say));
     a.appendChild(el('p', 'en', line.en));
+    if (line.alt && !(line.id && st.mine[line.id])) { var or = el('p', 'or', 'or'); or.appendChild(el('span', '', line.alt)); a.appendChild(or); }
     var hr = el('div', 'hearrow'); hr.appendChild(hear(line, 'Hear it', 1)); hr.appendChild(hear(line, 'Slow', 0.75)); a.appendChild(hr);
     s.appendChild(a);
     var w = el('p', 'why'); w.appendChild(el('b', '', 'Why: ')); w.appendChild(document.createTextNode(c.kind === 'swap' ? c.w.note : mainNote(c.l.s))); s.appendChild(w);
