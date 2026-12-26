@@ -1,0 +1,5135 @@
+{
+ "about": "The lessons for the Spanish app and its Home Screen widget. Both read this file. A sentence keeps its progress as long as its key or id stays the same. pa: Spanish, en: English, gu: the text the voice reads. lv: the level step of a conversation.",
+ "dailyFrom": 20813,
+ "levels": [
+  {
+   "id": "A2.1",
+   "name": "At the bar, meeting people",
+   "can": "order, introduce yourself, and say where you are from and how long you have been somewhere"
+  },
+  {
+   "id": "A2.2",
+   "name": "Flats and weekends",
+   "can": "sort out problems in a rented flat and tell someone about your weekend"
+  },
+  {
+   "id": "A2.3",
+   "name": "The chemist, growing up",
+   "can": "explain what is wrong at a chemist and describe your childhood"
+  },
+  {
+   "id": "B1.1",
+   "name": "Plans and restaurants",
+   "can": "make plans and handle a restaurant politely, mix-ups included"
+  },
+  {
+   "id": "B1.2",
+   "name": "Work and stories",
+   "can": "explain your job and tell a story where things went wrong"
+  },
+  {
+   "id": "B1.3",
+   "name": "Opinions and flat hunting",
+   "can": "give opinions with doubt and feeling, and describe exactly what you are looking for"
+  },
+  {
+   "id": "B2.1",
+   "name": "Advice and celebrations",
+   "can": "give advice and make a toast"
+  },
+  {
+   "id": "B2.2",
+   "name": "What ifs and messages",
+   "can": "talk through hypotheticals and pass on what people said"
+  },
+  {
+   "id": "B2.3",
+   "name": "Debate and interviews",
+   "can": "disagree politely and hold your own in a job interview"
+  }
+ ],
+ "convos": [
+  {
+   "id": "bar",
+   "lv": "A2.1",
+   "title": "At the bar",
+   "who": "Lucía",
+   "rel": "behind the bar",
+   "place": "A bar in Lavapiés, Madrid",
+   "mission": "Next time you are in a Spanish bar or restaurant, even in London, order in Spanish and ask for la cuenta, cuando puedas.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say hello and ask for a small beer.",
+     "hint": "Buenas works at any hour. A small draught beer is una caña.",
+     "dir": "You walk up to the bar.",
+     "type": "say",
+     "answer": {
+      "pa": "Hola, buenas. Una caña, por favor.",
+      "en": "Hi there. A small beer, please.",
+      "gu": "Hola, buenas. Una caña, por favor."
+     },
+     "good": "Buenas is the everyday hello in Spain, morning or night. A caña is a small draught beer."
+    },
+    {
+     "key": 1,
+     "ask": "Ask what tapas they have.",
+     "hint": "Ask the bar as a group: vosotros.",
+     "them": {
+      "pa": "¿Algo para picar?",
+      "en": "Anything to nibble on?",
+      "gu": "¿Algo para picar?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¿Qué tapas tenéis?",
+      "en": "What tapas do you have?",
+      "gu": "¿Qué tapas tenéis?"
+     },
+     "good": "Tenéis is \"you lot\". In Spain you talk to the bar staff as a group, informally."
+    },
+    {
+     "key": 2,
+     "ask": "Say you love croquetas and order a portion.",
+     "hint": "The croquetas do the delighting: me encantan.",
+     "them": {
+      "pa": "Hoy tenemos croquetas, tortilla y pimientos de Padrón.",
+      "en": "Today we have croquetas, tortilla and Padrón peppers.",
+      "gu": "Hoy tenemos croquetas, tortilla y pimientos de Padrón."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Me encantan las croquetas. Una ración, por favor.",
+       "en": "I love croquetas. A portion, please.",
+       "gu": "Me encantan las croquetas. Una ración, por favor.",
+       "k": "good",
+       "note": "Encantar works like gustar: the croquetas delight you. Encantan, because they are plural."
+      },
+      {
+       "pa": "Yo encanto las croquetas.",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "Yo encanto means \"I am delightful\". The thing you love goes after the verb and does the delighting: me encantan las croquetas."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say no, you are here for work, for a week.",
+     "hint": "The reason you are here: por.",
+     "them": {
+      "pa": "¿Estás de vacaciones?",
+      "en": "Are you on holiday?",
+      "gu": "¿Estás de vacaciones?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No, estoy aquí por trabajo, una semana.",
+       "en": "No, I'm here for work, for a week.",
+       "gu": "No, estoy aquí por trabajo, una semana.",
+       "k": "good",
+       "note": "Por trabajo gives the reason you are here. Por is for causes and reasons."
+      },
+      {
+       "pa": "No, estoy aquí para trabajo.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Para points at a goal or a recipient. The reason behind something takes por: por trabajo. (Para trabajar, with a verb, also works.)"
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say you are from London and ask if she is from here.",
+     "hint": "Where you come from takes ser.",
+     "them": {
+      "pa": "¿Y de dónde eres?",
+      "en": "And where are you from?",
+      "gu": "¿Y de dónde eres?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Soy de Londres. ¿Y tú, eres de aquí?",
+       "en": "I'm from London. And you, are you from here?",
+       "gu": "Soy de Londres. ¿Y tú, eres de aquí?",
+       "k": "good",
+       "note": "Ser for where you come from. That never changes."
+      },
+      {
+       "pa": "Estoy de Londres.",
+       "en": "",
+       "k": "bad",
+       "name": "Estar where ser belongs",
+       "note": "Estar is for where you are right now. Where you are from takes ser: soy de Londres."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say thanks, you are a bit rusty: you studied it a year ago.",
+     "hint": "Hace un año is a finished time, so the simple past.",
+     "them": {
+      "pa": "Sí, de toda la vida. ¡Hablas muy bien español!",
+      "en": "Yes, born and bred. You speak Spanish really well!",
+      "gu": "Sí, de toda la vida. ¡Hablas muy bien español!"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¡Gracias! Estoy un poco oxidado. Lo estudié hace un año.",
+       "en": "Thanks! I'm a bit rusty. I studied it a year ago.",
+       "gu": "¡Gracias! Estoy un poco oxidado. Lo estudié hace un año.",
+       "k": "good",
+       "note": "Hace un año: a year ago. With a finished time, Spain uses the simple past: estudié."
+      },
+      {
+       "pa": "Lo he estudiado hace un año.",
+       "en": "",
+       "k": "bad",
+       "name": "He hecho with a finished time",
+       "note": "With a finished time like hace un año, ayer or en 2020, Spain uses the simple past: lo estudié."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say go on then, and ask for the bill when she can.",
+     "hint": "Venga for \"go on\". Cuando plus a time that has not come yet.",
+     "them": {
+      "pa": "¿Te pongo otra?",
+      "en": "Shall I get you another?",
+      "gu": "¿Te pongo otra?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Venga, sí. Y la cuenta, cuando puedas.",
+       "en": "Go on then. And the bill, when you get a chance.",
+       "gu": "Venga, sí. Y la cuenta, cuando puedas.",
+       "k": "good",
+       "note": "Venga: go on, okay. Cuando puedas is a soft please. Cuando about the future takes the subjunctive: puedas."
+      },
+      {
+       "pa": "Y la cuenta, cuando podrás.",
+       "en": "",
+       "k": "bad",
+       "name": "Future after cuando",
+       "note": "After cuando, about a time still to come, Spanish uses the subjunctive: cuando puedas. Never the future."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Ask if you can pay by card, and say bye.",
+     "hint": "By card is con tarjeta.",
+     "them": {
+      "pa": "Son ocho cincuenta.",
+      "en": "That's eight fifty.",
+      "gu": "Son ocho cincuenta."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Puedo pagar con tarjeta? Gracias, ¡hasta luego!",
+       "en": "Can I pay by card? Thanks, see you!",
+       "gu": "¿Puedo pagar con tarjeta? Gracias, ¡hasta luego!",
+       "k": "good",
+       "note": "Con tarjeta: by card. En efectivo: in cash. Hasta luego is the everyday bye, even if you never come back."
+      },
+      {
+       "pa": "¿Puedo pagar por tarjeta?",
+       "en": "",
+       "k": "bad",
+       "name": "The English little word",
+       "note": "Por tarjeta sounds like paying in exchange for a card. You pay con tarjeta, or en efectivo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meet",
+   "lv": "A2.1",
+   "title": "Meeting at a party",
+   "who": "Javi",
+   "rel": "Marta's flatmate",
+   "place": "A rooftop party in Madrid",
+   "mission": "Next time you meet someone who speaks Spanish, ask ¿a qué te dedicas? and tell them how long you have done your job with llevo.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say nice to meet you, and that you are a friend of Marta's from work.",
+     "hint": "Encantado, then soy...",
+     "them": {
+      "pa": "¡Hola! Soy Javi, el compañero de piso de Marta.",
+      "en": "Hi! I'm Javi, Marta's flatmate.",
+      "gu": "¡Hola! Soy Javi, el compañero de piso de Marta."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Encantado. Yo soy Ruman, un amigo de Marta del trabajo.",
+       "en": "Nice to meet you. I'm Ruman, a friend of Marta's from work.",
+       "gu": "Encantado. Yo soy Ruman, un amigo de Marta del trabajo.",
+       "k": "good",
+       "note": "Encantado: delighted. It agrees with you, the speaker."
+      },
+      {
+       "pa": "Encantada. Yo soy Ruman...",
+       "en": "",
+       "k": "bad",
+       "name": "Gender that does not match",
+       "note": "Encantada is what a woman says. A man says encantado."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say you work in property investment.",
+     "hint": "Property, as an adjective: inmobiliario.",
+     "them": {
+      "pa": "¿Y a qué te dedicas?",
+      "en": "And what do you do?",
+      "gu": "¿Y a qué te dedicas?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Trabajo en inversión inmobiliaria.",
+      "en": "I work in property investment.",
+      "gu": "Trabajo en inversión inmobiliaria."
+     },
+     "good": "¿A qué te dedicas? is the polite way to ask about someone's job. Inmobiliario covers anything to do with property."
+    },
+    {
+     "key": 2,
+     "ask": "Say you have been here three days.",
+     "hint": "Llevar plus the time.",
+     "them": {
+      "pa": "¡Qué interesante! ¿Y cuánto tiempo llevas en Madrid?",
+      "en": "How interesting! How long have you been in Madrid?",
+      "gu": "¡Qué interesante! ¿Y cuánto tiempo llevas en Madrid?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Llevo tres días aquí.",
+       "en": "I've been here three days.",
+       "gu": "Llevo tres días aquí.",
+       "k": "good",
+       "note": "Llevar plus a stretch of time: how long something has been going on. It stays in the present, because it is still going on."
+      },
+      {
+       "pa": "He estado aquí por tres días.",
+       "en": "",
+       "k": "bad",
+       "name": "For, the English way",
+       "note": "English says \"have been ... for\". Spanish says llevo tres días aquí, or estoy aquí desde hace tres días, in the present."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say you love it, but what you like most is the food.",
+     "hint": "What I like most: lo que más me gusta.",
+     "them": {
+      "pa": "¿Y qué tal? ¿Te gusta la ciudad?",
+      "en": "And how is it? Do you like the city?",
+      "gu": "¿Y qué tal? ¿Te gusta la ciudad?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Me encanta. Pero lo que más me gusta es la comida.",
+       "en": "I love it. But what I like most is the food.",
+       "gu": "Me encanta. Pero lo que más me gusta es la comida.",
+       "k": "good",
+       "note": "Lo que más me gusta: the thing that pleases me most. Lo que turns a phrase into a thing."
+      },
+      {
+       "pa": "Me encanta. Pero yo gusto la comida más.",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "Yo gusto means \"I am pleasing\". The thing you like goes after the verb: me gusta la comida."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say yes, you have known her for five years.",
+     "hint": "People take conocer. Still true, so the present.",
+     "them": {
+      "pa": "¿Conoces a Marta desde hace mucho?",
+      "en": "Have you known Marta long?",
+      "gu": "¿Conoces a Marta desde hace mucho?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, la conozco desde hace cinco años.",
+       "en": "Yes, I've known her for five years.",
+       "gu": "Sí, la conozco desde hace cinco años.",
+       "k": "good",
+       "note": "Conocer is for people and places. Desde hace cinco años: for five years, and still true, so the present."
+      },
+      {
+       "pa": "Sí, la sé desde hace cinco años.",
+       "en": "",
+       "k": "bad",
+       "name": "Saber where conocer belongs",
+       "note": "Saber is for facts and skills. People and places take conocer."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say she is tired: she has worked a lot this week.",
+     "hint": "Tired right now: estar. This week is not over yet.",
+     "them": {
+      "pa": "¿Y qué le pasa hoy? Está muy callada.",
+      "en": "What's up with her today? She's very quiet.",
+      "gu": "¿Y qué le pasa hoy? Está muy callada."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Está cansada. Ha trabajado mucho esta semana.",
+       "en": "She's tired. She's worked a lot this week.",
+       "gu": "Está cansada. Ha trabajado mucho esta semana.",
+       "k": "good",
+       "note": "Estar for how someone is right now. Esta semana is not over, so Spain uses ha trabajado."
+      },
+      {
+       "pa": "Es cansada. Ha trabajado mucho esta semana.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Es cansada would mean she is a tiring person. Tired right now is está cansada."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say yes thanks, the same as him.",
+     "hint": "The same as you: lo mismo que tú.",
+     "them": {
+      "pa": "¿Quieres algo de beber?",
+      "en": "Do you want something to drink?",
+      "gu": "¿Quieres algo de beber?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sí, gracias. Lo mismo que tú.",
+      "en": "Yes, thanks. The same as you.",
+      "gu": "Sí, gracias. Lo mismo que tú."
+     },
+     "good": "Lo mismo que tú: the same as you. Handy in any bar."
+    },
+    {
+     "key": 7,
+     "ask": "Say of course, give me yours and I'll follow you.",
+     "hint": "Give me: the pronoun sticks to the end of a command.",
+     "them": {
+      "pa": "Oye, ¿tienes Instagram? Así seguimos en contacto.",
+      "en": "Hey, are you on Instagram? So we can keep in touch.",
+      "gu": "Oye, ¿tienes Instagram? Así seguimos en contacto."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, claro. Dame el tuyo y te sigo.",
+       "en": "Sure. Give me yours and I'll follow you.",
+       "gu": "Sí, claro. Dame el tuyo y te sigo.",
+       "k": "good",
+       "note": "Dame: give me. With a command, the pronoun goes on the end. El tuyo: yours."
+      },
+      {
+       "pa": "Sí, claro. Me da el tuyo y te sigo.",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "With a command to a friend, the pronoun goes on the end: dame. Me da means \"he gives me\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piso",
+   "lv": "A2.2",
+   "title": "Checking into the flat",
+   "who": "Carmen",
+   "rel": "the owner of your rented flat",
+   "place": "At the door of the flat",
+   "mission": "Next time something in a hotel or flat is not right, run it in your head first: perdone, no funciona..., ¿hay...?",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say yes, that's you, and sorry you are late.",
+     "hint": "I'm sorry: siento.",
+     "them": {
+      "pa": "Buenas tardes. ¿Es usted Ruman?",
+      "en": "Good afternoon. Are you Ruman?",
+      "gu": "Buenas tardes. ¿Es usted Ruman?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sí, soy yo. Siento llegar tarde.",
+      "en": "Yes, that's me. Sorry I'm late.",
+      "gu": "Sí, soy yo. Siento llegar tarde."
+     },
+     "good": "Siento llegar tarde: I am sorry to arrive late. A neat way to apologise for being late."
+    },
+    {
+     "key": 1,
+     "ask": "Say fine, but the plane left an hour late.",
+     "hint": "One flight, one delay, finished: salió.",
+     "them": {
+      "pa": "No pasa nada. ¿Qué tal el viaje?",
+      "en": "No problem. How was the journey?",
+      "gu": "No pasa nada. ¿Qué tal el viaje?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Bien, pero el avión salió con una hora de retraso.",
+       "en": "Fine, but the plane left an hour late.",
+       "gu": "Bien, pero el avión salió con una hora de retraso.",
+       "k": "good",
+       "note": "Retraso: delay. Salió: it left, once, and it is over."
+      },
+      {
+       "pa": "Bien, pero el avión salía con una hora de retraso.",
+       "en": "",
+       "k": "bad",
+       "name": "Imperfect for a one-off event",
+       "note": "Salía paints a habit or a background. One flight leaving late is a finished event: salió."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Ask whether there is a hairdryer.",
+     "hint": "Is there...? is one word.",
+     "them": {
+      "pa": "Pues mire, esta es la cocina. ¿Necesita algo?",
+      "en": "Right, look, this is the kitchen. Do you need anything?",
+      "gu": "Pues mire, esta es la cocina. ¿Necesita algo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Hay secador de pelo?",
+       "en": "Is there a hairdryer?",
+       "gu": "¿Hay secador de pelo?",
+       "k": "good",
+       "note": "Hay: there is, there are. One word for both, and it asks whether something exists at all."
+      },
+      {
+       "pa": "¿Está un secador de pelo?",
+       "en": "",
+       "k": "bad",
+       "name": "Estar where hay belongs",
+       "note": "Estar locates something you already know is there. To ask whether one exists at all, use hay."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Ask where the wifi password is.",
+     "hint": "Now it is a specific thing you know exists.",
+     "them": {
+      "pa": "Sí, está en el baño, en el segundo cajón.",
+      "en": "Yes, it's in the bathroom, in the second drawer.",
+      "gu": "Sí, está en el baño, en el segundo cajón."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Y dónde está la contraseña del wifi?",
+       "en": "And where's the wifi password?",
+       "gu": "¿Y dónde está la contraseña del wifi?",
+       "k": "good",
+       "note": "The password definitely exists, you want to know where it is, so estar: ¿dónde está?"
+      },
+      {
+       "pa": "¿Y dónde hay la contraseña del wifi?",
+       "en": "",
+       "k": "bad",
+       "name": "Estar where hay belongs",
+       "note": "Hay asks whether something exists. Where a known thing is takes está."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Tell her, politely, that no hot water is coming out.",
+     "hint": "She calls you usted, so you call her usted.",
+     "dir": "You try the shower. Cold.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Perdone, no sale el agua caliente.",
+       "en": "Excuse me, there's no hot water coming out.",
+       "gu": "Perdone, no sale el agua caliente.",
+       "k": "good",
+       "note": "Perdone: excuse me, to usted. No sale: it does not come out, the natural way to say the tap or shower is not working."
+      },
+      {
+       "pa": "Perdona, no sale el agua caliente.",
+       "en": "",
+       "k": "bad",
+       "name": "Tú where usted belongs",
+       "note": "Perdona is for tú. She speaks to you as usted, so you say perdone."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say thank you very much, that's very kind of her.",
+     "hint": "Kindness is her character.",
+     "them": {
+      "pa": "Ay, perdone. Hay que encender la caldera. Le enseño.",
+      "en": "Oh, sorry. You have to turn on the boiler. I'll show you.",
+      "gu": "Ay, perdone. Hay que encender la caldera. Le enseño."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Muchas gracias, es usted muy amable.",
+       "en": "Thank you so much, that's very kind of you.",
+       "gu": "Muchas gracias, es usted muy amable.",
+       "k": "good",
+       "note": "Ser for what someone is like: kindness is part of her. Es usted muy amable is a set way of saying thanks."
+      },
+      {
+       "pa": "Muchas gracias, está usted muy amable.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Being kind is her character, so ser: es muy amable."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say you have to leave at ten, because your flight leaves at one.",
+     "hint": "Irme: the me rides on the end of the infinitive.",
+     "them": {
+      "pa": "¿A qué hora se va el domingo?",
+      "en": "What time are you leaving on Sunday?",
+      "gu": "¿A qué hora se va el domingo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Tengo que irme a las diez, porque mi vuelo sale a la una.",
+       "en": "I have to leave at ten, because my flight is at one.",
+       "gu": "Tengo que irme a las diez, porque mi vuelo sale a la una.",
+       "k": "good",
+       "note": "Irme: me on the end of the infinitive. A la una is singular; every other hour is plural: a las diez."
+      },
+      {
+       "pa": "Tengo que me ir a las diez...",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "The pronoun goes on the end of the infinitive, irme, or in front of the whole group: me tengo que ir. Never in the middle."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Say great, and wish her a good afternoon.",
+     "hint": "A wish with que: que tenga...",
+     "them": {
+      "pa": "Perfecto. Deje las llaves en la mesa.",
+      "en": "Perfect. Leave the keys on the table.",
+      "gu": "Perfecto. Deje las llaves en la mesa."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Muy bien. Que tenga buena tarde.",
+       "en": "Great. Have a good afternoon.",
+       "gu": "Muy bien. Que tenga buena tarde.",
+       "k": "good",
+       "note": "Que tenga: may you have. A wish starting with que takes the subjunctive: que tengas to a friend, que tenga to usted."
+      },
+      {
+       "pa": "Muy bien. Que tiene buena tarde.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "A wish starting with que takes the subjunctive: que tenga, que te vaya bien, que aproveche."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finde",
+   "lv": "A2.2",
+   "title": "Monday at the coffee machine",
+   "who": "Marta",
+   "rel": "a colleague in the Madrid office",
+   "place": "By the office coffee machine",
+   "mission": "On Monday, say three things you did at the weekend out loud in Spanish: fui..., comí..., vi...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say great: you went to the coast with your girlfriend.",
+     "hint": "One trip, finished: fui.",
+     "them": {
+      "pa": "¡Buenos días! ¿Qué tal el finde?",
+      "en": "Morning! How was the weekend?",
+      "gu": "¡Buenos días! ¿Qué tal el finde?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¡Genial! Fui a la costa con mi novia.",
+       "en": "Great! I went to the coast with my girlfriend.",
+       "gu": "¡Genial! Fui a la costa con mi novia.",
+       "k": "good",
+       "note": "Fui: I went. It is also \"I was\" from ser; the context tells you which."
+      },
+      {
+       "pa": "¡Genial! Iba a la costa con mi novia.",
+       "en": "",
+       "k": "bad",
+       "name": "Imperfect for a one-off event",
+       "note": "Iba means \"I used to go\" or \"I was going\". One trip, finished, is fui."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say you walked along the beach and ate a lot of fish.",
+     "hint": "Along a place: por.",
+     "them": {
+      "pa": "¡Qué envidia! ¿Y qué hicisteis?",
+      "en": "So jealous! What did you two do?",
+      "gu": "¡Qué envidia! ¿Y qué hicisteis?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Paseamos por la playa y comimos mucho pescado.",
+       "en": "We walked along the beach and ate loads of fish.",
+       "gu": "Paseamos por la playa y comimos mucho pescado.",
+       "k": "good",
+       "note": "Por la playa: along the beach. Por is movement through or along a place."
+      },
+      {
+       "pa": "Paseamos para la playa y comimos mucho pescado.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Para la playa means towards the beach. Along or through it is por."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say it was sunny all weekend, but very windy.",
+     "hint": "Weather uses hacer.",
+     "them": {
+      "pa": "¿Y qué tiempo hizo?",
+      "en": "And what was the weather like?",
+      "gu": "¿Y qué tiempo hizo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Hizo sol todo el fin de semana, pero mucho viento.",
+       "en": "It was sunny all weekend, but really windy.",
+       "gu": "Hizo sol todo el fin de semana, pero mucho viento.",
+       "k": "good",
+       "note": "Weather uses hacer: hace sol, hace frío. Hizo for a stretch of time that is over."
+      },
+      {
+       "pa": "Fue sol todo el fin de semana.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser for the weather",
+       "note": "Spanish weather \"makes\": hace sol, hizo viento. Ser and estar do not do weather."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say you were going to go out, but you were really tired.",
+     "hint": "A plan that did not happen, and the state you were in: both background.",
+     "them": {
+      "pa": "¿Y el sábado por la noche?",
+      "en": "And Saturday night?",
+      "gu": "¿Y el sábado por la noche?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Íbamos a salir, pero estábamos muy cansados.",
+       "en": "We were going to go out, but we were really tired.",
+       "gu": "Íbamos a salir, pero estábamos muy cansados.",
+       "k": "good",
+       "note": "Íbamos a: we were going to. Estábamos: the state that set the scene. Both are background, so the imperfect."
+      },
+      {
+       "pa": "Fuimos a salir, pero estuvimos muy cansados.",
+       "en": "",
+       "k": "bad",
+       "name": "Preterite for a habit or a scene",
+       "note": "A plan that did not happen and the tiredness behind it are the scene, not the events: íbamos, estábamos."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Ask if she has seen the new series everyone is talking about.",
+     "hint": "Hablar de: the de goes in front.",
+     "them": {
+      "pa": "Normal. Yo no he hecho nada en todo el finde.",
+      "en": "Fair enough. I haven't done a thing all weekend.",
+      "gu": "Normal. Yo no he hecho nada en todo el finde."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Has visto la serie nueva de la que habla todo el mundo?",
+       "en": "Have you seen the new series everyone's talking about?",
+       "gu": "¿Has visto la serie nueva de la que habla todo el mundo?",
+       "k": "good",
+       "note": "De la que habla: that everyone talks about. Spanish never leaves the little word stranded at the end."
+      },
+      {
+       "pa": "¿Has visto la serie nueva que todo el mundo habla de?",
+       "en": "",
+       "k": "bad",
+       "name": "The English little word",
+       "note": "Spanish never ends on a little word. It moves to the front: de la que habla todo el mundo."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say yes, it's really good, she has to watch it.",
+     "hint": "Watch it: the la goes on the end.",
+     "them": {
+      "pa": "No, todavía no. ¿Está bien?",
+      "en": "No, not yet. Is it good?",
+      "gu": "No, todavía no. ¿Está bien?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, está muy bien. Tienes que verla.",
+       "en": "Yes, it's really good. You have to watch it.",
+       "gu": "Sí, está muy bien. Tienes que verla.",
+       "k": "good",
+       "note": "Verla: watch it, la for the series. Está bien: good, as in worth it."
+      },
+      {
+       "pa": "Sí, está muy bien. Tienes que la ver.",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "The pronoun goes on the end, verla, or in front of the whole group: la tienes que ver."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say eight, and you watched it in two days.",
+     "hint": "Watched it: la vi.",
+     "them": {
+      "pa": "¿Cuántos capítulos tiene?",
+      "en": "How many episodes has it got?",
+      "gu": "¿Cuántos capítulos tiene?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Ocho. Yo la vi en dos días.",
+      "en": "Eight. I watched it in two days.",
+      "gu": "Ocho. Yo la vi en dos días."
+     },
+     "good": "La vi: I watched it. Finished, so the simple past. Capítulo is the usual word for an episode."
+    },
+    {
+     "key": 7,
+     "ask": "Wish her luck and say see you later.",
+     "hint": "Luck, then \"we see each other later\".",
+     "them": {
+      "pa": "Bueno, me voy, que tengo reunión.",
+      "en": "Right, I'm off, I've got a meeting.",
+      "gu": "Bueno, me voy, que tengo reunión."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¡Suerte! Luego nos vemos.",
+      "en": "Good luck! See you later.",
+      "gu": "¡Suerte! Luego nos vemos."
+     },
+     "good": "Luego nos vemos: see you later, literally \"later we see each other\"."
+    }
+   ]
+  },
+  {
+   "id": "farmacia",
+   "lv": "A2.3",
+   "title": "At the chemist",
+   "who": "Rocío",
+   "rel": "the pharmacist",
+   "place": "A pharmacy in Seville",
+   "mission": "Next time you feel under the weather, describe it to yourself in Spanish: me duele..., tengo...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you have a cold and a sore throat.",
+     "hint": "Pain works like gustar, and the body part takes la.",
+     "them": {
+      "pa": "Buenos días. Dígame.",
+      "en": "Good morning. How can I help?",
+      "gu": "Buenos días. Dígame."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Estoy resfriado y me duele la garganta.",
+       "en": "I've got a cold and a sore throat.",
+       "gu": "Estoy resfriado y me duele la garganta.",
+       "k": "good",
+       "note": "Me duele: it hurts me, built like gustar. La garganta, not mi garganta. (In Spain, estoy constipado also means \"I have a cold\".)"
+      },
+      {
+       "pa": "Estoy resfriado y mi garganta duele.",
+       "en": "",
+       "k": "bad",
+       "name": "Pain the English way",
+       "note": "Pain works like gustar: me duele la garganta. The body part gets la, never mi."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say since Tuesday, and you have a temperature too.",
+     "hint": "A temperature is something you have.",
+     "them": {
+      "pa": "¿Desde cuándo?",
+      "en": "Since when?",
+      "gu": "¿Desde cuándo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Desde el martes. Y también tengo fiebre.",
+       "en": "Since Tuesday. And I've got a temperature too.",
+       "gu": "Desde el martes. Y también tengo fiebre.",
+       "k": "good",
+       "note": "Desde el martes: since Tuesday. Tengo fiebre: a temperature is something you have."
+      },
+      {
+       "pa": "Desde el martes. Y también estoy fiebre.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser or estar where tener belongs",
+       "note": "Fever, hunger, cold, thirst: Spanish has them. Tengo fiebre, tengo hambre, tengo frío."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say no, not as far as you know.",
+     "hint": "As far as I know: que yo sepa.",
+     "them": {
+      "pa": "¿Es alérgico a algún medicamento?",
+      "en": "Are you allergic to any medicine?",
+      "gu": "¿Es alérgico a algún medicamento?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "No, que yo sepa.",
+      "en": "No, not as far as I know.",
+      "gu": "No, que yo sepa."
+     },
+     "good": "Que yo sepa: as far as I know. A fixed phrase, worth owning whole."
+    },
+    {
+     "key": 3,
+     "ask": "Ask whether you have to take it with food.",
+     "hint": "Hay que: you have to, in general.",
+     "them": {
+      "pa": "Tómese esto cada ocho horas.",
+      "en": "Take this every eight hours.",
+      "gu": "Tómese esto cada ocho horas."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Hay que tomarlo con comida?",
+       "en": "Do I have to take it with food?",
+       "gu": "¿Hay que tomarlo con comida?",
+       "k": "good",
+       "note": "Hay que: one has to. Tomarlo: take it, lo on the end of the infinitive."
+      },
+      {
+       "pa": "¿Hay que lo tomar con comida?",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "After hay que, the pronoun hangs on the end: tomarlo."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say you also need something for a cough. Can she recommend something?",
+     "hint": "Something for a purpose: para.",
+     "them": {
+      "pa": "Sí, mejor después de comer. Y beba mucha agua.",
+      "en": "Yes, best after eating. And drink lots of water.",
+      "gu": "Sí, mejor después de comer. Y beba mucha agua."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "También necesito algo para la tos. ¿Me puede recomendar algo?",
+       "en": "I also need something for a cough. Can you recommend something?",
+       "gu": "También necesito algo para la tos. ¿Me puede recomendar algo?",
+       "k": "good",
+       "note": "Para la tos: for the cough, its purpose. Me puede recomendar: can you recommend me, to usted."
+      },
+      {
+       "pa": "También necesito algo por la tos.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Something with a purpose takes para: para la tos, para el dolor de cabeza."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say no, nothing else. How much is it?",
+     "hint": "Nothing else: nada más.",
+     "them": {
+      "pa": "Este jarabe va muy bien. ¿Algo más?",
+      "en": "This syrup works really well. Anything else?",
+      "gu": "Este jarabe va muy bien. ¿Algo más?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "No, nada más. ¿Cuánto es?",
+      "en": "No, nothing else. How much is it?",
+      "gu": "No, nada más. ¿Cuánto es?"
+     },
+     "good": "Nada más: nothing more. ¿Cuánto es? is how you ask the total."
+    },
+    {
+     "key": 6,
+     "ask": "Ask: if you don't get better, should you see a doctor?",
+     "hint": "Si plus the present for a real possibility.",
+     "them": {
+      "pa": "Son doce euros con cuarenta.",
+      "en": "That's twelve forty.",
+      "gu": "Son doce euros con cuarenta."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Si no mejoro, ¿debería ir al médico?",
+       "en": "If I don't get better, should I see a doctor?",
+       "gu": "Si no mejoro, ¿debería ir al médico?",
+       "k": "good",
+       "note": "Si plus the present for a real possibility. Debería: should, softer than debo."
+      },
+      {
+       "pa": "Si no mejoraré, ¿debería ir al médico?",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si meaning \"if\", never the future: si no mejoro."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Thank her and say goodbye.",
+     "hint": "Buenos días works as a goodbye too.",
+     "them": {
+      "pa": "Si en tres días sigue igual, sí. ¡Que se mejore!",
+      "en": "If it's no better in three days, yes. Get well soon!",
+      "gu": "Si en tres días sigue igual, sí. ¡Que se mejore!"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Muchas gracias. Adiós, buenos días.",
+      "en": "Thanks very much. Bye, have a good day.",
+      "gu": "Muchas gracias. Adiós, buenos días."
+     },
+     "good": "Buenos días also works as a goodbye in the morning. ¡Que se mejore! is the phrase to use when someone else is ill."
+    }
+   ]
+  },
+  {
+   "id": "infancia",
+   "lv": "A2.3",
+   "title": "Growing up",
+   "who": "Pilar",
+   "rel": "Marta's grandmother",
+   "place": "Sunday lunch in her village",
+   "mission": "Tell someone two things about where you grew up, in Spanish: era... and había...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you grew up in London, in the west.",
+     "hint": "Criarse: to be brought up.",
+     "them": {
+      "pa": "Y tú, hijo, ¿dónde te criaste?",
+      "en": "And you, love, where did you grow up?",
+      "gu": "Y tú, hijo, ¿dónde te criaste?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Me crié en Londres, en el oeste.",
+      "en": "I grew up in London, in the west.",
+      "gu": "Me crié en Londres, en el oeste."
+     },
+     "good": "Criarse: to grow up, to be raised. Me crié: I grew up. Hijo here is affectionate, like \"love\"."
+    },
+    {
+     "key": 1,
+     "ask": "Say it was very lively and there were shops from all over the world.",
+     "hint": "Describing the past: the imperfect.",
+     "them": {
+      "pa": "¿Y cómo era tu barrio?",
+      "en": "And what was your neighbourhood like?",
+      "gu": "¿Y cómo era tu barrio?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Era muy animado. Había tiendas de todo el mundo.",
+       "en": "It was really lively. There were shops from all over the world.",
+       "gu": "Era muy animado. Había tiendas de todo el mundo.",
+       "k": "good",
+       "note": "Era, había: describing how things were is always the imperfect."
+      },
+      {
+       "pa": "Fue muy animado. Hubo tiendas de todo el mundo.",
+       "en": "",
+       "k": "bad",
+       "name": "Preterite for a habit or a scene",
+       "note": "Describing how a place was is the scene, not an event. Use era and había."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say you played football in the street every day.",
+     "hint": "Every day is a habit.",
+     "them": {
+      "pa": "¿Y qué hacías de pequeño?",
+      "en": "And what did you do as a little one?",
+      "gu": "¿Y qué hacías de pequeño?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Jugaba al fútbol en la calle todos los días.",
+       "en": "I played football in the street every day.",
+       "gu": "Jugaba al fútbol en la calle todos los días.",
+       "k": "good",
+       "note": "Jugaba: I used to play. Todos los días is the signal for the imperfect. And it is jugar al fútbol."
+      },
+      {
+       "pa": "Jugué al fútbol en la calle todos los días.",
+       "en": "",
+       "k": "bad",
+       "name": "Preterite for a habit or a scene",
+       "note": "Something you did again and again is a habit: jugaba."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say you weren't bad, but you didn't like studying.",
+     "hint": "Gustar keeps its me in the past.",
+     "them": {
+      "pa": "¿Y eras buen estudiante?",
+      "en": "And were you a good student?",
+      "gu": "¿Y eras buen estudiante?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No era malo, pero no me gustaba estudiar.",
+       "en": "I wasn't bad, but I didn't like studying.",
+       "gu": "No era malo, pero no me gustaba estudiar.",
+       "k": "good",
+       "note": "Me gustaba: it used to please me. Gustar keeps the same shape in the past."
+      },
+      {
+       "pa": "No era malo, pero no gustaba estudiar.",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "The me cannot drop: no me gustaba estudiar. Without it, nobody is doing the liking."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say you started at school, when you were fourteen.",
+     "hint": "Age is something you have.",
+     "them": {
+      "pa": "¿Y cuándo empezaste con el español?",
+      "en": "And when did you start with Spanish?",
+      "gu": "¿Y cuándo empezaste con el español?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Empecé en el instituto, cuando tenía catorce años.",
+       "en": "I started at secondary school, when I was fourteen.",
+       "gu": "Empecé en el instituto, cuando tenía catorce años.",
+       "k": "good",
+       "note": "Empecé: one moment, the simple past. Tenía catorce años: the background. And age takes tener."
+      },
+      {
+       "pa": "Empecé en el instituto, cuando era catorce años.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser or estar where tener belongs",
+       "note": "Age is something you have: tenía catorce años."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Ask her how she met her husband.",
+     "hint": "Meeting someone for the first time: conocer. And a person needs a.",
+     "them": {
+      "pa": "Pues hablas muy bien. Yo a tu edad ya estaba casada.",
+      "en": "Well, you speak very well. At your age I was already married.",
+      "gu": "Pues hablas muy bien. Yo a tu edad ya estaba casada."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Y cómo conoció a su marido?",
+       "en": "And how did you meet your husband?",
+       "gu": "¿Y cómo conoció a su marido?",
+       "k": "good",
+       "note": "Conocer in the past: to meet for the first time. Conoció, to usted. And a in front of a person."
+      },
+      {
+       "pa": "¿Y cómo conoció su marido?",
+       "en": "",
+       "k": "bad",
+       "name": "The missing personal a",
+       "note": "When a person receives the action, Spanish puts a in front: conoció a su marido."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say how romantic, and ask if she fell in love with him straight away.",
+     "hint": "Enamorarse takes de.",
+     "them": {
+      "pa": "En las fiestas del pueblo. Él estaba bailando y me sacó a bailar.",
+      "en": "At the village fiesta. He was dancing and asked me to dance.",
+      "gu": "En las fiestas del pueblo. Él estaba bailando y me sacó a bailar."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¡Qué romántico! ¿Y se enamoró de él enseguida?",
+       "en": "How romantic! And did you fall in love with him straight away?",
+       "gu": "¡Qué romántico! ¿Y se enamoró de él enseguida?",
+       "k": "good",
+       "note": "Enamorarse de: to fall in love with. Enseguida: straight away."
+      },
+      {
+       "pa": "¿Y se enamoró con él enseguida?",
+       "en": "",
+       "k": "bad",
+       "name": "The English little word",
+       "note": "You fall in love de someone: enamorarse de. Con is for who you marry: casarse con."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Laugh and say: well, he had a lot of patience.",
+     "hint": "Patience is something you have.",
+     "them": {
+      "pa": "Uy, qué va. Tardé un año en decirle que sí.",
+      "en": "Oh, not at all. It took me a year to say yes.",
+      "gu": "Uy, qué va. Tardé un año en decirle que sí."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¡Pues él tuvo mucha paciencia!",
+      "en": "Well, he had a lot of patience!",
+      "gu": "¡Pues él tuvo mucha paciencia!"
+     },
+     "good": "Tener paciencia: Spanish has patience. Tuvo: across that whole year, now finished."
+    }
+   ]
+  },
+  {
+   "id": "quedar",
+   "lv": "B1.1",
+   "title": "Making plans",
+   "who": "Dani",
+   "rel": "a friend from Spanish class",
+   "place": "On a voice note",
+   "mission": "Make one real plan in Spanish this week, even by message: ¿quedamos el...? with a cuando plus subjunctive in it.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you don't have plans yet, and ask why.",
+     "hint": "Not yet: todavía no.",
+     "them": {
+      "pa": "Oye, ¿qué haces este sábado?",
+      "en": "Hey, what are you doing this Saturday?",
+      "gu": "Oye, ¿qué haces este sábado?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Todavía no tengo planes. ¿Por qué?",
+      "en": "I haven't got plans yet. Why?",
+      "gu": "Todavía no tengo planes. ¿Por qué?"
+     },
+     "good": "Todavía no: not yet. ¿Por qué? is \"why\", two words. Porque, one word, is \"because\"."
+    },
+    {
+     "key": 1,
+     "ask": "Say you really fancy it, and ask what time it starts.",
+     "hint": "Apetecer works like gustar.",
+     "them": {
+      "pa": "Hay un concierto en el Retiro. ¿Te apetece?",
+      "en": "There's a concert in the Retiro. Do you fancy it?",
+      "gu": "Hay un concierto en el Retiro. ¿Te apetece?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Me apetece mucho. ¿A qué hora empieza?",
+       "en": "I'd really like that. What time does it start?",
+       "gu": "Me apetece mucho. ¿A qué hora empieza?",
+       "k": "good",
+       "note": "Apetecer works like gustar: the plan appeals to you. Me apetece is the Spain way to say \"I fancy it\"."
+      },
+      {
+       "pa": "Yo apetezco mucho. ¿A qué hora empieza?",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "Apetecer, like gustar: the plan appeals to you. Me apetece."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say okay, and suggest meeting at six at the metro.",
+     "hint": "Quedar: to arrange to meet.",
+     "them": {
+      "pa": "A las ocho. ¿Quedamos antes para cenar?",
+      "en": "At eight. Shall we meet before for dinner?",
+      "gu": "A las ocho. ¿Quedamos antes para cenar?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Vale. ¿Quedamos a las seis en el metro?",
+      "en": "Okay. Shall we meet at six at the metro?",
+      "gu": "Vale. ¿Quedamos a las seis en el metro?"
+     },
+     "good": "Quedar: to arrange to meet. The everyday Spain verb for making plans."
+    },
+    {
+     "key": 3,
+     "ask": "Say no problem, half seven then.",
+     "hint": "Half past: y media.",
+     "them": {
+      "pa": "Uf, a las seis no puedo, salgo de trabajar a las siete.",
+      "en": "Ugh, I can't do six, I finish work at seven.",
+      "gu": "Uf, a las seis no puedo, salgo de trabajar a las siete."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "No pasa nada. Entonces a las siete y media.",
+      "en": "No problem. Half seven, then.",
+      "gu": "No pasa nada. Entonces a las siete y media."
+     },
+     "good": "No pasa nada: no problem, literally \"nothing is happening\". Y media: half past."
+    },
+    {
+     "key": 4,
+     "ask": "Say you'll ask her when you see her tonight.",
+     "hint": "Cuando about the future takes the subjunctive.",
+     "them": {
+      "pa": "Perfecto. ¿Vas a traer a tu novia?",
+      "en": "Perfect. Are you bringing your girlfriend?",
+      "gu": "Perfecto. ¿Vas a traer a tu novia?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Se lo preguntaré cuando la vea esta noche.",
+       "en": "I'll ask her when I see her tonight.",
+       "gu": "Se lo preguntaré cuando la vea esta noche.",
+       "k": "good",
+       "note": "Cuando, about a time still to come, takes the subjunctive: cuando la vea. And le turns into se in front of lo: se lo preguntaré."
+      },
+      {
+       "pa": "Se lo preguntaré cuando la veré esta noche.",
+       "en": "",
+       "k": "bad",
+       "name": "Future after cuando",
+       "note": "Cuando about the future takes the subjunctive: cuando la vea, cuando llegue, cuando pueda."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say she'll love it: she loves live music.",
+     "hint": "The music delights her: le encanta.",
+     "them": {
+      "pa": "Dile que venga, que lo pasaremos genial.",
+      "en": "Tell her to come, we'll have a great time.",
+      "gu": "Dile que venga, que lo pasaremos genial."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Le va a encantar. Le encanta la música en directo.",
+       "en": "She'll love it. She loves live music.",
+       "gu": "Le va a encantar. Le encanta la música en directo.",
+       "k": "good",
+       "note": "Le encanta: it delights her. En directo: live."
+      },
+      {
+       "pa": "Le va a encantar. Ella encanta la música en directo.",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "Encantar works like gustar: the music delights her. Le encanta la música."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say great, you'll send him the money for both later.",
+     "hint": "Pasar: to send money or a file.",
+     "them": {
+      "pa": "Las entradas son quince euros. Yo las compro por internet.",
+      "en": "The tickets are fifteen euros. I'll buy them online.",
+      "gu": "Las entradas son quince euros. Yo las compro por internet."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Genial. Luego te paso el dinero de las dos.",
+      "en": "Great. I'll send you the money for both later.",
+      "gu": "Genial. Luego te paso el dinero de las dos."
+     },
+     "good": "Te paso: I'll send you. Everyday Spain for passing on money, a photo or a file. The present works for a near promise."
+    },
+    {
+     "key": 7,
+     "ask": "Say okay, if it rains you go to a bar.",
+     "hint": "Si plus the present.",
+     "them": {
+      "pa": "Vale. Si llueve, cambiamos de plan.",
+      "en": "Okay. If it rains, we'll change plans.",
+      "gu": "Vale. Si llueve, cambiamos de plan."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Vale. Si llueve, nos vamos a un bar.",
+       "en": "Okay. If it rains, we go to a bar.",
+       "gu": "Vale. Si llueve, nos vamos a un bar.",
+       "k": "good",
+       "note": "Si plus the present, then the present or the future: si llueve, nos vamos."
+      },
+      {
+       "pa": "Vale. Si lloverá, nos vamos a un bar.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the future: si llueve."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restaurante",
+   "lv": "B1.1",
+   "title": "Booking and a mix-up",
+   "who": "Andrés",
+   "rel": "the waiter",
+   "place": "A restaurant in Valencia",
+   "mission": "Book a table in Spanish, or rehearse it out loud: quería reservar una mesa para... para el...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you'd like to book a table for two for Friday.",
+     "hint": "Quería is the polite \"I would like\" in Spain. Who and when it is for: para.",
+     "dir": "You ring the restaurant.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Hola, buenas. Quería reservar una mesa para dos para el viernes.",
+       "en": "Hello. I'd like to book a table for two for Friday.",
+       "gu": "Hola, buenas. Quería reservar una mesa para dos para el viernes.",
+       "k": "good",
+       "note": "Quería: literally \"I wanted\", the polite way to ask in Spain. Para dos, para el viernes: who and when it is for."
+      },
+      {
+       "pa": "Quería reservar una mesa por dos por el viernes.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "A booking for people and for a day takes para: para dos, para el viernes."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say around nine, if possible.",
+     "hint": "Around nine: sobre las nueve.",
+     "them": {
+      "pa": "Muy bien. ¿A qué hora?",
+      "en": "Very good. What time?",
+      "gu": "Muy bien. ¿A qué hora?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sobre las nueve, si puede ser.",
+      "en": "Around nine, if possible.",
+      "gu": "Sobre las nueve, si puede ser."
+     },
+     "good": "Sobre las nueve: around nine. Si puede ser: if possible, said softly. Nine is early-ish for dinner in Spain."
+    },
+    {
+     "key": 2,
+     "ask": "Give your name and spell it.",
+     "hint": "Spanish letter names: erre, u, eme, a, ene.",
+     "them": {
+      "pa": "¿A nombre de quién?",
+      "en": "What name is it under?",
+      "gu": "¿A nombre de quién?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "A nombre de Ruman. Erre, u, eme, a, ene.",
+      "en": "Under Ruman. R, U, M, A, N.",
+      "gu": "A nombre de Ruman. Erre, u, eme, a, ene."
+     },
+     "good": "A nombre de: under the name of. Spanish letters: erre, u, eme, a, ene."
+    },
+    {
+     "key": 3,
+     "ask": "Tell the waiter, politely, that you had ordered the fish, not the meat.",
+     "hint": "Ordering is pedir. You had ordered: había pedido.",
+     "dir": "Friday. The food arrives.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Perdone, yo había pedido el pescado, no la carne.",
+       "en": "Excuse me, I'd ordered the fish, not the meat.",
+       "gu": "Perdone, yo había pedido el pescado, no la carne.",
+       "k": "good",
+       "note": "Había pedido: I had ordered, before this moment. Pedir is to order or ask for something."
+      },
+      {
+       "pa": "Perdone, yo había preguntado el pescado.",
+       "en": "",
+       "k": "bad",
+       "name": "Preguntar and pedir swapped",
+       "note": "Preguntar asks a question. Asking for or ordering something is pedir."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say don't worry, and ask if he could bring more bread.",
+     "hint": "To usted: no se preocupe. Could: podría.",
+     "them": {
+      "pa": "Ay, disculpe. Se lo cambio ahora mismo.",
+      "en": "Oh, sorry. I'll change it for you right away.",
+      "gu": "Ay, disculpe. Se lo cambio ahora mismo."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No se preocupe. ¿Nos podría traer más pan, por favor?",
+       "en": "Don't worry. Could you bring us more bread, please?",
+       "gu": "No se preocupe. ¿Nos podría traer más pan, por favor?",
+       "k": "good",
+       "note": "Podría: could, the softest way to ask. No se preocupe: don't worry, to usted."
+      },
+      {
+       "pa": "No te preocupes. ¿Nos podría traer más pan?",
+       "en": "",
+       "k": "bad",
+       "name": "Tú where usted belongs",
+       "note": "No te preocupes is for tú. He is speaking to you as usted, so you match him: no se preocupe."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say everything is delicious, the fish is spectacular.",
+     "hint": "How food tastes right now: estar.",
+     "them": {
+      "pa": "¿Qué tal todo?",
+      "en": "How is everything?",
+      "gu": "¿Qué tal todo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Todo está buenísimo. El pescado está espectacular.",
+       "en": "It's all delicious. The fish is spectacular.",
+       "gu": "Todo está buenísimo. El pescado está espectacular.",
+       "k": "good",
+       "note": "Estar for how food tastes right now: está buenísimo. Es bueno would mean it is good for you."
+      },
+      {
+       "pa": "Todo es buenísimo. El pescado es espectacular.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "For how food tastes, Spanish uses estar: está buenísimo, está riquísimo."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say no thanks, you're full, just two coffees.",
+     "hint": "Full right now is a state.",
+     "them": {
+      "pa": "¿Les apetece algún postre?",
+      "en": "Would you like any dessert?",
+      "gu": "¿Les apetece algún postre?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No, gracias, estamos llenos. Solo dos cafés.",
+       "en": "No thanks, we're full. Just two coffees.",
+       "gu": "No, gracias, estamos llenos. Solo dos cafés.",
+       "k": "good",
+       "note": "Lleno: full. Estamos, because it is how you are right now."
+      },
+      {
+       "pa": "No, gracias, somos llenos.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Full right now is a state: estamos llenos."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Ask whether service is included.",
+     "hint": "Included: incluido.",
+     "them": {
+      "pa": "Aquí tienen la cuenta.",
+      "en": "Here's the bill.",
+      "gu": "Aquí tienen la cuenta."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¿El servicio está incluido?",
+      "en": "Is service included?",
+      "gu": "¿El servicio está incluido?"
+     },
+     "good": "It almost always is. Tipping in Spain is small: rounding up or a few coins is normal."
+    }
+   ]
+  },
+  {
+   "id": "trabajo",
+   "lv": "B1.2",
+   "title": "What you actually do",
+   "who": "Elena",
+   "rel": "an investor you meet",
+   "place": "A property conference in Madrid",
+   "mission": "Explain your job in three Spanish sentences, out loud: soy responsable de..., ahora estoy con..., lo más difícil es...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you are responsible for technology for a property portfolio.",
+     "hint": "Portfolio: cartera.",
+     "them": {
+      "pa": "Entonces, ¿tú qué haces exactamente?",
+      "en": "So what do you do, exactly?",
+      "gu": "Entonces, ¿tú qué haces exactamente?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Soy responsable de tecnología para una cartera inmobiliaria.",
+      "en": "I'm responsible for technology for a property portfolio.",
+      "gu": "Soy responsable de tecnología para una cartera inmobiliaria."
+     },
+     "good": "Cartera: portfolio, and also wallet. Ser responsable de: to be in charge of."
+    },
+    {
+     "key": 1,
+     "ask": "Say it has more than six hundred assets, offices and rental homes.",
+     "hint": "More than plus a number: más de.",
+     "them": {
+      "pa": "¿Y es grande la cartera?",
+      "en": "And is the portfolio big?",
+      "gu": "¿Y es grande la cartera?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Tiene más de seiscientos activos, entre oficinas y viviendas de alquiler.",
+       "en": "It has over six hundred assets, offices and rental homes.",
+       "gu": "Tiene más de seiscientos activos, entre oficinas y viviendas de alquiler.",
+       "k": "good",
+       "note": "Más de plus a number: more than. Entre... y...: counting both together."
+      },
+      {
+       "pa": "Tiene más que seiscientos activos.",
+       "en": "",
+       "k": "bad",
+       "name": "Más que with a number",
+       "note": "With numbers, \"more than\" is más de: más de seiscientos, más de un año."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say you are on an AI project for the companies that manage the buildings.",
+     "hint": "Estar con: to be busy with.",
+     "them": {
+      "pa": "¿Y ahora mismo en qué estás?",
+      "en": "And what are you working on right now?",
+      "gu": "¿Y ahora mismo en qué estás?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Ahora estoy con un proyecto de inteligencia artificial para las empresas que gestionan los edificios.",
+      "en": "Right now I'm on an AI project for the companies that manage the buildings.",
+      "gu": "Ahora estoy con un proyecto de inteligencia artificial para las empresas que gestionan los edificios."
+     },
+     "good": "Estar con algo: to be busy with something. Gestionar: to manage. La IA is how Spaniards say AI."
+    },
+    {
+     "key": 3,
+     "ask": "Say it's early to know, but so far the results are promising.",
+     "hint": "So far: de momento.",
+     "them": {
+      "pa": "¿Y funciona?",
+      "en": "And does it work?",
+      "gu": "¿Y funciona?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Es pronto para saberlo, pero de momento los resultados son prometedores.",
+      "en": "It's early to tell, but so far the results are promising.",
+      "gu": "Es pronto para saberlo, pero de momento los resultados son prometedores."
+     },
+     "good": "Es pronto: it is early. De momento: so far, for now. Prometedor: promising."
+    },
+    {
+     "key": 4,
+     "ask": "Say the hardest thing is getting everyone to agree.",
+     "hint": "Getting someone to do something pushes them: subjunctive.",
+     "them": {
+      "pa": "¿Y qué es lo más difícil?",
+      "en": "And what's the hardest part?",
+      "gu": "¿Y qué es lo más difícil?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Lo más difícil es conseguir que todos se pongan de acuerdo.",
+       "en": "The hardest thing is getting everyone to agree.",
+       "gu": "Lo más difícil es conseguir que todos se pongan de acuerdo.",
+       "k": "good",
+       "note": "Conseguir que: getting someone to do something is a push, so the subjunctive: que se pongan. Ponerse de acuerdo: to agree."
+      },
+      {
+       "pa": "Lo más difícil es conseguir que todos se ponen de acuerdo.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Getting, wanting or asking someone to do something takes the subjunctive: que se pongan."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say yes, a lot, although sometimes there are too many meetings.",
+     "hint": "Reunión is feminine.",
+     "them": {
+      "pa": "Me imagino. ¿Y te gusta lo que haces?",
+      "en": "I can imagine. And do you like what you do?",
+      "gu": "Me imagino. ¿Y te gusta lo que haces?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, mucho, aunque a veces hay demasiadas reuniones.",
+       "en": "Yes, a lot, although sometimes there are too many meetings.",
+       "gu": "Sí, mucho, aunque a veces hay demasiadas reuniones.",
+       "k": "good",
+       "note": "Aunque plus a fact you know: the normal indicative. Demasiadas: too many, feminine for reuniones."
+      },
+      {
+       "pa": "Sí, mucho, aunque a veces hay demasiados reuniones.",
+       "en": "",
+       "k": "bad",
+       "name": "Gender that does not match",
+       "note": "Reunión is feminine, so demasiadas. Nouns ending in -ión are almost all feminine."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say you have thought about it, but it depends on many things.",
+     "hint": "Depender takes de.",
+     "them": {
+      "pa": "Ja, eso pasa en todas partes. ¿Y has pensado en trabajar en España?",
+      "en": "Ha, that happens everywhere. Have you thought about working in Spain?",
+      "gu": "Ja, eso pasa en todas partes. ¿Y has pensado en trabajar en España?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Lo he pensado, pero depende de muchas cosas.",
+       "en": "I've thought about it, but it depends on lots of things.",
+       "gu": "Lo he pensado, pero depende de muchas cosas.",
+       "k": "good",
+       "note": "Depende de: depends on. Spanish uses de, never en."
+      },
+      {
+       "pa": "Lo he pensado, pero depende en muchas cosas.",
+       "en": "",
+       "k": "bad",
+       "name": "The English little word",
+       "note": "Depender takes de: depende de ti, depende del precio."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Say you will, and ask for her card.",
+     "hint": "¿Me das...? is the everyday way to ask for something.",
+     "them": {
+      "pa": "Pues si algún día te animas, avísame.",
+      "en": "Well, if you ever go for it, let me know.",
+      "gu": "Pues si algún día te animas, avísame."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Lo haré. ¿Me das tu tarjeta?",
+      "en": "I will. Can I have your card?",
+      "gu": "Lo haré. ¿Me das tu tarjeta?"
+     },
+     "good": "¿Me das...? the everyday way to ask for something. Animarse: to go for it, to talk yourself into it."
+    }
+   ]
+  },
+  {
+   "id": "viaje",
+   "lv": "B1.2",
+   "title": "The trip that went wrong",
+   "who": "Javi",
+   "rel": "Marta's flatmate",
+   "place": "Over a beer",
+   "mission": "Tell someone a travel story in Spanish: fue..., ya había..., and one si lo hubiera sabido.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say it was a disaster from start to finish.",
+     "hint": "Judging a whole, finished trip: the simple past.",
+     "them": {
+      "pa": "¿Y qué tal el viaje a Lisboa?",
+      "en": "So how was the trip to Lisbon?",
+      "gu": "¿Y qué tal el viaje a Lisboa?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Fue un desastre de principio a fin.",
+       "en": "It was a disaster from start to finish.",
+       "gu": "Fue un desastre de principio a fin.",
+       "k": "good",
+       "note": "Fue: judging the whole trip, now finished, takes the simple past."
+      },
+      {
+       "pa": "Era un desastre de principio a fin.",
+       "en": "",
+       "k": "bad",
+       "name": "Imperfect for a one-off event",
+       "note": "Judging a finished event as a whole takes the simple past: fue un desastre."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say when you got to the airport, the flight had already left.",
+     "hint": "Before another past moment: había plus -ido.",
+     "them": {
+      "pa": "¿Por qué? ¿Qué pasó?",
+      "en": "Why? What happened?",
+      "gu": "¿Por qué? ¿Qué pasó?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Cuando llegamos al aeropuerto, el vuelo ya había salido.",
+       "en": "When we got to the airport, the flight had already left.",
+       "gu": "Cuando llegamos al aeropuerto, el vuelo ya había salido.",
+       "k": "good",
+       "note": "Había salido: had left, before you arrived. The past of the past."
+      },
+      {
+       "pa": "Cuando llegamos al aeropuerto, el vuelo ya salió.",
+       "en": "",
+       "k": "bad",
+       "name": "Simple past for the past before the past",
+       "note": "If something happened before another past moment, use había plus -ado or -ido: ya había salido."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say you hadn't realised the clocks had changed.",
+     "hint": "To realise: darse cuenta de.",
+     "them": {
+      "pa": "¡No me digas!",
+      "en": "No way!",
+      "gu": "¡No me digas!"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No nos dimos cuenta de que había cambiado la hora.",
+       "en": "We didn't realise the clocks had changed.",
+       "gu": "No nos dimos cuenta de que había cambiado la hora.",
+       "k": "good",
+       "note": "Darse cuenta de: to realise. Cambiar la hora: the clocks changing."
+      },
+      {
+       "pa": "No realizamos que había cambiado la hora.",
+       "en": "",
+       "k": "bad",
+       "name": "A false friend",
+       "note": "Realizar means to carry out. To realise is darse cuenta de."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say you had to sleep in the airport because there were no free hotels.",
+     "hint": "You had to and did: tuvimos. The situation: había.",
+     "them": {
+      "pa": "¿Y qué hicisteis?",
+      "en": "So what did you do?",
+      "gu": "¿Y qué hicisteis?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Tuvimos que dormir en el aeropuerto porque no había hoteles libres.",
+      "en": "We had to sleep in the airport because there were no free hotels.",
+      "gu": "Tuvimos que dormir en el aeropuerto porque no había hoteles libres."
+     },
+     "good": "Tuvimos que: we had to, and we did. No había: the background situation."
+    },
+    {
+     "key": 4,
+     "ask": "Say you slept a bit, but you snored and people were looking at you.",
+     "hint": "The snoring and looking were going on around it.",
+     "them": {
+      "pa": "¡Qué horror! ¿Y dormiste algo?",
+      "en": "How awful! Did you get any sleep?",
+      "gu": "¡Qué horror! ¿Y dormiste algo?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Algo dormí, pero roncaba y la gente me miraba.",
+      "en": "I slept a bit, but I was snoring and people were looking at me.",
+      "gu": "Algo dormí, pero roncaba y la gente me miraba."
+     },
+     "good": "Dormí: the event. Roncaba, miraba: what was going on around it, so the imperfect."
+    },
+    {
+     "key": 5,
+     "ask": "Say you swear, you were so embarrassed.",
+     "hint": "Embarrassment is something that is given to you.",
+     "them": {
+      "pa": "¡Jajaja! ¿En serio?",
+      "en": "Ha ha! Seriously?",
+      "gu": "¡Jajaja! ¿En serio?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Te lo juro. Me dio muchísima vergüenza.",
+       "en": "I swear. I was so embarrassed.",
+       "gu": "Te lo juro. Me dio muchísima vergüenza.",
+       "k": "good",
+       "note": "Me dio vergüenza: it gave me shame, the way Spanish says \"I was embarrassed\"."
+      },
+      {
+       "pa": "Te lo juro. Estaba muy embarazado.",
+       "en": "",
+       "k": "bad",
+       "name": "A false friend",
+       "note": "Embarazada means pregnant. Embarrassed is me dio vergüenza."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say yes, the next day, and Lisbon was worth it.",
+     "hint": "To be worth it: merecer la pena.",
+     "them": {
+      "pa": "¿Y al final llegasteis?",
+      "en": "And did you get there in the end?",
+      "gu": "¿Y al final llegasteis?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sí, al día siguiente. Y Lisboa mereció la pena.",
+      "en": "Yes, the next day. And Lisbon was worth it.",
+      "gu": "Sí, al día siguiente. Y Lisboa mereció la pena."
+     },
+     "good": "Merecer la pena: to be worth it. Al día siguiente: the next day."
+    },
+    {
+     "key": 7,
+     "ask": "Say: if you'd known, you'd have checked the time.",
+     "hint": "Si plus hubiera, then habría.",
+     "them": {
+      "pa": "Bueno, por lo menos tienes una buena historia.",
+      "en": "Well, at least you've got a good story.",
+      "gu": "Bueno, por lo menos tienes una buena historia."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Si lo hubiera sabido, habría mirado la hora.",
+       "en": "If I'd known, I'd have checked the time.",
+       "gu": "Si lo hubiera sabido, habría mirado la hora.",
+       "k": "good",
+       "note": "Si plus hubiera, then habría: an \"if\" about a past that did not happen."
+      },
+      {
+       "pa": "Si lo habría sabido, habría mirado la hora.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the conditional: si lo hubiera sabido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "opinion",
+   "lv": "B1.3",
+   "title": "Rents, over dinner",
+   "who": "Sergio",
+   "rel": "Marta's brother",
+   "place": "Dinner at Marta's",
+   "mission": "Give one real opinion in Spanish this week with no creo que... and the subjunctive.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say yes, it's true that they are really expensive.",
+     "hint": "Es verdad que states a fact.",
+     "them": {
+      "pa": "¿Es verdad que en Londres los alquileres están por las nubes?",
+      "en": "Is it true rents in London are sky-high?",
+      "gu": "¿Es verdad que en Londres los alquileres están por las nubes?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, es verdad que son carísimos.",
+       "en": "Yes, it's true they're really expensive.",
+       "gu": "Sí, es verdad que son carísimos.",
+       "k": "good",
+       "note": "Es verdad que states a fact, so the normal indicative: son."
+      },
+      {
+       "pa": "Sí, es verdad que sean carísimos.",
+       "en": "",
+       "k": "bad",
+       "name": "Subjunctive after a plain fact",
+       "note": "Es verdad que is certainty, so the plain indicative. Only doubt, denial and feelings take the subjunctive."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say you don't think they'll come down soon.",
+     "hint": "No creo que: doubt.",
+     "them": {
+      "pa": "¿Y crees que van a bajar?",
+      "en": "And do you think they'll come down?",
+      "gu": "¿Y crees que van a bajar?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No creo que bajen pronto.",
+       "en": "I don't think they'll come down soon.",
+       "gu": "No creo que bajen pronto.",
+       "k": "good",
+       "note": "No creo que: doubt, so the subjunctive: bajen."
+      },
+      {
+       "pa": "No creo que van a bajar pronto.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after doubt or feeling",
+       "note": "Creo que is followed by the normal form. No creo que flips it to the subjunctive: no creo que bajen."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say there aren't enough homes and demand keeps growing.",
+     "hint": "To keep doing: seguir plus -iendo.",
+     "them": {
+      "pa": "¿Por qué no?",
+      "en": "Why not?",
+      "gu": "¿Por qué no?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Porque no hay suficientes viviendas y la demanda sigue creciendo.",
+      "en": "Because there aren't enough homes and demand keeps growing.",
+      "gu": "Porque no hay suficientes viviendas y la demanda sigue creciendo."
+     },
+     "good": "Seguir plus -ando or -iendo: to keep on doing. Sigue creciendo: it keeps growing."
+    },
+    {
+     "key": 3,
+     "ask": "Say it's a shame the government doesn't build more.",
+     "hint": "A feeling about a fact: subjunctive.",
+     "them": {
+      "pa": "Aquí en Madrid pasa lo mismo. Es increíble que los jóvenes no puedan comprar.",
+      "en": "Same here in Madrid. It's unbelievable that young people can't buy.",
+      "gu": "Aquí en Madrid pasa lo mismo. Es increíble que los jóvenes no puedan comprar."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Es una pena que el gobierno no construya más.",
+       "en": "It's a shame the government doesn't build more.",
+       "gu": "Es una pena que el gobierno no construya más.",
+       "k": "good",
+       "note": "Es una pena que: a feeling about a fact, so the subjunctive: construya."
+      },
+      {
+       "pa": "Es una pena que el gobierno no construye más.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after doubt or feeling",
+       "note": "Es una pena que, es increíble que, me alegro de que: feelings take the subjunctive."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say it depends: if you had the money, yes.",
+     "hint": "An if that is not true right now: si tuviera.",
+     "them": {
+      "pa": "Totalmente. ¿Y tú comprarías una casa en Londres?",
+      "en": "Totally. And would you buy a house in London?",
+      "gu": "Totalmente. ¿Y tú comprarías una casa en Londres?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Depende. Si tuviera el dinero, sí.",
+       "en": "It depends. If I had the money, yes.",
+       "gu": "Depende. Si tuviera el dinero, sí.",
+       "k": "good",
+       "note": "Si plus tuviera: an \"if\" that is not true right now."
+      },
+      {
+       "pa": "Depende. Si tendría el dinero, sí.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the conditional: si tuviera."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say in your opinion renting isn't that bad.",
+     "hint": "Bien and mal go with estar.",
+     "them": {
+      "pa": "Ya, como todos.",
+      "en": "Yeah, like everyone.",
+      "gu": "Ya, como todos."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "En mi opinión, alquilar no está tan mal.",
+       "en": "In my opinion, renting isn't that bad.",
+       "gu": "En mi opinión, alquilar no está tan mal.",
+       "k": "good",
+       "note": "No está tan mal: it is not so bad. Bien and mal go with estar."
+      },
+      {
+       "pa": "En mi opinión, alquilar no es tan mal.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Bien and mal go with estar: está mal, está bien. (Malo, the adjective, can go with ser.)"
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say maybe, it's possible he's right.",
+     "hint": "Possibility takes the subjunctive. And being right is something you have.",
+     "them": {
+      "pa": "Eso dices ahora. Ya verás cuando tengas hijos.",
+      "en": "You say that now. Just wait till you have kids.",
+      "gu": "Eso dices ahora. Ya verás cuando tengas hijos."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Puede ser. Es posible que tengas razón.",
+       "en": "Could be. You may be right.",
+       "gu": "Puede ser. Es posible que tengas razón.",
+       "k": "good",
+       "note": "Es posible que: possibility, so the subjunctive: tengas. And being right is tener razón."
+      },
+      {
+       "pa": "Puede ser. Es posible que estés razón.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser or estar where tener belongs",
+       "note": "Being right is something you have: tener razón."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Laugh and say let's change the subject before you two argue.",
+     "hint": "Antes de que always takes the subjunctive.",
+     "them": {
+      "pa": "Claro que tengo razón. ¡Siempre la tengo!",
+      "en": "Of course I'm right. I always am!",
+      "gu": "Claro que tengo razón. ¡Siempre la tengo!"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Vale, cambiemos de tema antes de que discutamos.",
+       "en": "Okay, let's change the subject before we argue.",
+       "gu": "Vale, cambiemos de tema antes de que discutamos.",
+       "k": "good",
+       "note": "Cambiemos: let us change. Antes de que is always followed by the subjunctive: discutamos."
+      },
+      {
+       "pa": "Vale, cambiemos de tema antes de que discutimos.",
+       "en": "",
+       "k": "bad",
+       "name": "No subjunctive after para que, antes de que, hasta que",
+       "note": "Antes de que and para que are always followed by the subjunctive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "busco",
+   "lv": "B1.3",
+   "title": "Viewing a flat",
+   "who": "Alberto",
+   "rel": "an estate agent",
+   "place": "A flat viewing in Chamberí, Madrid",
+   "mission": "Describe your ideal home out loud in Spanish: busco un piso que tenga...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you are looking for a flat that has two bedrooms and lots of light.",
+     "hint": "A flat you have not found yet: subjunctive.",
+     "them": {
+      "pa": "Buenos días. ¿Qué tipo de piso busca?",
+      "en": "Good morning. What kind of flat are you looking for?",
+      "gu": "Buenos días. ¿Qué tipo de piso busca?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Busco un piso que tenga dos habitaciones y mucha luz.",
+       "en": "I'm looking for a flat with two bedrooms and lots of light.",
+       "gu": "Busco un piso que tenga dos habitaciones y mucha luz.",
+       "k": "good",
+       "note": "Busco un piso que tenga: you do not know yet whether it exists, so the subjunctive."
+      },
+      {
+       "pa": "Busco un piso que tiene dos habitaciones y mucha luz.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative for something not found yet",
+       "note": "When you describe something you are still looking for, the verb after que goes subjunctive: un piso que tenga."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say for March, at the latest.",
+     "hint": "A deadline: para.",
+     "them": {
+      "pa": "¿Y para cuándo lo necesita?",
+      "en": "And when do you need it for?",
+      "gu": "¿Y para cuándo lo necesita?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Para marzo, como muy tarde.",
+       "en": "For March, at the latest.",
+       "gu": "Para marzo, como muy tarde.",
+       "k": "good",
+       "note": "Para plus a deadline. Como muy tarde: at the latest."
+      },
+      {
+       "pa": "Por marzo, como muy tarde.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Por marzo means \"around March\". A deadline takes para: para marzo."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Ask whether there is a similar one that is lower down.",
+     "hint": "One that may not exist: subjunctive again.",
+     "them": {
+      "pa": "Este es muy luminoso, pero es un cuarto sin ascensor.",
+      "en": "This one is very bright, but it's a fourth floor with no lift.",
+      "gu": "Este es muy luminoso, pero es un cuarto sin ascensor."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Hay alguno parecido que esté más abajo?",
+       "en": "Is there a similar one that's lower down?",
+       "gu": "¿Hay alguno parecido que esté más abajo?",
+       "k": "good",
+       "note": "Alguno que esté: you do not know if there is one, so the subjunctive. Un cuarto: a fourth-floor flat."
+      },
+      {
+       "pa": "¿Hay alguno parecido que está más abajo?",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative for something not found yet",
+       "note": "Asking whether something like that exists keeps the subjunctive: alguno que esté."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Ask how much it is a month, and whether bills are included.",
+     "hint": "Bills and building charges: los gastos.",
+     "them": {
+      "pa": "Tengo uno en un primero, pero es más caro.",
+      "en": "I have one on the first floor, but it's more expensive.",
+      "gu": "Tengo uno en un primero, pero es más caro."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¿Cuánto cuesta al mes? ¿Los gastos están incluidos?",
+      "en": "How much is it a month? Are bills included?",
+      "gu": "¿Cuánto cuesta al mes? ¿Los gastos están incluidos?"
+     },
+     "good": "Al mes: per month. Los gastos: bills and building charges."
+    },
+    {
+     "key": 4,
+     "ask": "Say it's more than you wanted to spend.",
+     "hint": "More than plus a whole phrase: más de lo que.",
+     "them": {
+      "pa": "Mil seiscientos, sin gastos.",
+      "en": "Sixteen hundred, bills not included.",
+      "gu": "Mil seiscientos, sin gastos."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Es más de lo que quería gastar.",
+       "en": "It's more than I wanted to spend.",
+       "gu": "Es más de lo que quería gastar.",
+       "k": "good",
+       "note": "Más de lo que: more than what. Before a whole phrase, Spanish uses más de lo que."
+      },
+      {
+       "pa": "Es más que quería gastar.",
+       "en": "",
+       "k": "bad",
+       "name": "Más que with a number",
+       "note": "Before a whole phrase, \"more than\" is más de lo que: más de lo que quería."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say the area is great, but the flat isn't as big as the other one.",
+     "hint": "As... as: tan... como. Size is what it is.",
+     "them": {
+      "pa": "Lo entiendo. Pero la zona está muy bien.",
+      "en": "I understand. But the area is very good.",
+      "gu": "Lo entiendo. Pero la zona está muy bien."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "La zona es genial, pero el piso no es tan grande como el otro.",
+       "en": "The area is great, but the flat isn't as big as the other one.",
+       "gu": "La zona es genial, pero el piso no es tan grande como el otro.",
+       "k": "good",
+       "note": "Tan... como: as... as. Ser for size, because size is part of what the flat is."
+      },
+      {
+       "pa": "La zona es genial, pero el piso no está tan grande como el otro.",
+       "en": "",
+       "k": "bad",
+       "name": "Estar where ser belongs",
+       "note": "How big a flat is belongs to the flat, so ser: no es tan grande."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say yes, you'll get back to him as soon as you've talked it over with your girlfriend.",
+     "hint": "En cuanto works like cuando.",
+     "them": {
+      "pa": "¿Quiere pensarlo?",
+      "en": "Would you like to think about it?",
+      "gu": "¿Quiere pensarlo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí. Le diré algo en cuanto lo hable con mi novia.",
+       "en": "Yes. I'll let you know as soon as I've talked it over with my girlfriend.",
+       "gu": "Sí. Le diré algo en cuanto lo hable con mi novia.",
+       "k": "good",
+       "note": "En cuanto: as soon as. Like cuando, about the future it takes the subjunctive: hable."
+      },
+      {
+       "pa": "Sí. Le diré algo en cuanto lo hablaré con mi novia.",
+       "en": "",
+       "k": "bad",
+       "name": "Future after cuando",
+       "note": "En cuanto, cuando, hasta que: about the future, the subjunctive. En cuanto lo hable."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Say don't worry, you'll call him before Friday.",
+     "hint": "To usted: no se preocupe.",
+     "them": {
+      "pa": "Perfecto. Pero no tarde mucho, que vuelan.",
+      "en": "Perfect. But don't take long, they go fast.",
+      "gu": "Perfecto. Pero no tarde mucho, que vuelan."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "No se preocupe, le llamo antes del viernes.",
+      "en": "Don't worry, I'll call you before Friday.",
+      "gu": "No se preocupe, le llamo antes del viernes."
+     },
+     "good": "Le llamo: in Spain, le with llamar is common and correct. The present works for a promise."
+    }
+   ]
+  },
+  {
+   "id": "consejo",
+   "lv": "B2.1",
+   "title": "Should she quit?",
+   "who": "Marta",
+   "rel": "your friend",
+   "place": "A terrace, after work",
+   "mission": "Give someone advice in Spanish this week: te recomiendo que... or yo que tú...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Ask her how come, what happened.",
+     "hint": "¿Y eso? asks \"how come?\"",
+     "them": {
+      "pa": "Necesito tu consejo. Estoy pensando en dejar mi trabajo.",
+      "en": "I need your advice. I'm thinking about leaving my job.",
+      "gu": "Necesito tu consejo. Estoy pensando en dejar mi trabajo."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "¿Y eso? ¿Qué ha pasado?",
+      "en": "How come? What's happened?",
+      "gu": "¿Y eso? ¿Qué ha pasado?"
+     },
+     "good": "¿Y eso? How come? Ha pasado: something recent that still matters now."
+    },
+    {
+     "key": 1,
+     "ask": "Say you're really sorry, you completely understand her.",
+     "hint": "Lo siento.",
+     "them": {
+      "pa": "Mi jefe no me valora y estoy harta.",
+      "en": "My boss doesn't value me and I'm fed up.",
+      "gu": "Mi jefe no me valora y estoy harta."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Lo siento mucho. Te entiendo perfectamente.",
+      "en": "I'm really sorry. I completely understand.",
+      "gu": "Lo siento mucho. Te entiendo perfectamente."
+     },
+     "good": "Estar harta: to be fed up. Te entiendo: I understand you, a warm thing to say."
+    },
+    {
+     "key": 2,
+     "ask": "Say: if I were you, I'd look for something else before leaving.",
+     "hint": "Yo que tú is the everyday \"if I were you\".",
+     "them": {
+      "pa": "¿Tú qué harías en mi lugar?",
+      "en": "What would you do in my shoes?",
+      "gu": "¿Tú qué harías en mi lugar?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Yo que tú buscaría otra cosa antes de dejarlo.",
+       "en": "If I were you, I'd look for something else before leaving.",
+       "gu": "Yo que tú buscaría otra cosa antes de dejarlo.",
+       "k": "good",
+       "note": "Yo que tú: if I were you, the everyday Spain version. Buscaría: I would look."
+      },
+      {
+       "pa": "Si yo sería tú, buscaría otra cosa.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "Never the conditional after si: si yo fuera tú, or just yo que tú."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Tell her you recommend she updates her CV this weekend.",
+     "hint": "Advice pushes someone: subjunctive.",
+     "them": {
+      "pa": "Ya, pero no tengo tiempo para buscar.",
+      "en": "Yeah, but I don't have time to look.",
+      "gu": "Ya, pero no tengo tiempo para buscar."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Te recomiendo que actualices el currículum este fin de semana.",
+       "en": "I'd recommend you update your CV this weekend.",
+       "gu": "Te recomiendo que actualices el currículum este fin de semana.",
+       "k": "good",
+       "note": "Recomendar que: advice pushes someone, so the subjunctive: actualices."
+      },
+      {
+       "pa": "Te recomiendo que actualizas el currículum.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Recomendar que, aconsejar que, sugerir que: all push someone, so the subjunctive."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say don't worry, she'll find something: she's really good.",
+     "hint": "Good at what she does: a quality.",
+     "them": {
+      "pa": "¿Y si no encuentro nada?",
+      "en": "And what if I don't find anything?",
+      "gu": "¿Y si no encuentro nada?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No te preocupes, encontrarás algo. Eres muy buena.",
+       "en": "Don't worry, you'll find something. You're really good.",
+       "gu": "No te preocupes, encontrarás algo. Eres muy buena.",
+       "k": "good",
+       "note": "Eres muy buena: good at what you do, a quality, so ser."
+      },
+      {
+       "pa": "No te preocupes. Estás muy buena.",
+       "en": "",
+       "k": "bad",
+       "name": "Estar where ser belongs",
+       "note": "Estás muy buena comments on someone's looks, and not politely. Good at your job is eres muy buena."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say yes, it's important that she talks to him before deciding.",
+     "hint": "Es importante que: a judgement, so the subjunctive.",
+     "them": {
+      "pa": "Gracias. ¿Hablo con mi jefe primero?",
+      "en": "Thanks. Do I talk to my boss first?",
+      "gu": "Gracias. ¿Hablo con mi jefe primero?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Sí, es importante que hables con él antes de decidir.",
+       "en": "Yes, it's important you talk to him before you decide.",
+       "gu": "Sí, es importante que hables con él antes de decidir.",
+       "k": "good",
+       "note": "Es importante que: a judgement, so the subjunctive: hables. Antes de plus the plain verb when it is the same person."
+      },
+      {
+       "pa": "Sí, es importante que hablas con él.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Es importante que, es mejor que, es necesario que: all take the subjunctive."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say: let me know how it goes.",
+     "hint": "Ya me contarás.",
+     "them": {
+      "pa": "Tienes razón. Mañana le pido una reunión.",
+      "en": "You're right. Tomorrow I'll ask him for a meeting.",
+      "gu": "Tienes razón. Mañana le pido una reunión."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Ya me contarás qué tal.",
+      "en": "Let me know how it goes.",
+      "gu": "Ya me contarás qué tal."
+     },
+     "good": "Ya me contarás: you will tell me. The friendly Spain way to say \"keep me posted\"."
+    },
+    {
+     "key": 7,
+     "ask": "Say don't mention it, that's what friends are for.",
+     "hint": "What something is for: para.",
+     "them": {
+      "pa": "Gracias por escucharme. Eres un sol.",
+      "en": "Thanks for listening. You're a star.",
+      "gu": "Gracias por escucharme. Eres un sol."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No hay de qué. Para eso están los amigos.",
+       "en": "Don't mention it. That's what friends are for.",
+       "gu": "No hay de qué. Para eso están los amigos.",
+       "k": "good",
+       "note": "Para eso están los amigos: that is what friends are for. Para for purpose."
+      },
+      {
+       "pa": "No hay de qué. Por eso están los amigos.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Por eso means \"that's why\". What something is for is para eso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boda",
+   "lv": "B2.1",
+   "title": "A toast at the wedding",
+   "who": "Ana",
+   "rel": "the bride, a friend",
+   "place": "A wedding near Valencia",
+   "mission": "Next birthday or celebration, write the message in Spanish: que..., espero que..., ojalá...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you wouldn't have missed it for anything.",
+     "hint": "Perderse algo: to miss something.",
+     "them": {
+      "pa": "¡Has venido! Qué ilusión que estés aquí.",
+      "en": "You came! I'm so happy you're here.",
+      "gu": "¡Has venido! Qué ilusión que estés aquí."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No me lo habría perdido por nada del mundo.",
+       "en": "I wouldn't have missed it for the world.",
+       "gu": "No me lo habría perdido por nada del mundo.",
+       "k": "good",
+       "note": "Perderse algo: to miss out on something. Por nada del mundo: not for anything in the world."
+      },
+      {
+       "pa": "No me lo habría perdido para nada del mundo.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "Por nada del mundo is fixed: in exchange for nothing in the world, so por."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say it's all beautiful, and she looks stunning.",
+     "hint": "How she looks today: estar.",
+     "them": {
+      "pa": "¿Qué te parece todo?",
+      "en": "What do you think of it all?",
+      "gu": "¿Qué te parece todo?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Es todo precioso, y tú estás guapísima.",
+      "en": "It's all beautiful, and you look stunning.",
+      "gu": "Es todo precioso, y tú estás guapísima."
+     },
+     "good": "Estás guapísima: you look stunning today. Eres guapa would mean you are pretty, always. Both are compliments."
+    },
+    {
+     "key": 2,
+     "ask": "Say not yet, but you'd love to meet him.",
+     "hint": "Meeting a person: conocer.",
+     "them": {
+      "pa": "Ay, gracias. ¿Has conocido ya a Pablo?",
+      "en": "Oh, thanks. Have you met Pablo yet?",
+      "gu": "Ay, gracias. ¿Has conocido ya a Pablo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Todavía no, pero me encantaría conocerlo.",
+       "en": "Not yet, but I'd love to meet him.",
+       "gu": "Todavía no, pero me encantaría conocerlo.",
+       "k": "good",
+       "note": "Me encantaría: I would love to. Conocerlo: to meet him, lo on the end."
+      },
+      {
+       "pa": "Todavía no, pero me encantaría saberlo.",
+       "en": "",
+       "k": "bad",
+       "name": "Saber where conocer belongs",
+       "note": "Saberlo means \"to know it\", a fact. Meeting a person is conocer."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Congratulate him and say you hope they are very happy.",
+     "hint": "Esperar que: hoping, so the subjunctive.",
+     "dir": "Pablo comes over.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¡Enhorabuena! Espero que seáis muy felices.",
+       "en": "Congratulations! I hope you're very happy.",
+       "gu": "¡Enhorabuena! Espero que seáis muy felices.",
+       "k": "good",
+       "note": "Esperar que: hoping, so the subjunctive: seáis. Seáis is \"you two\", vosotros."
+      },
+      {
+       "pa": "¡Enhorabuena! Espero que sois muy felices.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Espero que always flips the verb to the subjunctive: espero que seáis."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say: only good things, you hope.",
+     "hint": "Espero que, short.",
+     "them": {
+      "pa": "Muchas gracias. Ana me ha hablado mucho de ti.",
+      "en": "Thanks so much. Ana's told me a lot about you.",
+      "gu": "Muchas gracias. Ana me ha hablado mucho de ti."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Solo cosas buenas, espero.",
+      "en": "Only good things, I hope.",
+      "gu": "Solo cosas buenas, espero."
+     },
+     "good": "Hablar de: to talk about. Espero at the end is a light, jokey \"I hope\"."
+    },
+    {
+     "key": 5,
+     "ask": "Raise your glass: may you always be as happy as today.",
+     "hint": "A wish: que plus subjunctive. As... as: tan... como.",
+     "dir": "They ask you to say a few words.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Que seáis siempre tan felices como hoy.",
+       "en": "May you always be as happy as you are today.",
+       "gu": "Que seáis siempre tan felices como hoy.",
+       "k": "good",
+       "note": "Que plus subjunctive: a wish for someone. Tan... como: as... as."
+      },
+      {
+       "pa": "Que sois siempre tan felices como hoy.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "A wish starting with que takes the subjunctive: que seáis."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Add: I really hope you travel a lot together and never get bored.",
+     "hint": "Ojalá: always the subjunctive.",
+     "dir": "Still on your feet.",
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Ojalá viajéis mucho juntos y nunca os aburráis.",
+       "en": "I hope you travel loads together and never get bored.",
+       "gu": "Ojalá viajéis mucho juntos y nunca os aburráis.",
+       "k": "good",
+       "note": "Ojalá: if only, I really hope. Always followed by the subjunctive."
+      },
+      {
+       "pa": "Ojalá viajáis mucho juntos.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Ojalá is always followed by the subjunctive: ojalá viajéis."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Finish the toast the Spanish way.",
+     "hint": "Long live the couple.",
+     "dir": "Everyone raises their glass.",
+     "type": "say",
+     "answer": {
+      "pa": "¡Vivan los novios!",
+      "en": "To the bride and groom!",
+      "gu": "¡Vivan los novios!"
+     },
+     "good": "¡Vivan los novios! Long live the couple. The whole room shouts it back."
+    }
+   ]
+  },
+  {
+   "id": "loteria",
+   "lv": "B2.2",
+   "title": "If you won El Gordo",
+   "who": "Dani",
+   "rel": "a friend from Spanish class",
+   "place": "A bar, just before Christmas",
+   "mission": "Tell someone, in Spanish, what you would do with El Gordo: si me tocara..., haría...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say yes, you've bought a share with your colleagues.",
+     "hint": "A share of a ticket: una participación.",
+     "them": {
+      "pa": "¿Has comprado lotería de Navidad?",
+      "en": "Have you bought a Christmas lottery ticket?",
+      "gu": "¿Has comprado lotería de Navidad?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sí, he comprado una participación con mis compañeros.",
+      "en": "Yes, I've bought a share with my colleagues.",
+      "gu": "Sí, he comprado una participación con mis compañeros."
+     },
+     "good": "Participación: a share of a ticket, very Spanish at Christmas. He comprado: this year is still open."
+    },
+    {
+     "key": 1,
+     "ask": "Say: if I won, the first thing I'd do is travel.",
+     "hint": "Tocar: to win, in the lottery. Si plus tocara.",
+     "them": {
+      "pa": "¿Y qué harías si te tocara el Gordo?",
+      "en": "And what would you do if you won El Gordo?",
+      "gu": "¿Y qué harías si te tocara el Gordo?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Si me tocara, lo primero que haría sería viajar.",
+       "en": "If I won, the first thing I'd do is travel.",
+       "gu": "Si me tocara, lo primero que haría sería viajar.",
+       "k": "good",
+       "note": "Si me tocara: if it fell to me. Tocar works like gustar for prizes: me ha tocado."
+      },
+      {
+       "pa": "Si me tocaría, lo primero que haría sería viajar.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the conditional: si me tocara."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say you'd go to Argentina and Mexico to practise your Spanish.",
+     "hint": "Purpose: para.",
+     "them": {
+      "pa": "¿A dónde irías?",
+      "en": "Where would you go?",
+      "gu": "¿A dónde irías?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Iría a Argentina y a México para practicar el español.",
+       "en": "I'd go to Argentina and Mexico to practise my Spanish.",
+       "gu": "Iría a Argentina y a México para practicar el español.",
+       "k": "good",
+       "note": "Para practicar: the purpose. Iría: I would go."
+      },
+      {
+       "pa": "Iría a Argentina y a México por practicar el español.",
+       "en": "",
+       "k": "bad",
+       "name": "Por and para swapped",
+       "note": "\"In order to\" is para: para practicar."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say no, you'd get bored if you didn't work.",
+     "hint": "Si no trabajara.",
+     "them": {
+      "pa": "¿Dejarías de trabajar?",
+      "en": "Would you stop working?",
+      "gu": "¿Dejarías de trabajar?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No, me aburriría si no trabajara.",
+       "en": "No, I'd get bored if I didn't work.",
+       "gu": "No, me aburriría si no trabajara.",
+       "k": "good",
+       "note": "Aburrirse: to get bored. The si half can come second: me aburriría si no trabajara."
+      },
+      {
+       "pa": "No, me aburriría si no trabajaría.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the conditional, even when the si half comes second: si no trabajara."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say you would too, but you'd rent it out in summer.",
+     "hint": "With a normal verb, the pronoun goes in front.",
+     "them": {
+      "pa": "Yo me compraría una casa en la playa.",
+      "en": "I'd buy myself a house on the beach.",
+      "gu": "Yo me compraría una casa en la playa."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Yo también, pero la alquilaría en verano.",
+       "en": "Me too, but I'd rent it out in summer.",
+       "gu": "Yo también, pero la alquilaría en verano.",
+       "k": "good",
+       "note": "La alquilaría: I would rent it out. La for the house, in front of the verb."
+      },
+      {
+       "pa": "Yo también, pero alquilaría la en verano.",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "With a normal conjugated verb, the pronoun goes in front: la alquilaría."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say it's your job, you can't help it.",
+     "hint": "Evitar: to avoid, to help it.",
+     "them": {
+      "pa": "¡Siempre pensando en inversiones!",
+      "en": "Always thinking about investments!",
+      "gu": "¡Siempre pensando en inversiones!"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Es mi trabajo, no lo puedo evitar.",
+      "en": "It's my job, I can't help it.",
+      "gu": "Es mi trabajo, no lo puedo evitar."
+     },
+     "good": "No lo puedo evitar: I can't help it."
+    },
+    {
+     "key": 6,
+     "ask": "Say of course, you'd give half to your father.",
+     "hint": "Spanish names the person twice: le... a mi padre.",
+     "them": {
+      "pa": "¿Y le darías algo a tu familia?",
+      "en": "And would you give some to your family?",
+      "gu": "¿Y le darías algo a tu familia?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Claro, le daría la mitad a mi padre.",
+      "en": "Of course, I'd give half to my dad.",
+      "gu": "Claro, le daría la mitad a mi padre."
+     },
+     "good": "Le and a mi padre in the same sentence: Spanish names the person twice. La mitad: half."
+    },
+    {
+     "key": 7,
+     "ask": "Joke: you'd give it to him, but with interest.",
+     "hint": "Two pronouns: person first.",
+     "them": {
+      "pa": "¿Y si yo te pidiera dinero? Ja, ja.",
+      "en": "And what if I asked you for money? Ha ha.",
+      "gu": "¿Y si yo te pidiera dinero? Ja, ja."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Te lo daría, pero con intereses.",
+       "en": "I'd give it to you, but with interest.",
+       "gu": "Te lo daría, pero con intereses.",
+       "k": "good",
+       "note": "Te lo: to you, it. The person always comes first."
+      },
+      {
+       "pa": "Lo te daría, pero con intereses.",
+       "en": "",
+       "k": "bad",
+       "name": "Pronoun in the wrong place",
+       "note": "Two pronouns: the person first, the thing second: te lo daría, se lo daría."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recado",
+   "lv": "B2.2",
+   "title": "Passing on a message",
+   "who": "Javi",
+   "rel": "Marta's flatmate",
+   "place": "On the phone",
+   "mission": "Pass on one message in Spanish this week: me dijo que..., me pidió que...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say yes, you spoke to her this morning.",
+     "hint": "This morning is still today.",
+     "them": {
+      "pa": "Oye, ¿has hablado con Marta? No me contesta.",
+      "en": "Hey, have you spoken to Marta? She's not answering.",
+      "gu": "Oye, ¿has hablado con Marta? No me contesta."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Sí, he hablado con ella esta mañana.",
+      "en": "Yes, I spoke to her this morning.",
+      "gu": "Sí, he hablado con ella esta mañana."
+     },
+     "good": "Esta mañana is still today, so Spain usually uses he hablado."
+    },
+    {
+     "key": 1,
+     "ask": "Say she told you she'd be late.",
+     "hint": "She said she would: the conditional.",
+     "them": {
+      "pa": "¿Y qué te dijo?",
+      "en": "And what did she say?",
+      "gu": "¿Y qué te dijo?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Me dijo que llegaría tarde.",
+      "en": "She told me she'd be late.",
+      "gu": "Me dijo que llegaría tarde."
+     },
+     "good": "Dijo que plus the conditional: she said she would. Llegará becomes llegaría."
+    },
+    {
+     "key": 2,
+     "ask": "Say she said she'd had a problem with the car.",
+     "hint": "Had had: había tenido.",
+     "them": {
+      "pa": "¿Por qué?",
+      "en": "Why?",
+      "gu": "¿Por qué?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Dijo que había tenido un problema con el coche.",
+      "en": "She said she'd had a problem with the car.",
+      "gu": "Dijo que había tenido un problema con el coche."
+     },
+     "good": "Reporting pushes the verb one step back: tuve becomes había tenido."
+    },
+    {
+     "key": 3,
+     "ask": "Say no, she asked you to wait for her at home.",
+     "hint": "Pidió que plus the past subjunctive.",
+     "them": {
+      "pa": "¿Y quiere que vaya a buscarla?",
+      "en": "Does she want me to go and get her?",
+      "gu": "¿Y quiere que vaya a buscarla?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "No, me pidió que la esperaras en casa.",
+       "en": "No, she asked for you to wait for her at home.",
+       "gu": "No, me pidió que la esperaras en casa.",
+       "k": "good",
+       "note": "Pedir que in the past takes the past subjunctive: que la esperaras."
+      },
+      {
+       "pa": "No, me pidió que la esperabas en casa.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Asking someone to do something takes the subjunctive, and after pidió, the past one: que la esperaras."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say she said you should start without her.",
+     "hint": "Dijo que plus a subjunctive turns it into an instruction.",
+     "them": {
+      "pa": "Vale. ¿Y te dijo algo de la cena?",
+      "en": "Okay. Did she say anything about dinner?",
+      "gu": "Vale. ¿Y te dijo algo de la cena?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Dijo que empezarais sin ella.",
+      "en": "She said you should start without her.",
+      "gu": "Dijo que empezarais sin ella."
+     },
+     "good": "Dijo que plus the subjunctive reports an instruction: empezarais, \"you lot should start\"."
+    },
+    {
+     "key": 5,
+     "ask": "Say she asked whether you'd bought the bread.",
+     "hint": "Asking a question: preguntar si.",
+     "them": {
+      "pa": "Uf, siempre igual. ¿Algo más?",
+      "en": "Ugh, typical. Anything else?",
+      "gu": "Uf, siempre igual. ¿Algo más?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Me preguntó si habías comprado el pan.",
+       "en": "She asked if you'd bought the bread.",
+       "gu": "Me preguntó si habías comprado el pan.",
+       "k": "good",
+       "note": "Preguntar si: to ask whether. Here preguntar is right, because it is a question."
+      },
+      {
+       "pa": "Me pidió si habías comprado el pan.",
+       "en": "",
+       "k": "bad",
+       "name": "Preguntar and pedir swapped",
+       "note": "Pedir is asking for something. Asking whether is preguntar si."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say then go now, before the shop closes.",
+     "hint": "Antes de que: always the subjunctive.",
+     "them": {
+      "pa": "Ay, no. Se me ha olvidado.",
+      "en": "Oh no. I forgot.",
+      "gu": "Ay, no. Se me ha olvidado."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Pues ve ahora, antes de que cierre la tienda.",
+       "en": "Then go now, before the shop shuts.",
+       "gu": "Pues ve ahora, antes de que cierre la tienda.",
+       "k": "good",
+       "note": "Antes de que always takes the subjunctive: cierre. Ve: go, to tú. Se me ha olvidado: it slipped my mind."
+      },
+      {
+       "pa": "Pues ve ahora, antes de que cierra la tienda.",
+       "en": "",
+       "k": "bad",
+       "name": "No subjunctive after para que, antes de que, hasta que",
+       "note": "Antes de que is always followed by the subjunctive: antes de que cierre."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Say no worries, you'll tell her he's on it.",
+     "hint": "To be on it: estar en ello.",
+     "them": {
+      "pa": "Vale, voy. Gracias por avisarme.",
+      "en": "Okay, going. Thanks for the heads-up.",
+      "gu": "Vale, voy. Gracias por avisarme."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "De nada. Le digo que estás en ello.",
+      "en": "No worries. I'll tell her you're on it.",
+      "gu": "De nada. Le digo que estás en ello."
+     },
+     "good": "Estar en ello: to be on it. Le digo: I will tell her, the present for a quick promise."
+    }
+   ]
+  },
+  {
+   "id": "debate",
+   "lv": "B2.3",
+   "title": "A polite disagreement",
+   "who": "Elena",
+   "rel": "a colleague",
+   "place": "After a team meeting",
+   "mission": "Disagree politely in Spanish once this week: lo veo de otra manera... aunque...",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say, politely, that you see it differently.",
+     "hint": "Softer than \"I disagree\".",
+     "them": {
+      "pa": "Yo creo que trabajar desde casa es menos productivo.",
+      "en": "I think working from home is less productive.",
+      "gu": "Yo creo que trabajar desde casa es menos productivo."
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Yo lo veo de otra manera.",
+      "en": "I see it differently.",
+      "gu": "Yo lo veo de otra manera."
+     },
+     "good": "Lo veo de otra manera: I see it another way. Softer than no estoy de acuerdo."
+    },
+    {
+     "key": 1,
+     "ask": "Say because people concentrate better without interruptions.",
+     "hint": "La gente is singular.",
+     "them": {
+      "pa": "¿Ah, sí? ¿Por qué?",
+      "en": "Oh yeah? Why?",
+      "gu": "¿Ah, sí? ¿Por qué?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Porque la gente se concentra mejor sin interrupciones.",
+       "en": "Because people concentrate better without interruptions.",
+       "gu": "Porque la gente se concentra mejor sin interrupciones.",
+       "k": "good",
+       "note": "La gente is singular in Spanish: la gente se concentra."
+      },
+      {
+       "pa": "Porque la gente se concentran mejor sin interrupciones.",
+       "en": "",
+       "k": "bad",
+       "name": "La gente as a plural",
+       "note": "La gente is one word for a crowd, and it takes a singular verb: la gente se concentra."
+      }
+     ]
+    },
+    {
+     "key": 2,
+     "ask": "Say that's true, on that you agree with her.",
+     "hint": "Agreeing is estar de acuerdo.",
+     "them": {
+      "pa": "Ya, pero se pierde el contacto con el equipo.",
+      "en": "Sure, but you lose contact with the team.",
+      "gu": "Ya, pero se pierde el contacto con el equipo."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Eso es verdad. En eso estoy de acuerdo contigo.",
+       "en": "That's true. I agree with you on that.",
+       "gu": "Eso es verdad. En eso estoy de acuerdo contigo.",
+       "k": "good",
+       "note": "Estar de acuerdo con: to agree with. Contigo: with you, one word."
+      },
+      {
+       "pa": "Eso es verdad. En eso soy de acuerdo contigo.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Agreeing is estar de acuerdo, never ser."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say you suggest going to the office two days a week.",
+     "hint": "A proposal pushes others: subjunctive.",
+     "them": {
+      "pa": "Entonces, ¿qué propones?",
+      "en": "So what do you suggest?",
+      "gu": "Entonces, ¿qué propones?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Propongo que vayamos a la oficina dos días a la semana.",
+       "en": "I suggest we go into the office two days a week.",
+       "gu": "Propongo que vayamos a la oficina dos días a la semana.",
+       "k": "good",
+       "note": "Proponer que: a suggestion pushes others, so the subjunctive: vayamos."
+      },
+      {
+       "pa": "Propongo que vamos a la oficina dos días a la semana.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Proponer que, sugerir que: you are pushing others, so the subjunctive: vayamos."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say even if they don't like it, it's the best option.",
+     "hint": "Aunque plus subjunctive: even if.",
+     "them": {
+      "pa": "Mmm. Algunos no van a querer.",
+      "en": "Hmm. Some people won't want to.",
+      "gu": "Mmm. Algunos no van a querer."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Aunque no les guste, es la mejor opción.",
+       "en": "Even if they don't like it, it's the best option.",
+       "gu": "Aunque no les guste, es la mejor opción.",
+       "k": "good",
+       "note": "Aunque plus the subjunctive: \"even if\", whether or not it turns out true. Les guste: gustar, with them."
+      },
+      {
+       "pa": "Aunque no gusten, es la mejor opción.",
+       "en": "",
+       "k": "bad",
+       "name": "Gustar the English way",
+       "note": "Gustar needs the people it pleases: no les guste. Without les, they are the ones who are not liked."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say perfect, you'll prepare some numbers so they can see the data.",
+     "hint": "Para que: always the subjunctive.",
+     "them": {
+      "pa": "Puede ser. Lo hablamos con dirección.",
+      "en": "Maybe. We'll take it to management.",
+      "gu": "Puede ser. Lo hablamos con dirección."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Perfecto. Preparo unos números para que vean los datos.",
+       "en": "Perfect. I'll put some numbers together so they can see the data.",
+       "gu": "Perfecto. Preparo unos números para que vean los datos.",
+       "k": "good",
+       "note": "Para que is always followed by the subjunctive: para que vean."
+      },
+      {
+       "pa": "Perfecto. Preparo unos números para que ven los datos.",
+       "en": "",
+       "k": "bad",
+       "name": "No subjunctive after para que, antes de que, hasta que",
+       "note": "Para que and antes de que always take the subjunctive: para que vean."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Say not at all, it's good to debate things.",
+     "hint": "Bien goes with estar.",
+     "them": {
+      "pa": "Me parece bien. Oye, perdona si he sido un poco borde.",
+      "en": "Sounds good. Hey, sorry if I was a bit blunt.",
+      "gu": "Me parece bien. Oye, perdona si he sido un poco borde."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Para nada. Está bien debatir las cosas.",
+       "en": "Not at all. It's good to discuss things.",
+       "gu": "Para nada. Está bien debatir las cosas.",
+       "k": "good",
+       "note": "Para nada: not at all. Está bien plus a verb: it is good to."
+      },
+      {
+       "pa": "Para nada. Es bien debatir las cosas.",
+       "en": "",
+       "k": "bad",
+       "name": "Ser where estar belongs",
+       "note": "Bien goes with estar: está bien."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Say go on, but this time it's your treat.",
+     "hint": "Invitar: to pay for someone.",
+     "them": {
+      "pa": "¿Un café?",
+      "en": "Coffee?",
+      "gu": "¿Un café?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Venga, pero esta vez invito yo.",
+      "en": "Go on, but this time it's on me.",
+      "gu": "Venga, pero esta vez invito yo."
+     },
+     "good": "Invito yo: it is on me. Invitar is how Spaniards treat each other."
+    }
+   ]
+  },
+  {
+   "id": "entrevista",
+   "lv": "B2.3",
+   "title": "The job interview",
+   "who": "Nuria",
+   "rel": "head of innovation at a Madrid firm",
+   "place": "A job interview, on video",
+   "mission": "Answer \"cuéntame un poco sobre ti\" out loud in Spanish, in under a minute.",
+   "steps": [
+    {
+     "key": 0,
+     "ask": "Say you have worked in property for years, and lately you have focused on technology.",
+     "hint": "Llevar plus time plus -ando.",
+     "them": {
+      "pa": "Bueno, cuéntame un poco sobre ti.",
+      "en": "So, tell me a bit about yourself.",
+      "gu": "Bueno, cuéntame un poco sobre ti."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Llevo años trabajando en el sector inmobiliario, y últimamente me he centrado en la tecnología.",
+       "en": "I've been working in property for years, and lately I've focused on technology.",
+       "gu": "Llevo años trabajando en el sector inmobiliario, y últimamente me he centrado en la tecnología.",
+       "k": "good",
+       "note": "Llevo años trabajando: I have been working for years, still true. Centrarse en: to focus on."
+      },
+      {
+       "pa": "He trabajado en el sector inmobiliario por años.",
+       "en": "",
+       "k": "bad",
+       "name": "For, the English way",
+       "note": "For something still going on, Spanish says llevo años trabajando, in the present."
+      }
+     ]
+    },
+    {
+     "key": 1,
+     "ask": "Say because it would let you combine the two things.",
+     "hint": "It would allow me: me permitiría.",
+     "them": {
+      "pa": "¿Y por qué te interesa este puesto?",
+      "en": "And why does this role interest you?",
+      "gu": "¿Y por qué te interesa este puesto?"
+     },
+     "type": "say",
+     "answer": {
+      "pa": "Porque me permitiría combinar las dos cosas.",
+      "en": "Because it would let me combine the two.",
+      "gu": "Porque me permitiría combinar las dos cosas."
+     },
+     "good": "Me permitiría: it would let me. Interesar works like gustar: me interesa el puesto."
+    },
+    {
+     "key": 2,
+     "ask": "Say the project you are proudest of is one in which you cut costs by twenty percent.",
+     "hint": "Orgulloso de: the de moves in front of que.",
+     "them": {
+      "pa": "Háblame de un proyecto del que estés orgulloso.",
+      "en": "Tell me about a project you're proud of.",
+      "gu": "Háblame de un proyecto del que estés orgulloso."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "El proyecto del que estoy más orgulloso es uno en el que redujimos los costes un veinte por ciento.",
+       "en": "The project I'm proudest of is one where we cut costs by twenty percent.",
+       "gu": "El proyecto del que estoy más orgulloso es uno en el que redujimos los costes un veinte por ciento.",
+       "k": "good",
+       "note": "Del que, en el que: the little word goes in front of que. Reducir un veinte por ciento: to cut by twenty percent."
+      },
+      {
+       "pa": "El proyecto que estoy más orgulloso de...",
+       "en": "",
+       "k": "bad",
+       "name": "The English little word",
+       "note": "Spanish never ends on a little word. Estar orgulloso de becomes del que estoy orgulloso."
+      }
+     ]
+    },
+    {
+     "key": 3,
+     "ask": "Say convincing the team, even though at first nobody believed in it.",
+     "hint": "A team is people: the personal a.",
+     "them": {
+      "pa": "¿Y cuál fue el mayor reto?",
+      "en": "And what was the biggest challenge?",
+      "gu": "¿Y cuál fue el mayor reto?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Convencer al equipo, a pesar de que al principio nadie creía en ello.",
+       "en": "Convincing the team, even though at first nobody believed in it.",
+       "gu": "Convencer al equipo, a pesar de que al principio nadie creía en ello.",
+       "k": "good",
+       "note": "Al equipo: a team is people, so the personal a. A pesar de que plus a fact: the normal form. Creer en: to believe in."
+      },
+      {
+       "pa": "Convencer el equipo, a pesar de que...",
+       "en": "",
+       "k": "bad",
+       "name": "The missing personal a",
+       "note": "A team is people, so it takes the personal a: convencer al equipo."
+      }
+     ]
+    },
+    {
+     "key": 4,
+     "ask": "Say first you would listen, and you wouldn't change anything until you understood how things work.",
+     "hint": "Hasta que in a hypothetical: past subjunctive.",
+     "them": {
+      "pa": "¿Qué harías en tus primeros tres meses aquí?",
+      "en": "What would you do in your first three months here?",
+      "gu": "¿Qué harías en tus primeros tres meses aquí?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Primero escucharía. No cambiaría nada hasta que entendiera cómo funcionan las cosas.",
+       "en": "First I'd listen. I wouldn't change anything until I understood how things work.",
+       "gu": "Primero escucharía. No cambiaría nada hasta que entendiera cómo funcionan las cosas.",
+       "k": "good",
+       "note": "Hasta que, about something not yet true, takes the subjunctive. In a would-sentence, the past one: hasta que entendiera."
+      },
+      {
+       "pa": "No cambiaría nada hasta que entendería cómo funcionan.",
+       "en": "",
+       "k": "bad",
+       "name": "No subjunctive after para que, antes de que, hasta que",
+       "note": "Hasta que, about something that has not happened yet, takes the subjunctive: hasta que entendiera."
+      }
+     ]
+    },
+    {
+     "key": 5,
+     "ask": "Say if you had been here, you would have involved the managing agents from the start.",
+     "hint": "Si hubiera, then habría.",
+     "them": {
+      "pa": "Si hubieras estado aquí el año pasado, ¿qué habrías hecho distinto?",
+      "en": "If you'd been here last year, what would you have done differently?",
+      "gu": "Si hubieras estado aquí el año pasado, ¿qué habrías hecho distinto?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Si hubiera estado aquí, habría involucrado a los gestores desde el principio.",
+       "en": "If I'd been here, I'd have involved the managing agents from the start.",
+       "gu": "Si hubiera estado aquí, habría involucrado a los gestores desde el principio.",
+       "k": "good",
+       "note": "Si hubiera, then habría: a past that did not happen. A los gestores: people, so the personal a."
+      },
+      {
+       "pa": "Si habría estado aquí, habría involucrado a los gestores.",
+       "en": "",
+       "k": "bad",
+       "name": "Future or conditional after si",
+       "note": "After si, never the conditional: si hubiera estado."
+      }
+     ]
+    },
+    {
+     "key": 6,
+     "ask": "Ask what they would expect you to have achieved in a year.",
+     "hint": "Esperar que in the conditional: past subjunctive.",
+     "them": {
+      "pa": "¿Tienes alguna pregunta para nosotros?",
+      "en": "Do you have any questions for us?",
+      "gu": "¿Tienes alguna pregunta para nosotros?"
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "¿Qué esperaríais que hubiera conseguido en un año?",
+       "en": "What would you expect me to have achieved in a year?",
+       "gu": "¿Qué esperaríais que hubiera conseguido en un año?",
+       "k": "good",
+       "note": "Esperaríais que: would you expect that. After a would-verb, the past subjunctive: hubiera conseguido."
+      },
+      {
+       "pa": "¿Qué esperaríais que he conseguido en un año?",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Expecting someone to do something pushes them, so the subjunctive: que hubiera conseguido."
+      }
+     ]
+    },
+    {
+     "key": 7,
+     "ask": "Thank her, and say you hope you speak soon.",
+     "hint": "Espero que plus subjunctive.",
+     "them": {
+      "pa": "Muy buena pregunta. Te lo contamos en la siguiente fase.",
+      "en": "Very good question. We'll tell you in the next round.",
+      "gu": "Muy buena pregunta. Te lo contamos en la siguiente fase."
+     },
+     "type": "pick",
+     "opts": [
+      {
+       "pa": "Muchas gracias. Espero que hablemos pronto.",
+       "en": "Thank you very much. I hope we speak soon.",
+       "gu": "Muchas gracias. Espero que hablemos pronto.",
+       "k": "good",
+       "note": "Espero que plus the subjunctive: hablemos. Simple and warm to finish."
+      },
+      {
+       "pa": "Muchas gracias. Espero que hablamos pronto.",
+       "en": "",
+       "k": "bad",
+       "name": "Indicative after a wish or a push",
+       "note": "Espero que always flips the verb to the subjunctive: espero que hablemos."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "swaps": [
+  {
+   "id": "w1",
+   "base": "bar:0",
+   "change": "beer → red wine",
+   "prompt": "A glass of red wine, please.",
+   "answer": {
+    "pa": "Una copa de vino tinto, por favor.",
+    "en": "A glass of red wine, please.",
+    "gu": "Una copa de vino tinto, por favor."
+   },
+   "note": "Copa: a wine glass. Vaso is a tumbler. Red wine is vino tinto, never rojo."
+  },
+  {
+   "id": "w2",
+   "base": "bar:0",
+   "change": "beer → water",
+   "prompt": "A bottle of still water, please.",
+   "answer": {
+    "pa": "Una botella de agua sin gas, por favor.",
+    "en": "A bottle of still water, please.",
+    "gu": "Una botella de agua sin gas, por favor."
+   },
+   "note": "Sin gas: still. Con gas: sparkling."
+  },
+  {
+   "id": "w3",
+   "base": "bar:2",
+   "change": "croquetas → tortilla",
+   "prompt": "I love tortilla.",
+   "answer": {
+    "pa": "Me encanta la tortilla.",
+    "en": "I love tortilla.",
+    "gu": "Me encanta la tortilla."
+   },
+   "note": "One thing, so encanta. The verb follows the thing."
+  },
+  {
+   "id": "w4",
+   "base": "bar:2",
+   "change": "love → don't like",
+   "prompt": "I don't like olives.",
+   "answer": {
+    "pa": "No me gustan las aceitunas.",
+    "en": "I don't like olives.",
+    "gu": "No me gustan las aceitunas."
+   },
+   "note": "No goes in front of the me. Gustan, because olives are plural."
+  },
+  {
+   "id": "w5",
+   "base": "bar:3",
+   "change": "work → holiday",
+   "prompt": "I'm here on holiday, for a week.",
+   "answer": {
+    "pa": "Estoy aquí de vacaciones, una semana.",
+    "en": "I'm here on holiday, for a week.",
+    "gu": "Estoy aquí de vacaciones, una semana."
+   },
+   "note": "De vacaciones: on holiday."
+  },
+  {
+   "id": "w6",
+   "base": "bar:5",
+   "change": "a year → a long time",
+   "prompt": "I studied it a long time ago.",
+   "answer": {
+    "pa": "Lo estudié hace mucho tiempo.",
+    "en": "I studied it a long time ago.",
+    "gu": "Lo estudié hace mucho tiempo."
+   },
+   "note": "Hace plus a time: ago."
+  },
+  {
+   "id": "w7",
+   "base": "bar:6",
+   "change": "the bill → another",
+   "prompt": "Another one, when you get a chance.",
+   "answer": {
+    "pa": "Otra, cuando puedas.",
+    "en": "Another one, when you get a chance.",
+    "gu": "Otra, cuando puedas."
+   },
+   "note": "Otra caña: otra, never una otra."
+  },
+  {
+   "id": "w8",
+   "base": "meet:2",
+   "change": "three days → two years",
+   "prompt": "I've lived in London for two years.",
+   "answer": {
+    "pa": "Llevo dos años viviendo en Londres.",
+    "en": "I've lived in London for two years.",
+    "gu": "Llevo dos años viviendo en Londres."
+   },
+   "note": "Llevar plus time plus -ando or -iendo: how long you have been doing something."
+  },
+  {
+   "id": "w9",
+   "base": "meet:2",
+   "change": "I → she",
+   "prompt": "How long has she been in Madrid?",
+   "answer": {
+    "pa": "¿Cuánto tiempo lleva ella en Madrid?",
+    "en": "How long has she been in Madrid?",
+    "gu": "¿Cuánto tiempo lleva ella en Madrid?"
+   },
+   "note": "Lleva: she has been."
+  },
+  {
+   "id": "w10",
+   "base": "meet:3",
+   "change": "city → people",
+   "prompt": "What I like most is the people.",
+   "answer": {
+    "pa": "Lo que más me gusta es la gente.",
+    "en": "What I like most is the people.",
+    "gu": "Lo que más me gusta es la gente."
+   },
+   "note": "La gente: people, singular."
+  },
+  {
+   "id": "w11",
+   "base": "meet:4",
+   "change": "Marta → Madrid",
+   "prompt": "I don't know Madrid well.",
+   "answer": {
+    "pa": "No conozco bien Madrid.",
+    "en": "I don't know Madrid well.",
+    "gu": "No conozco bien Madrid."
+   },
+   "note": "Places take conocer too."
+  },
+  {
+   "id": "w12",
+   "base": "meet:4",
+   "change": "know a person → know a fact",
+   "prompt": "I don't know where she lives.",
+   "answer": {
+    "pa": "No sé dónde vive.",
+    "en": "I don't know where she lives.",
+    "gu": "No sé dónde vive."
+   },
+   "note": "A fact: saber."
+  },
+  {
+   "id": "w13",
+   "base": "meet:5",
+   "change": "tired → happy",
+   "prompt": "She's happy. She got a new job this week.",
+   "answer": {
+    "pa": "Está contenta. Ha conseguido un trabajo nuevo esta semana.",
+    "en": "She's happy. She got a new job this week.",
+    "gu": "Está contenta. Ha conseguido un trabajo nuevo esta semana."
+   },
+   "note": "Contenta: happy right now, estar. Ha conseguido: this week is still open."
+  },
+  {
+   "id": "w14",
+   "base": "meet:7",
+   "change": "give → tell",
+   "prompt": "Tell me your number.",
+   "answer": {
+    "pa": "Dime tu número.",
+    "en": "Tell me your number.",
+    "gu": "Dime tu número."
+   },
+   "note": "Dime: tell me. The me on the end of the command."
+  },
+  {
+   "id": "w15",
+   "base": "piso:2",
+   "change": "hairdryer → towels",
+   "prompt": "Are there towels?",
+   "answer": {
+    "pa": "¿Hay toallas?",
+    "en": "Are there towels?",
+    "gu": "¿Hay toallas?"
+   },
+   "note": "Hay for one or many."
+  },
+  {
+   "id": "w16",
+   "base": "piso:3",
+   "change": "password → keys",
+   "prompt": "Where are the keys?",
+   "answer": {
+    "pa": "¿Dónde están las llaves?",
+    "en": "Where are the keys?",
+    "gu": "¿Dónde están las llaves?"
+   },
+   "note": "Plural, so están."
+  },
+  {
+   "id": "w17",
+   "base": "piso:4",
+   "change": "hot water → the wifi",
+   "prompt": "Excuse me, the wifi isn't working.",
+   "answer": {
+    "pa": "Perdone, el wifi no funciona.",
+    "en": "Excuse me, the wifi isn't working.",
+    "gu": "Perdone, el wifi no funciona."
+   },
+   "note": "No funciona: it does not work. For any machine."
+  },
+  {
+   "id": "w18",
+   "base": "piso:6",
+   "change": "ten → half past eleven",
+   "prompt": "I have to leave at half past eleven.",
+   "answer": {
+    "pa": "Me tengo que ir a las once y media.",
+    "en": "I have to leave at half past eleven.",
+    "gu": "Me tengo que ir a las once y media."
+   },
+   "note": "The me can also go in front of the whole group."
+  },
+  {
+   "id": "w19",
+   "base": "piso:7",
+   "change": "usted → a friend",
+   "prompt": "Have a good trip!",
+   "answer": {
+    "pa": "¡Que tengas buen viaje!",
+    "en": "Have a good trip!",
+    "gu": "¡Que tengas buen viaje!"
+   },
+   "note": "Que tengas to a friend, que tenga to usted."
+  },
+  {
+   "id": "w20",
+   "base": "finde:0",
+   "change": "coast → mountains",
+   "prompt": "I went to the mountains with some friends.",
+   "answer": {
+    "pa": "Fui a la montaña con unos amigos.",
+    "en": "I went to the mountains with some friends.",
+    "gu": "Fui a la montaña con unos amigos."
+   },
+   "note": "A la montaña: to the mountains, usually singular in Spanish."
+  },
+  {
+   "id": "w21",
+   "base": "finde:1",
+   "change": "we → I",
+   "prompt": "I walked round the old town.",
+   "answer": {
+    "pa": "Paseé por el casco antiguo.",
+    "en": "I walked round the old town.",
+    "gu": "Paseé por el casco antiguo."
+   },
+   "note": "Por: around, through a place."
+  },
+  {
+   "id": "w22",
+   "base": "finde:2",
+   "change": "sunny → cold",
+   "prompt": "It was very cold.",
+   "answer": {
+    "pa": "Hizo mucho frío.",
+    "en": "It was very cold.",
+    "gu": "Hizo mucho frío."
+   },
+   "note": "Mucho with frío: frío is a noun here."
+  },
+  {
+   "id": "w23",
+   "base": "finde:3",
+   "change": "tired → no money",
+   "prompt": "We were going to go out, but we had no money.",
+   "answer": {
+    "pa": "Íbamos a salir, pero no teníamos dinero.",
+    "en": "We were going to go out, but we had no money.",
+    "gu": "Íbamos a salir, pero no teníamos dinero."
+   },
+   "note": "Teníamos: the situation, so the imperfect."
+  },
+  {
+   "id": "w24",
+   "base": "finde:5",
+   "change": "the series → the film",
+   "prompt": "You have to see it.",
+   "answer": {
+    "pa": "Tienes que verla.",
+    "en": "You have to see it.",
+    "gu": "Tienes que verla."
+   },
+   "note": "La película: feminine, so verla."
+  },
+  {
+   "id": "w25",
+   "base": "finde:5",
+   "change": "series → book",
+   "prompt": "You have to read it.",
+   "answer": {
+    "pa": "Tienes que leerlo.",
+    "en": "You have to read it.",
+    "gu": "Tienes que leerlo."
+   },
+   "note": "El libro: masculine, so leerlo."
+  },
+  {
+   "id": "w26",
+   "base": "farmacia:0",
+   "change": "throat → head",
+   "prompt": "I have a headache.",
+   "answer": {
+    "pa": "Me duele la cabeza.",
+    "en": "I have a headache.",
+    "gu": "Me duele la cabeza."
+   },
+   "note": "La cabeza, never mi cabeza."
+  },
+  {
+   "id": "w27",
+   "base": "farmacia:0",
+   "change": "throat → feet",
+   "prompt": "My feet hurt.",
+   "answer": {
+    "pa": "Me duelen los pies.",
+    "en": "My feet hurt.",
+    "gu": "Me duelen los pies."
+   },
+   "note": "Plural pain: me duelen."
+  },
+  {
+   "id": "w28",
+   "base": "farmacia:1",
+   "change": "fever → cold",
+   "prompt": "I'm cold.",
+   "answer": {
+    "pa": "Tengo frío.",
+    "en": "I'm cold.",
+    "gu": "Tengo frío."
+   },
+   "note": "Cold is something you have. Estoy frío means you are cold to the touch."
+  },
+  {
+   "id": "w29",
+   "base": "farmacia:4",
+   "change": "cough → headache",
+   "prompt": "Something for a headache.",
+   "answer": {
+    "pa": "Algo para el dolor de cabeza.",
+    "en": "Something for a headache.",
+    "gu": "Algo para el dolor de cabeza."
+   },
+   "note": "Para: what it is for."
+  },
+  {
+   "id": "w30",
+   "base": "farmacia:6",
+   "change": "doctor → A&E",
+   "prompt": "If it gets worse, should I go to A&E?",
+   "answer": {
+    "pa": "Si empeora, ¿debería ir a urgencias?",
+    "en": "If it gets worse, should I go to A&E?",
+    "gu": "Si empeora, ¿debería ir a urgencias?"
+   },
+   "note": "Urgencias: A&E. Si plus present."
+  },
+  {
+   "id": "w31",
+   "base": "infancia:1",
+   "change": "neighbourhood → school",
+   "prompt": "My school was very big. There were two thousand pupils.",
+   "answer": {
+    "pa": "Mi colegio era muy grande. Había dos mil alumnos.",
+    "en": "My school was very big. There were two thousand pupils.",
+    "gu": "Mi colegio era muy grande. Había dos mil alumnos."
+   },
+   "note": "Era, había: description."
+  },
+  {
+   "id": "w32",
+   "base": "infancia:2",
+   "change": "football → cricket, weekends",
+   "prompt": "I played cricket at the weekends.",
+   "answer": {
+    "pa": "Jugaba al críquet los fines de semana.",
+    "en": "I played cricket at the weekends.",
+    "gu": "Jugaba al críquet los fines de semana."
+   },
+   "note": "A habit: jugaba."
+  },
+  {
+   "id": "w33",
+   "base": "infancia:3",
+   "change": "studying → vegetables",
+   "prompt": "I didn't like vegetables.",
+   "answer": {
+    "pa": "No me gustaban las verduras.",
+    "en": "I didn't like vegetables.",
+    "gu": "No me gustaban las verduras."
+   },
+   "note": "Gustaban: plural thing, past."
+  },
+  {
+   "id": "w34",
+   "base": "infancia:4",
+   "change": "fourteen → a child",
+   "prompt": "When I was a child, I lived in London.",
+   "answer": {
+    "pa": "Cuando era niño, vivía en Londres.",
+    "en": "When I was a child, I lived in London.",
+    "gu": "Cuando era niño, vivía en Londres."
+   },
+   "note": "Era niño: being a child is ser."
+  },
+  {
+   "id": "w35",
+   "base": "infancia:5",
+   "change": "husband → Marta",
+   "prompt": "How did you meet Marta?",
+   "answer": {
+    "pa": "¿Cómo conociste a Marta?",
+    "en": "How did you meet Marta?",
+    "gu": "¿Cómo conociste a Marta?"
+   },
+   "note": "Personal a again."
+  },
+  {
+   "id": "w36",
+   "base": "quedar:1",
+   "change": "concert → dinner",
+   "prompt": "Do you fancy dinner?",
+   "answer": {
+    "pa": "¿Te apetece cenar?",
+    "en": "Do you fancy dinner?",
+    "gu": "¿Te apetece cenar?"
+   },
+   "note": "Te apetece plus a verb."
+  },
+  {
+   "id": "w37",
+   "base": "quedar:2",
+   "change": "six → Sunday",
+   "prompt": "Shall we meet on Sunday?",
+   "answer": {
+    "pa": "¿Quedamos el domingo?",
+    "en": "Shall we meet on Sunday?",
+    "gu": "¿Quedamos el domingo?"
+   },
+   "note": "El domingo: on Sunday."
+  },
+  {
+   "id": "w38",
+   "base": "quedar:4",
+   "change": "tonight → arrive",
+   "prompt": "I'll call you when I arrive.",
+   "answer": {
+    "pa": "Te llamo cuando llegue.",
+    "en": "I'll call you when I arrive.",
+    "gu": "Te llamo cuando llegue."
+   },
+   "note": "Cuando llegue: subjunctive for a future time."
+  },
+  {
+   "id": "w39",
+   "base": "quedar:4",
+   "change": "ask her → tell him",
+   "prompt": "I'll tell him when I see him.",
+   "answer": {
+    "pa": "Se lo diré cuando lo vea.",
+    "en": "I'll tell him when I see him.",
+    "gu": "Se lo diré cuando lo vea."
+   },
+   "note": "Le lo becomes se lo."
+  },
+  {
+   "id": "w40",
+   "base": "quedar:7",
+   "change": "rain → sunny",
+   "prompt": "If it's sunny, we'll eat outside.",
+   "answer": {
+    "pa": "Si hace sol, comemos fuera.",
+    "en": "If it's sunny, we'll eat outside.",
+    "gu": "Si hace sol, comemos fuera."
+   },
+   "note": "Si plus present."
+  },
+  {
+   "id": "w41",
+   "base": "restaurante:0",
+   "change": "two → six, Saturday",
+   "prompt": "I'd like to book a table for six for Saturday.",
+   "answer": {
+    "pa": "Quería reservar una mesa para seis para el sábado.",
+    "en": "I'd like to book a table for six for Saturday.",
+    "gu": "Quería reservar una mesa para seis para el sábado."
+   },
+   "note": "Para and para."
+  },
+  {
+   "id": "w42",
+   "base": "restaurante:3",
+   "change": "fish → a salad",
+   "prompt": "I'd asked for a salad.",
+   "answer": {
+    "pa": "Había pedido una ensalada.",
+    "en": "I'd asked for a salad.",
+    "gu": "Había pedido una ensalada."
+   },
+   "note": "Pedir: to ask for."
+  },
+  {
+   "id": "w43",
+   "base": "restaurante:4",
+   "change": "bread → water",
+   "prompt": "Could you bring us some water?",
+   "answer": {
+    "pa": "¿Nos podría traer agua?",
+    "en": "Could you bring us some water?",
+    "gu": "¿Nos podría traer agua?"
+   },
+   "note": "Podría: could, to usted."
+  },
+  {
+   "id": "w44",
+   "base": "restaurante:4",
+   "change": "bread → the menu",
+   "prompt": "Could you bring us the menu?",
+   "answer": {
+    "pa": "¿Nos podría traer la carta?",
+    "en": "Could you bring us the menu?",
+    "gu": "¿Nos podría traer la carta?"
+   },
+   "note": "La carta: the menu. El menú is the set lunch."
+  },
+  {
+   "id": "w45",
+   "base": "restaurante:5",
+   "change": "fish → meat, a bit cold",
+   "prompt": "The meat is a bit cold.",
+   "answer": {
+    "pa": "La carne está un poco fría.",
+    "en": "The meat is a bit cold.",
+    "gu": "La carne está un poco fría."
+   },
+   "note": "Fría agrees with carne."
+  },
+  {
+   "id": "w46",
+   "base": "trabajo:1",
+   "change": "six hundred → a thousand",
+   "prompt": "More than a thousand people work there.",
+   "answer": {
+    "pa": "Trabajan allí más de mil personas.",
+    "en": "More than a thousand people work there.",
+    "gu": "Trabajan allí más de mil personas."
+   },
+   "note": "Más de plus a number."
+  },
+  {
+   "id": "w47",
+   "base": "trabajo:4",
+   "change": "agree → answer",
+   "prompt": "The hardest thing is getting them to answer.",
+   "answer": {
+    "pa": "Lo más difícil es conseguir que contesten.",
+    "en": "The hardest thing is getting them to answer.",
+    "gu": "Lo más difícil es conseguir que contesten."
+   },
+   "note": "Conseguir que plus subjunctive."
+  },
+  {
+   "id": "w48",
+   "base": "trabajo:6",
+   "change": "many things → you",
+   "prompt": "It depends on you.",
+   "answer": {
+    "pa": "Depende de ti.",
+    "en": "It depends on you.",
+    "gu": "Depende de ti."
+   },
+   "note": "De ti: never de tú."
+  },
+  {
+   "id": "w49",
+   "base": "trabajo:6",
+   "change": "depend → think about",
+   "prompt": "I've thought about you.",
+   "answer": {
+    "pa": "He pensado en ti.",
+    "en": "I've thought about you.",
+    "gu": "He pensado en ti."
+   },
+   "note": "Pensar en: to think about. En, not de."
+  },
+  {
+   "id": "w50",
+   "base": "viaje:1",
+   "change": "flight → film",
+   "prompt": "When we arrived, the film had already started.",
+   "answer": {
+    "pa": "Cuando llegamos, la película ya había empezado.",
+    "en": "When we arrived, the film had already started.",
+    "gu": "Cuando llegamos, la película ya había empezado."
+   },
+   "note": "Había empezado: before you arrived."
+  },
+  {
+   "id": "w51",
+   "base": "viaje:2",
+   "change": "realise → realise you were wrong",
+   "prompt": "I realised I was wrong.",
+   "answer": {
+    "pa": "Me di cuenta de que me había equivocado.",
+    "en": "I realised I was wrong.",
+    "gu": "Me di cuenta de que me había equivocado."
+   },
+   "note": "Darse cuenta de que."
+  },
+  {
+   "id": "w52",
+   "base": "viaje:5",
+   "change": "embarrassed → scared",
+   "prompt": "I was really scared.",
+   "answer": {
+    "pa": "Me dio mucho miedo.",
+    "en": "I was really scared.",
+    "gu": "Me dio mucho miedo."
+   },
+   "note": "Dar miedo works the same way."
+  },
+  {
+   "id": "w53",
+   "base": "viaje:7",
+   "change": "known → left earlier",
+   "prompt": "If we'd left earlier, we'd have caught the plane.",
+   "answer": {
+    "pa": "Si hubiéramos salido antes, habríamos cogido el avión.",
+    "en": "If we'd left earlier, we'd have caught the plane.",
+    "gu": "Si hubiéramos salido antes, habríamos cogido el avión."
+   },
+   "note": "Coger: to catch, everyday Spain."
+  },
+  {
+   "id": "w54",
+   "base": "opinion:1",
+   "change": "rents → he comes",
+   "prompt": "I don't think he'll come.",
+   "answer": {
+    "pa": "No creo que venga.",
+    "en": "I don't think he'll come.",
+    "gu": "No creo que venga."
+   },
+   "note": "Doubt: venga."
+  },
+  {
+   "id": "w55",
+   "base": "opinion:1",
+   "change": "don't think → think",
+   "prompt": "I think he'll come.",
+   "answer": {
+    "pa": "Creo que vendrá.",
+    "en": "I think he'll come.",
+    "gu": "Creo que vendrá."
+   },
+   "note": "Creo que: normal form."
+  },
+  {
+   "id": "w56",
+   "base": "opinion:3",
+   "change": "a shame → I'm glad",
+   "prompt": "I'm glad you're here.",
+   "answer": {
+    "pa": "Me alegro de que estés aquí.",
+    "en": "I'm glad you're here.",
+    "gu": "Me alegro de que estés aquí."
+   },
+   "note": "A feeling: estés."
+  },
+  {
+   "id": "w57",
+   "base": "opinion:4",
+   "change": "money → time",
+   "prompt": "If I had more time, I'd learn the guitar.",
+   "answer": {
+    "pa": "Si tuviera más tiempo, aprendería a tocar la guitarra.",
+    "en": "If I had more time, I'd learn the guitar.",
+    "gu": "Si tuviera más tiempo, aprendería a tocar la guitarra."
+   },
+   "note": "Si tuviera, then aprendería."
+  },
+  {
+   "id": "w58",
+   "base": "opinion:7",
+   "change": "argue → it gets late",
+   "prompt": "Let's go before it gets late.",
+   "answer": {
+    "pa": "Vámonos antes de que se haga tarde.",
+    "en": "Let's go before it gets late.",
+    "gu": "Vámonos antes de que se haga tarde."
+   },
+   "note": "Hacerse tarde: to get late."
+  },
+  {
+   "id": "w59",
+   "base": "consejo:2",
+   "change": "look → talk to him",
+   "prompt": "If I were you, I'd talk to him.",
+   "answer": {
+    "pa": "Yo que tú hablaría con él.",
+    "en": "If I were you, I'd talk to him.",
+    "gu": "Yo que tú hablaría con él."
+   },
+   "note": "Yo que tú plus the conditional."
+  },
+  {
+   "id": "w60",
+   "base": "consejo:2",
+   "change": "yo que tú → si yo fuera tú",
+   "prompt": "If I were you, I wouldn't say anything.",
+   "answer": {
+    "pa": "Si yo fuera tú, no diría nada.",
+    "en": "If I were you, I wouldn't say anything.",
+    "gu": "Si yo fuera tú, no diría nada."
+   },
+   "note": "Si plus fuera."
+  },
+  {
+   "id": "w61",
+   "base": "consejo:3",
+   "change": "recommend → want",
+   "prompt": "I want you to come.",
+   "answer": {
+    "pa": "Quiero que vengas.",
+    "en": "I want you to come.",
+    "gu": "Quiero que vengas."
+   },
+   "note": "Quiero que: a wish, so vengas."
+  },
+  {
+   "id": "w62",
+   "base": "consejo:5",
+   "change": "important → better",
+   "prompt": "It's better if you wait.",
+   "answer": {
+    "pa": "Es mejor que esperes.",
+    "en": "It's better if you wait.",
+    "gu": "Es mejor que esperes."
+   },
+   "note": "Es mejor que plus subjunctive."
+  },
+  {
+   "id": "w63",
+   "base": "boda:3",
+   "change": "happy → enjoy",
+   "prompt": "I hope you enjoy the party.",
+   "answer": {
+    "pa": "Espero que disfrutéis de la fiesta.",
+    "en": "I hope you enjoy the party.",
+    "gu": "Espero que disfrutéis de la fiesta."
+   },
+   "note": "Disfrutar de: to enjoy."
+  },
+  {
+   "id": "w64",
+   "base": "boda:5",
+   "change": "them → a friend",
+   "prompt": "I hope it goes well!",
+   "answer": {
+    "pa": "¡Que te vaya bien!",
+    "en": "I hope it goes well!",
+    "gu": "¡Que te vaya bien!"
+   },
+   "note": "The everyday wish: que te vaya bien."
+  },
+  {
+   "id": "w65",
+   "base": "boda:6",
+   "change": "they → it doesn't rain",
+   "prompt": "I really hope it doesn't rain.",
+   "answer": {
+    "pa": "Ojalá no llueva.",
+    "en": "I really hope it doesn't rain.",
+    "gu": "Ojalá no llueva."
+   },
+   "note": "Ojalá plus subjunctive."
+  },
+  {
+   "id": "w66",
+   "base": "loteria:1",
+   "change": "won → had a month off",
+   "prompt": "If I had a month off, I'd go to Mexico.",
+   "answer": {
+    "pa": "Si tuviera un mes libre, me iría a México.",
+    "en": "If I had a month off, I'd go to Mexico.",
+    "gu": "Si tuviera un mes libre, me iría a México."
+   },
+   "note": "Irse: to go off somewhere."
+  },
+  {
+   "id": "w67",
+   "base": "loteria:7",
+   "change": "you → him",
+   "prompt": "I'd give it to him.",
+   "answer": {
+    "pa": "Se lo daría.",
+    "en": "I'd give it to him.",
+    "gu": "Se lo daría."
+   },
+   "note": "Le lo becomes se lo."
+  },
+  {
+   "id": "w68",
+   "base": "loteria:7",
+   "change": "give → send",
+   "prompt": "I'll send it to you tomorrow.",
+   "answer": {
+    "pa": "Te lo mando mañana.",
+    "en": "I'll send it to you tomorrow.",
+    "gu": "Te lo mando mañana."
+   },
+   "note": "Te lo: person first."
+  },
+  {
+   "id": "w69",
+   "base": "recado:1",
+   "change": "late → call",
+   "prompt": "She said she'd call you.",
+   "answer": {
+    "pa": "Dijo que te llamaría.",
+    "en": "She said she'd call you.",
+    "gu": "Dijo que te llamaría."
+   },
+   "note": "Dijo que plus conditional."
+  },
+  {
+   "id": "w70",
+   "base": "recado:3",
+   "change": "wait → call her",
+   "prompt": "She asked me to tell you to call her.",
+   "answer": {
+    "pa": "Me pidió que la llamaras.",
+    "en": "She asked me to tell you to call her.",
+    "gu": "Me pidió que la llamaras."
+   },
+   "note": "Pidió que plus past subjunctive."
+  },
+  {
+   "id": "w71",
+   "base": "recado:5",
+   "change": "bread → if you're coming",
+   "prompt": "She asked if you're coming.",
+   "answer": {
+    "pa": "Me preguntó si vienes.",
+    "en": "She asked if you're coming.",
+    "gu": "Me preguntó si vienes."
+   },
+   "note": "A question: preguntar si."
+  },
+  {
+   "id": "w72",
+   "base": "debate:3",
+   "change": "office → a break",
+   "prompt": "I suggest we take a break.",
+   "answer": {
+    "pa": "Propongo que hagamos un descanso.",
+    "en": "I suggest we take a break.",
+    "gu": "Propongo que hagamos un descanso."
+   },
+   "note": "Hacer un descanso: to take a break."
+  },
+  {
+   "id": "w73",
+   "base": "debate:5",
+   "change": "data → understand",
+   "prompt": "I'll explain it so you understand.",
+   "answer": {
+    "pa": "Te lo explico para que lo entiendas.",
+    "en": "I'll explain it so you understand.",
+    "gu": "Te lo explico para que lo entiendas."
+   },
+   "note": "Para que plus subjunctive."
+  },
+  {
+   "id": "w74",
+   "base": "busco:0",
+   "change": "flat → job",
+   "prompt": "I'm looking for a job that lets me travel.",
+   "answer": {
+    "pa": "Busco un trabajo que me permita viajar.",
+    "en": "I'm looking for a job that lets me travel.",
+    "gu": "Busco un trabajo que me permita viajar."
+   },
+   "note": "Still looking, so the subjunctive: permita."
+  },
+  {
+   "id": "w75",
+   "base": "busco:0",
+   "change": "looking for → have",
+   "prompt": "I have a flat that gets lots of light.",
+   "answer": {
+    "pa": "Tengo un piso que tiene mucha luz.",
+    "en": "I have a flat that gets lots of light.",
+    "gu": "Tengo un piso que tiene mucha luz."
+   },
+   "note": "It exists, so the normal form: tiene."
+  },
+  {
+   "id": "w76",
+   "base": "busco:4",
+   "change": "more → better",
+   "prompt": "It's better than I expected.",
+   "answer": {
+    "pa": "Es mejor de lo que esperaba.",
+    "en": "It's better than I expected.",
+    "gu": "Es mejor de lo que esperaba."
+   },
+   "note": "Mejor de lo que: better than, before a phrase."
+  },
+  {
+   "id": "w77",
+   "base": "busco:6",
+   "change": "talk → know",
+   "prompt": "I'll tell you as soon as I know.",
+   "answer": {
+    "pa": "Te lo diré en cuanto lo sepa.",
+    "en": "I'll tell you as soon as I know.",
+    "gu": "Te lo diré en cuanto lo sepa."
+   },
+   "note": "En cuanto plus subjunctive."
+  },
+  {
+   "id": "w78",
+   "base": "entrevista:2",
+   "change": "proud of → talk about",
+   "prompt": "The topic I want to talk about is AI.",
+   "answer": {
+    "pa": "El tema del que quiero hablar es la IA.",
+    "en": "The topic I want to talk about is AI.",
+    "gu": "El tema del que quiero hablar es la IA."
+   },
+   "note": "Hablar de: the de moves to the front."
+  },
+  {
+   "id": "w79",
+   "base": "entrevista:4",
+   "change": "understand → know the team",
+   "prompt": "I wouldn't decide anything until I knew the team.",
+   "answer": {
+    "pa": "No decidiría nada hasta que conociera al equipo.",
+    "en": "I wouldn't decide anything until I knew the team.",
+    "gu": "No decidiría nada hasta que conociera al equipo."
+   },
+   "note": "Hasta que conociera, and al equipo."
+  },
+  {
+   "id": "w80",
+   "base": "entrevista:5",
+   "change": "involve → ask for budget",
+   "prompt": "If I'd known, I'd have asked for more budget.",
+   "answer": {
+    "pa": "Si lo hubiera sabido, habría pedido más presupuesto.",
+    "en": "If I'd known, I'd have asked for more budget.",
+    "gu": "Si lo hubiera sabido, habría pedido más presupuesto."
+   },
+   "note": "Pedir: to ask for."
+  },
+  {
+   "id": "w81",
+   "base": "entrevista:7",
+   "change": "speak → see each other",
+   "prompt": "I hope we see each other soon.",
+   "answer": {
+    "pa": "Espero que nos veamos pronto.",
+    "en": "I hope we see each other soon.",
+    "gu": "Espero que nos veamos pronto."
+   },
+   "note": "Espero que plus subjunctive."
+  }
+ ],
+ "lit": {
+  "bar:2": "To me they delight the croquetas. One portion, please.",
+  "meet:2": "I carry three days here.",
+  "meet:3": "To me it delights. But that which most to me pleases is the food.",
+  "farmacia:0": "I am colded and to me hurts the throat.",
+  "farmacia:2": "No, that I may know.",
+  "quedar:1": "To me it appeals a lot. At what hour does it begin?",
+  "quedar:4": "To her it I will ask when her I may see tonight.",
+  "trabajo:4": "The most difficult is to achieve that all put themselves in agreement.",
+  "viaje:2": "Not us we gave account of that had changed the hour.",
+  "viaje:5": "To you it I swear. To me it gave very much shame.",
+  "viaje:6": "Yes, at the day following. And Lisbon deserved the pain.",
+  "consejo:2": "I that you would look for another thing before leaving it.",
+  "consejo:6": "Already to me you will tell how.",
+  "boda:0": "Not to me it I would have lost for nothing of the world.",
+  "boda:7": "May they live, the newly-weds!",
+  "loteria:1": "If to me it touched, the first that I would do would be to travel.",
+  "loteria:5": "It is my work, not it I can avoid.",
+  "recado:6": "Well, go now, before that it may close the shop.",
+  "recado:7": "Of nothing. To her I say that you are in it.",
+  "debate:7": "Go on, but this time invite I."
+ },
+ "chunks": [
+  [
+   "¿Qué tal?",
+   "",
+   "How's it going?",
+   "¿Qué tal?"
+  ],
+  [
+   "Vale",
+   "",
+   "Okay. The word you will hear most in Spain",
+   "Vale"
+  ],
+  [
+   "Venga",
+   "",
+   "Go on, come on, okay then",
+   "Venga"
+  ],
+  [
+   "No pasa nada",
+   "",
+   "No problem, don't worry",
+   "No pasa nada"
+  ],
+  [
+   "¿A qué te dedicas?",
+   "",
+   "What do you do for a living?",
+   "¿A qué te dedicas?"
+  ],
+  [
+   "Llevo... aquí",
+   "",
+   "I've been here for...",
+   "Llevo... aquí"
+  ],
+  [
+   "Me apetece",
+   "",
+   "I fancy it",
+   "Me apetece"
+  ],
+  [
+   "¿Quedamos?",
+   "",
+   "Shall we meet up?",
+   "¿Quedamos?"
+  ],
+  [
+   "Cuando puedas",
+   "",
+   "When you get a chance",
+   "Cuando puedas"
+  ],
+  [
+   "Que yo sepa",
+   "",
+   "As far as I know",
+   "Que yo sepa"
+  ],
+  [
+   "Es que...",
+   "",
+   "The thing is...",
+   "Es que..."
+  ],
+  [
+   "O sea",
+   "",
+   "I mean, in other words",
+   "O sea"
+  ],
+  [
+   "Pues nada",
+   "",
+   "Right then, anyway",
+   "Pues nada"
+  ],
+  [
+   "Ya ves",
+   "",
+   "I know, right",
+   "Ya ves"
+  ],
+  [
+   "¡Qué va!",
+   "",
+   "No way, not at all",
+   "¡Qué va!"
+  ],
+  [
+   "Tienes razón",
+   "",
+   "You're right",
+   "Tienes razón"
+  ],
+  [
+   "Lo veo de otra manera",
+   "",
+   "I see it differently",
+   "Lo veo de otra manera"
+  ],
+  [
+   "Depende de...",
+   "",
+   "It depends on...",
+   "Depende de..."
+  ],
+  [
+   "Me da igual",
+   "",
+   "I don't mind, it's all the same to me",
+   "Me da igual"
+  ],
+  [
+   "Merece la pena",
+   "",
+   "It's worth it",
+   "Merece la pena"
+  ],
+  [
+   "Me di cuenta de que...",
+   "",
+   "I realised that...",
+   "Me di cuenta de que..."
+  ],
+  [
+   "Me dio vergüenza",
+   "",
+   "I was embarrassed",
+   "Me dio vergüenza"
+  ],
+  [
+   "Yo que tú...",
+   "",
+   "If I were you...",
+   "Yo que tú..."
+  ],
+  [
+   "Ojalá...",
+   "",
+   "I really hope...",
+   "Ojalá..."
+  ],
+  [
+   "Que te vaya bien",
+   "",
+   "All the best, good luck",
+   "Que te vaya bien"
+  ],
+  [
+   "Ya me contarás",
+   "",
+   "Let me know how it goes",
+   "Ya me contarás"
+  ],
+  [
+   "No hay de qué",
+   "",
+   "Don't mention it",
+   "No hay de qué"
+  ],
+  [
+   "Invito yo",
+   "",
+   "It's on me",
+   "Invito yo"
+  ],
+  [
+   "¡Que aproveche!",
+   "",
+   "Enjoy your meal",
+   "¡Que aproveche!"
+  ],
+  [
+   "Estoy en ello",
+   "",
+   "I'm on it",
+   "Estoy en ello"
+  ]
+ ],
+ "daily": [
+  {
+   "id": "day:0",
+   "title": "Making excuses",
+   "who": "Marta",
+   "dir": "You missed her birthday drinks.",
+   "en": "I couldn't come because I had to finish a report.",
+   "pa": "No pude ir porque tenía que terminar un informe.",
+   "say": "",
+   "lit": "I not could go because I had to finish a report.",
+   "note": "Pude: one moment when you did not manage. Tenía que: the obligation in the background, so the imperfect."
+  },
+  {
+   "id": "day:1",
+   "title": "A favour",
+   "who": "Javi",
+   "dir": "You are off on a trip and need help.",
+   "en": "Could you water my plants while I'm away?",
+   "pa": "¿Podrías regarme las plantas mientras estoy fuera?",
+   "say": "",
+   "lit": "Could-you water-me the plants while I am outside?",
+   "note": "Podrías: the soft ask. Regarme: the me says it is a favour to you. Estar fuera: to be away."
+  },
+  {
+   "id": "day:2",
+   "title": "Before a trip",
+   "who": "Dani",
+   "dir": "He is flying to Mexico tomorrow.",
+   "en": "I hope you have a great time in Mexico.",
+   "pa": "Espero que lo pases genial en México.",
+   "say": "",
+   "lit": "I hope that it you may pass great in Mexico.",
+   "note": "Espero que plus the subjunctive: pases. Pasarlo genial: to have a great time."
+  },
+  {
+   "id": "day:3",
+   "title": "Holding back",
+   "who": "Marta",
+   "dir": "Everyone wants to leave the party early.",
+   "en": "I don't think it's a good idea to leave now.",
+   "pa": "No creo que sea buena idea irnos ahora.",
+   "say": "",
+   "lit": "Not I believe that may-be good idea to-go-us now.",
+   "note": "No creo que: doubt, so the subjunctive: sea. Irnos: us leaving, nos on the end."
+  },
+  {
+   "id": "day:4",
+   "title": "If only",
+   "who": "Pilar",
+   "dir": "She asks why you never cook.",
+   "en": "If I had more time, I'd learn to cook properly.",
+   "pa": "Si tuviera más tiempo, aprendería a cocinar bien.",
+   "say": "",
+   "lit": "If I had more time, I would learn to cook well.",
+   "note": "Si plus tuviera, then the conditional. Never si tendría."
+  },
+  {
+   "id": "day:5",
+   "title": "Too late",
+   "who": "Javi",
+   "dir": "You missed the start of his gig.",
+   "en": "If I'd known, I'd have come earlier.",
+   "pa": "Si lo hubiera sabido, habría venido antes.",
+   "say": "",
+   "lit": "If it I had known, I would have come before.",
+   "note": "Si plus hubiera, then habría: a past that did not happen."
+  },
+  {
+   "id": "day:6",
+   "title": "Passing it on",
+   "who": "Javi",
+   "dir": "Marta rang you about him.",
+   "en": "She told me she'd call you tomorrow.",
+   "pa": "Me dijo que te llamaría mañana.",
+   "say": "",
+   "lit": "To me she said that you she would call tomorrow.",
+   "note": "Dijo que plus the conditional: llamaría, she would call."
+  },
+  {
+   "id": "day:7",
+   "title": "At work",
+   "who": "Elena",
+   "dir": "She asks why you are rushing.",
+   "en": "My boss asked me to send the report before Friday.",
+   "pa": "Mi jefe me pidió que enviara el informe antes del viernes.",
+   "say": "",
+   "lit": "My boss to me asked that I might send the report before of-the Friday.",
+   "note": "Pedir que in the past takes the past subjunctive: enviara. Antes del: before the."
+  },
+  {
+   "id": "day:8",
+   "title": "Not yet",
+   "who": "Dani",
+   "dir": "He asks about your job news.",
+   "en": "I'll tell you when I know more.",
+   "pa": "Te lo diré cuando sepa más.",
+   "say": "",
+   "lit": "To you it I will say when I may know more.",
+   "note": "Cuando about the future takes the subjunctive: sepa. Te lo: to you, it."
+  },
+  {
+   "id": "day:9",
+   "title": "How long",
+   "who": "Lucía",
+   "dir": "She asks how long you have studied Spanish.",
+   "en": "I've been learning Spanish for a year, on and off.",
+   "pa": "Llevo un año aprendiendo español, a ratos.",
+   "say": "",
+   "lit": "I carry a year learning Spanish, at whiles.",
+   "note": "Llevar plus time plus -iendo: still going on. A ratos: on and off."
+  },
+  {
+   "id": "day:10",
+   "title": "Why you do it",
+   "who": "Marta",
+   "dir": "She thinks you only work for the bonus.",
+   "en": "I'm doing it for you, not for the money.",
+   "pa": "Lo hago por ti, no por el dinero.",
+   "say": "",
+   "lit": "It I do for you, not for the money.",
+   "note": "Por ti: for your sake. Por el dinero: because of the money. Both are reasons, so por."
+  },
+  {
+   "id": "day:11",
+   "title": "Already done",
+   "who": "Javi",
+   "dir": "He asks if you gave Marta her present.",
+   "en": "I already gave it to her.",
+   "pa": "Ya se lo di.",
+   "say": "",
+   "lit": "Already to-her it I gave.",
+   "note": "Le lo becomes se lo. Person first, then the thing, both in front of the verb."
+  },
+  {
+   "id": "day:12",
+   "title": "After the cinema",
+   "who": "Sergio",
+   "dir": "He asks about the film.",
+   "en": "I didn't like the film, but my girlfriend loved it.",
+   "pa": "No me gustó la película, pero a mi novia le encantó.",
+   "say": "",
+   "lit": "Not to me pleased the film, but to my girlfriend to her delighted.",
+   "note": "Gustar and encantar: the film does the pleasing. A mi novia le: she is named twice."
+  },
+  {
+   "id": "day:13",
+   "title": "Finding the room",
+   "who": "Elena",
+   "dir": "You both arrive for a meeting.",
+   "en": "The meeting is in room four, but it's empty.",
+   "pa": "La reunión es en la sala cuatro, pero está vacía.",
+   "say": "",
+   "lit": "The meeting is in the room four, but it is empty.",
+   "note": "An event takes place with ser: la reunión es en. Empty right now: estar, está vacía."
+  },
+  {
+   "id": "day:14",
+   "title": "Leaving the keys",
+   "who": "Carmen",
+   "dir": "You are heading out before she arrives.",
+   "en": "I'll leave you the keys so you can get in.",
+   "pa": "Le dejo las llaves para que pueda entrar.",
+   "say": "",
+   "lit": "To you I leave the keys so that you may enter.",
+   "note": "Para que always takes the subjunctive: pueda. Le, because you call Carmen usted."
+  },
+  {
+   "id": "day:15",
+   "title": "Rain or not",
+   "who": "Dani",
+   "dir": "The forecast looks bad.",
+   "en": "Even if it rains, we're going to the beach.",
+   "pa": "Aunque llueva, vamos a la playa.",
+   "say": "",
+   "lit": "Although it may rain, we go to the beach.",
+   "note": "Aunque plus the subjunctive: even if, whether or not it happens."
+  },
+  {
+   "id": "day:16",
+   "title": "Missed call",
+   "who": "Marta",
+   "dir": "She asks why you did not pick up.",
+   "en": "I was having a shower when you called.",
+   "pa": "Me estaba duchando cuando me llamaste.",
+   "say": "",
+   "lit": "Myself I was showering when me you called.",
+   "note": "Estaba duchando: the scene going on. Llamaste: the one event that cut into it."
+  },
+  {
+   "id": "day:17",
+   "title": "Left behind",
+   "who": "Elena",
+   "dir": "You cannot show her the photo.",
+   "en": "I left my phone at home.",
+   "pa": "Se me olvidó el móvil en casa.",
+   "say": "",
+   "lit": "Itself to me forgot the mobile at home.",
+   "note": "Se me olvidó: it slipped my mind, as if the phone did it to you. The everyday Spain way."
+  },
+  {
+   "id": "day:18",
+   "title": "Long time",
+   "who": "Javi",
+   "dir": "You bump into him in the street.",
+   "en": "It's been ages since we've seen each other.",
+   "pa": "Hace siglos que no nos vemos.",
+   "say": "",
+   "lit": "It makes centuries that not us we see.",
+   "note": "Hace siglos que plus the present: it has been ages. No nos vemos: we have not seen each other."
+  },
+  {
+   "id": "day:19",
+   "title": "Just in",
+   "who": "Dani",
+   "dir": "He rings as you walk through the door.",
+   "en": "I've just arrived, give me five minutes.",
+   "pa": "Acabo de llegar, dame cinco minutos.",
+   "say": "",
+   "lit": "I finish of arriving, give-me five minutes.",
+   "note": "Acabar de plus a verb: to have just done it. Dame: the me rides on the command."
+  },
+  {
+   "id": "day:20",
+   "title": "Never again",
+   "who": "Marta",
+   "dir": "The night out was a disaster.",
+   "en": "I'm never going to do that again.",
+   "pa": "No voy a volver a hacerlo nunca.",
+   "say": "",
+   "lit": "Not I go to return to do-it never.",
+   "note": "Volver a plus a verb: to do it again. Spanish doubles the no: no... nunca."
+  },
+  {
+   "id": "day:21",
+   "title": "Leaving early",
+   "who": "Pilar",
+   "dir": "You have to catch a train.",
+   "en": "I wish I could stay longer.",
+   "pa": "Ojalá pudiera quedarme más tiempo.",
+   "say": "",
+   "lit": "If-only I could stay-me more time.",
+   "note": "Ojalá plus the past subjunctive: a wish that will not come true. Quedarse: to stay."
+  },
+  {
+   "id": "day:22",
+   "title": "Keep it quiet",
+   "who": "Marta",
+   "dir": "She wants to tell Javi about the surprise.",
+   "en": "It's better if you don't tell him yet.",
+   "pa": "Es mejor que no se lo digas todavía.",
+   "say": "",
+   "lit": "It is better that not to-him it you may say yet.",
+   "note": "Es mejor que plus the subjunctive: digas. Se lo: le lo, to him, it."
+  },
+  {
+   "id": "day:23",
+   "title": "Beside the point",
+   "who": "Sergio",
+   "dir": "He brings up something irrelevant.",
+   "en": "That has nothing to do with it.",
+   "pa": "Eso no tiene nada que ver.",
+   "say": "",
+   "lit": "That not has nothing that to see.",
+   "note": "Tener que ver: to have to do with. Spanish doubles the no again: no... nada."
+  },
+  {
+   "id": "day:24",
+   "title": "Choosing dinner",
+   "who": "Dani",
+   "dir": "He asks where you want to eat.",
+   "en": "I don't mind where we eat, you choose.",
+   "pa": "Me da igual dónde comamos, elige tú.",
+   "say": "",
+   "lit": "To me it gives equal where we may eat, choose you.",
+   "note": "Me da igual: I don't mind. Dónde comamos: still open, so the subjunctive."
+  },
+  {
+   "id": "day:25",
+   "title": "Surprised",
+   "who": "Lucía",
+   "dir": "You look at the bill in a Madrid bar.",
+   "en": "What surprises me most is how cheap it is.",
+   "pa": "Lo que más me sorprende es lo barato que es.",
+   "say": "",
+   "lit": "That which most me surprises is the cheap that it is.",
+   "note": "Lo que: what. Lo barato que es: how cheap it is. Lo turns an adjective into a thing."
+  },
+  {
+   "id": "day:26",
+   "title": "Running late",
+   "who": "Elena",
+   "dir": "Your colleague has not turned up.",
+   "en": "He must be stuck in traffic.",
+   "pa": "Estará en un atasco.",
+   "say": "",
+   "lit": "He will be in a traffic jam.",
+   "note": "The future for a guess about now: estará, he is probably. Un atasco: a traffic jam."
+  },
+  {
+   "id": "day:27",
+   "title": "Homesick",
+   "who": "Pilar",
+   "dir": "She asks if you like living abroad.",
+   "en": "I miss London when I'm away for a long time.",
+   "pa": "Echo de menos Londres cuando paso mucho tiempo fuera.",
+   "say": "",
+   "lit": "I throw of less London when I pass much time outside.",
+   "note": "Echar de menos: to miss. Pasar tiempo fuera: to spend time away."
+  }
+ ]
+}
